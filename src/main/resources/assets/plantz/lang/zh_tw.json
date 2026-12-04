@@ -289,7 +289,7 @@
   "item.minecraft.splash_potion.effect.electrified": "飛濺觸電藥水",
   "item.minecraft.lingering_potion.effect.electrified": "滯留觸電藥水",
 
-  "item.plantz.browncoat_spawn_egg": "殭屍生怪蛋",
+  "item.plantz.browncoat_spawn_egg": "棕色外套殭屍生怪蛋",
   "item.plantz.newspaper_zombie_spawn_egg": "讀報殭屍生怪蛋",
   "item.plantz.digger_zombie_spawn_egg": "掘地殭屍生怪蛋",
   "item.plantz.engineer_zombie_spawn_egg": "工程師殭屍生怪蛋",
@@ -408,7 +408,7 @@
   "entity.plantz.marigold.color.white": "白色金盞花",
   "entity.plantz.marigold.color.rainbow": "彩虹色金盞花",
 
-  "entity.plantz.browncoat": "殭屍",
+  "entity.plantz.browncoat": "棕色外套殭屍",
   "entity.plantz.browncoat.variant.balloon": "氣球殭屍",
   "entity.plantz.browncoat.variant.snowcoat": "雪衣殭屍",
   "entity.plantz.browncoat.variant.desert": "沙漠殭屍",

@@ -289,7 +289,7 @@
   "item.minecraft.splash_potion.effect.electrified": "通電のスプラッシュポーション",
   "item.minecraft.lingering_potion.effect.electrified": "通電の残留ポーション",
 
-  "item.plantz.browncoat_spawn_egg": "ゾンビのスポーンエッグ",
+  "item.plantz.browncoat_spawn_egg": "ブラウンコートゾンビのスポーンエッグ",
   "item.plantz.newspaper_zombie_spawn_egg": "新聞ゾンビのスポーンエッグ",
   "item.plantz.digger_zombie_spawn_egg": "ディガーゾンビのスポーンエッグ",
   "item.plantz.engineer_zombie_spawn_egg": "エンジニアゾンビのスポーンエッグ",
@@ -408,7 +408,7 @@
   "entity.plantz.marigold.color.white": "白色のマリーゴールド",
   "entity.plantz.marigold.color.rainbow": "虹色のマリーゴールド",
 
-  "entity.plantz.browncoat": "ゾンビ",
+  "entity.plantz.browncoat": "ブラウンコートゾンビ",
   "entity.plantz.browncoat.variant.balloon": "風船ゾンビ",
   "entity.plantz.browncoat.variant.snowcoat": "スノーコートゾンビ",
   "entity.plantz.browncoat.variant.desert": "砂漠ゾンビ",
