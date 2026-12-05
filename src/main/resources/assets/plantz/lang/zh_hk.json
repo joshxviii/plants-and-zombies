@@ -178,7 +178,7 @@
   "component.plantz.worn_body_blocker": "阻擋直接攻擊",
   "component.plantz.letter.signed": "來自：%s",
   "component.plantz.letter.item": "%s x%s",
-  "component.plantz.reward_letter.brains": "腦子：%s-%s",
+  "component.plantz.reward_letter.brains": "腦袋：%s-%s",
   "component.plantz.door_shield": "%s",
 
   "item.plantz.zombie_banner": "腦袋旗幟",
