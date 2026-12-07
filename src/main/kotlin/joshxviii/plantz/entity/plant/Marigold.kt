@@ -39,6 +39,7 @@ class Marigold(type: EntityType<out Plant>, level: Level, ) : Plant(type, level)
     }
 
     override fun saveRetainedData(tag: CompoundTag) {
+        super.saveRetainedData(tag)
         if (color != MarigoldColor.NONE) tag.putString("color", color.serializedName)
     }
 

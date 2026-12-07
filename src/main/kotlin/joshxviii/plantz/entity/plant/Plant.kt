@@ -2,6 +2,7 @@ package joshxviii.plantz.entity.plant
 
 import joshxviii.plantz.*
 import joshxviii.plantz.PazDataSerializers.DATA_PLANT_STATE
+import joshxviii.plantz.PazDataSerializers.DATA_PLANT_TIER
 import joshxviii.plantz.PazPoiTypes.PLANTZ_FLAG
 import joshxviii.plantz.PazTags.BlockTags.PLANTABLE
 import joshxviii.plantz.ai.PlantState
@@ -132,6 +133,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         }
 
         val PLANT_STATE: EntityDataAccessor<PlantState> = SynchedEntityData.defineId<PlantState>(Plant::class.java, DATA_PLANT_STATE)
+        val PLANT_TIER: EntityDataAccessor<PlantTier> = SynchedEntityData.defineId<PlantTier>(Plant::class.java, DATA_PLANT_TIER)
         val ATTACHED_PLAYER: EntityDataAccessor<Optional<EntityReference<LivingEntity>>> = SynchedEntityData.defineId(Plant::class.java, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE)
         val COOLDOWN: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
         val COFFEE_BUFF: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
@@ -215,6 +217,10 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
             stateUpdated(value)
             this.entityData.set(PLANT_STATE, value)
         }
+
+    var tier: PlantTier
+        get() = this.entityData.get(PLANT_TIER)
+        set(value) = this.entityData.set(PLANT_TIER, value)
 
     var classicMode: Boolean
         get() = this.entityData.get(CLASSIC_MODE)
@@ -329,6 +335,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun defineSynchedData(entityData: SynchedEntityData.Builder) {
         super.defineSynchedData(entityData)
         entityData.define(PLANT_STATE, PlantState.IDLE)
+        entityData.define(PLANT_TIER, PlantTier.TIER_1)
         entityData.define(COOLDOWN, 0)
         entityData.define(RECEIVED_SUN, 0)
         entityData.define(RECEIVED_WATER, 0)
@@ -360,6 +367,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     fun plantSaveData(output: ValueOutput) {
         output.putBoolean("classic_mode", entityData.get(CLASSIC_MODE))
+        output.putInt("tier", tier.ordinal)
         output.putInt("plantz:ReceivedSun", receivedSun)
         output.putInt("plantz:ReceivedWater", receivedWater)
         output.putInt("plantz:SeedGrowTime", seedGrowCooldown)
@@ -374,6 +382,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
         classicMode = input.getBooleanOr("classic_mode", false)
+        tier = PlantTier.entries[input.getInt("tier").getOrElse { 0 }]
         receivedSun = input.getInt("plantz:ReceivedSun").getOrElse { 0 }
         receivedWater = input.getInt("plantz:ReceivedWater").getOrElse { 0 }
         seedGrowCooldown = input.getInt("plantz:SeedGrowTime").getOrElse { 0 }
@@ -438,7 +447,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     override fun canRide(vehicle: Entity): Boolean = false
     override fun isFood(itemStack: ItemStack): Boolean = false
     override fun getLeashOffset(): Vec3 = super.getLeashOffset()
-    override fun getPickResult(): ItemStack = SeedPacketItem.stackFor(this.type)
+    override fun getPickResult(): ItemStack = SeedPacketItem.stackFor(this.type, CompoundTag().also { saveRetainedData(it) })
     override fun wantsToAttack(target: LivingEntity, owner: LivingEntity): Boolean {
         return if (this.hasSameOwner(target)) false
         else (target !is Plant && super.wantsToAttack(target, owner))
@@ -1111,7 +1120,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
      * Write only the save data that should survive being dug up into a seed packet.
      * Keys written here are loaded back into the plant when the packet is planted.
      */
-    open fun saveRetainedData(tag: CompoundTag) {}
+    open fun saveRetainedData(tag: CompoundTag) {
+        if (tier.value > 0) tag.putInt("tier", tier.ordinal)
+    }
 
     fun dropAsSeedPacketItem(force: Boolean = false, dropPumpkin: Boolean = false): Boolean {
         val level = level() as? ServerLevel ?: return false

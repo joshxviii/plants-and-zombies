@@ -1,6 +1,7 @@
 package joshxviii.plantz
 
 import joshxviii.plantz.item.model.PlantIconItemModel
+import joshxviii.plantz.item.model.SeedPacketItemModel
 import joshxviii.plantz.model.BalloonModel
 import joshxviii.plantz.model.FlagBlockModel
 import joshxviii.plantz.model.GnomeArmorModel
@@ -102,6 +103,7 @@ object PazModels {
 
     fun registerAll() {
         ItemModels.ID_MAPPER.put(pazResource("plant_icon"), PlantIconItemModel.Unbaked.MAP_CODEC)
+        ItemModels.ID_MAPPER.put(pazResource("seed_packet"), SeedPacketItemModel.Unbaked.MAP_CODEC)
         ItemModels.ID_MAPPER.put(pazResource("door_shield_model"), DoorShieldItemModel.Unbaked.MAP_CODEC)
 
         ModelLayerRegistry.registerModelLayer(EMPTY_LAYER) { LayerDefinition.create(MeshDefinition(), 0, 0) }

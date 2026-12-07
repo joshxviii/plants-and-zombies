@@ -6,6 +6,7 @@ import joshxviii.plantz.ai.ZombieState
 import joshxviii.plantz.entity.gnome.GnomeSoundVariant
 import joshxviii.plantz.entity.gnome.GnomeVariant
 import joshxviii.plantz.entity.plant.MarigoldColor
+import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.entity.zombie.AllStarVariant
 import joshxviii.plantz.entity.zombie.BrownCoatVariant
 import joshxviii.plantz.entity.zombie.DiggerVariant
@@ -25,6 +26,7 @@ object PazDataSerializers {
     @JvmField val DATA_PAINT_COLORS = EntityDataSerializer.forValueType<Map<Int, Int>>(ByteBufCodecs.map(::HashMap, ByteBufCodecs.INT, ByteBufCodecs.INT))
     @JvmField val DATA_DYE_COLOR = EntityDataSerializer.forValueType<DyeColor>(DyeColor.STREAM_CODEC)
     @JvmField val DATA_PLANT_STATE = EntityDataSerializer.forValueType<PlantState>(PlantState.STREAM_CODEC)
+    @JvmField val DATA_PLANT_TIER = EntityDataSerializer.forValueType<PlantTier>(PlantTier.STREAM_CODEC)
     @JvmField val DATA_ZOMBIE_STATE = EntityDataSerializer.forValueType<ZombieState>(ZombieState.STREAM_CODEC)
     @JvmField val BROWN_COAT_VARIANT = EntityDataSerializer.forValueType<BrownCoatVariant>(BrownCoatVariant.STREAM_CODEC)
     @JvmField val IMP_VARIANT = EntityDataSerializer.forValueType<ImpVariant>(ImpVariant.STREAM_CODEC)
@@ -42,6 +44,7 @@ object PazDataSerializers {
         FabricEntityDataRegistry.register(pazResource("paint_colors"), DATA_PAINT_COLORS)
         FabricEntityDataRegistry.register(pazResource("dye_color"), DATA_DYE_COLOR)
         FabricEntityDataRegistry.register(pazResource("plant_state"), DATA_PLANT_STATE)
+        FabricEntityDataRegistry.register(pazResource("plant_tier"), DATA_PLANT_TIER)
         FabricEntityDataRegistry.register(pazResource("zombie_state"), DATA_ZOMBIE_STATE)
         FabricEntityDataRegistry.register(pazResource("brown_coat_variant"), BROWN_COAT_VARIANT)
         FabricEntityDataRegistry.register(pazResource("imp_variant"), IMP_VARIANT)

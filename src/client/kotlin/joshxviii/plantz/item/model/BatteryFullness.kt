@@ -23,8 +23,6 @@ object BatteryFullness : RangeSelectItemModelProperty {
     override fun type(): MapCodec<BatteryFullness> = MAP_CODEC
 
     fun register() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(
-            pazResource("battery_fullness"), MAP_CODEC
-        )
+        RangeSelectItemModelProperties.ID_MAPPER.put(pazResource("battery_fullness"), MAP_CODEC)
     }
 }
