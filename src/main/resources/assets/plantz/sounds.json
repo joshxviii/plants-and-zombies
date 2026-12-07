@@ -40,6 +40,20 @@
     ], "subtitle": "plantz.subtitles.item.roller_skates.grind_start"
   },
 
+  "entity.lawn_mower.start": {
+    "sounds": [
+      { "name": "plantz:entity/lawn_mower/start1", "volume": 1.0, "pitch": 1.0},
+      { "name": "plantz:entity/lawn_mower/start2", "volume": 1.0, "pitch": 1.0},
+      { "name": "plantz:entity/lawn_mower/start3", "volume": 1.0, "pitch": 1.0}
+    ], "subtitle": "plantz.subtitles.entity.lawn_mower.start"
+  },
+
+  "entity.lawn_mower.mow": {
+    "sounds": [
+      { "name": "plantz:entity/lawn_mower/mow", "volume": 1.0, "pitch": 1.0}
+    ], "subtitle": "plantz.subtitles.entity.lawn_mower.mow"
+  },
+
   "entity.projectile.hit_paper": {
     "sounds": [
       { "name": "plantz:projectile/hit_paper1", "volume": 1.0},
@@ -335,6 +349,13 @@
   },
   "entity.imp.death": {
     "sounds": [{ "name": "plantz:entity/zombie/imp/death", "volume": 0.8 }], "subtitle": "plantz.subtitles.entity.imp.death"
+  },
+
+  "entity.engineer.build": {
+    "sounds": [
+      { "name": "plantz:entity/zombie/engineer/build1", "volume": 1.0 },
+      { "name": "plantz:entity/zombie/engineer/build2", "volume": 1.0 }
+    ], "subtitle": "plantz.subtitles.entity.engineer.build"
   },
 
   "entity.pirate_captain.ambient": {

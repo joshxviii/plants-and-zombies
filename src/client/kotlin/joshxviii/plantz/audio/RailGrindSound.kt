@@ -1,5 +1,6 @@
-package joshxviii.plantz
+package joshxviii.plantz.audio
 
+import joshxviii.plantz.PazSounds
 import joshxviii.plantz.item.RollerSkatesItem
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance

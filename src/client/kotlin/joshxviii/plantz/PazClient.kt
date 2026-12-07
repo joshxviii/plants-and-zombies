@@ -4,6 +4,9 @@ import joshxviii.plantz.PazItems.DUCKY_TUBE
 import joshxviii.plantz.PazItems.DYE_BLASTER
 import joshxviii.plantz.PazItems.GARDENING_GLOVE
 import joshxviii.plantz.PazItems.PLANT_POT_HELMET
+import joshxviii.plantz.audio.LawnMowerSoundManager
+import joshxviii.plantz.audio.RaidMusicManager
+import joshxviii.plantz.audio.RailGrindSoundManager
 import joshxviii.plantz.item.DuckTubeItem
 import joshxviii.plantz.item.DyeBlasterItem
 import joshxviii.plantz.item.GardeningGloveItem
@@ -28,7 +31,10 @@ object PazClient : ClientModInitializer {
 		PazClientNetwork.initialize()
 		PazRenderPipelines.initialize()
 
-		ClientTickEvents.END_CLIENT_TICK.register { RailGrindSoundManager.tick(it) }
+		ClientTickEvents.END_CLIENT_TICK.register {
+			RailGrindSoundManager.tick(it)
+			LawnMowerSoundManager.tick(it)
+		}
 
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
 			pazResource("server_data_reload"),

@@ -1,6 +1,6 @@
 package joshxviii.plantz.mixin.client;
 
-import joshxviii.plantz.RaidMusicManager;
+import joshxviii.plantz.audio.RaidMusicManager;
 import net.minecraft.client.gui.components.toasts.NowPlayingToast;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

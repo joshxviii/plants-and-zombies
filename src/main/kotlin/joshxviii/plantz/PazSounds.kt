@@ -59,6 +59,7 @@ object PazSounds {
     @JvmField val ALL_STAR_HURT = register("entity.all_star.hurt")
     @JvmField val ALL_STAR_DEATH = register("entity.all_star.death")
     @JvmField val ALL_STAR_WHISTLE = register("entity.all_star.whistle")
+    @JvmField val ENGINEER_BUILD = register("entity.engineer.build")
     @JvmField val PIRATE_CAPTAIN_AMBIENT = register("entity.pirate_captain.ambient")
     @JvmField val PIRATE_CAPTAIN_HURT = register("entity.pirate_captain.hurt")
     @JvmField val PIRATE_CAPTAIN_DEATH = register("entity.pirate_captain.death")
@@ -81,6 +82,9 @@ object PazSounds {
 
     @JvmField var GNOME_SOUNDS: Map<GnomeSoundVariant, GnomeSoundVariant.GnomeSoundSet> = registerGnomeSoundVariants()
     @JvmField var GNOME_JUMP = register("entity.gnome.jump")
+
+    @JvmField val LAWN_MOWER_START = register("entity.lawn_mower.start")
+    @JvmField val LAWN_MOWER_MOW = register("entity.lawn_mower.mow")
 
     @JvmField val HYPNOTIZED = register("event.mob_effect.hypnotized")
     @JvmField val APPLY_ZOMBIE_OMEN = register("event.mob_effect.zombie_omen")

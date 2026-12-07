@@ -2,7 +2,7 @@ package joshxviii.plantz.gui
 
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazCreativeTabs
-import joshxviii.plantz.RaidMusicManager
+import joshxviii.plantz.audio.RaidMusicManager
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor

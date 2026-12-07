@@ -1,5 +1,6 @@
-package joshxviii.plantz
+package joshxviii.plantz.audio
 
+import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazNetwork.ZombieRaidClientCache
 import joshxviii.plantz.PazSounds.RAID_MUSIC_ARMY
 import joshxviii.plantz.PazSounds.RAID_MUSIC_BUCKET
@@ -25,8 +26,9 @@ import net.minecraft.client.sounds.MusicManager
 import net.minecraft.core.Holder
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
-import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
+import kotlin.collections.get
+
 enum class RaidMusicLayer(
     val music: Holder.Reference<SoundEvent>,
     val layerIndex: Int,

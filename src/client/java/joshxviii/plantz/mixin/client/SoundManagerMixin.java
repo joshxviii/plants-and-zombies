@@ -1,7 +1,7 @@
 package joshxviii.plantz.mixin.client;
 
 import joshxviii.plantz.PazNetwork;
-import joshxviii.plantz.RaidMusicManager;
+import joshxviii.plantz.audio.RaidMusicManager;
 import net.minecraft.client.sounds.SoundManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

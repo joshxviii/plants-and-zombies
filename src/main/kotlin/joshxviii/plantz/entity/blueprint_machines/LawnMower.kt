@@ -108,6 +108,7 @@ class LawnMower(type: EntityType<out LawnMower>, level: Level) : LivingEntity(ty
     override fun getPickResult(): ItemStack = BlueprintItem.stackFor(this.type)
 
     fun startGrab(player: Player): InteractionResult {
+        playSound(PazSounds.LAWN_MOWER_START)
         if (level().isClientSide) return InteractionResult.SUCCESS
         if (!isGrabbed) {
             val handleCenter = handle?.boundingBox?.center ?: position()
