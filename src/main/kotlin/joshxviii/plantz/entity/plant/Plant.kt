@@ -559,7 +559,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     override fun getDefaultGravity(): Double = if (isAttached()) 0.0 else super.getDefaultGravity()
-    override fun doPush(entity: Entity) { if ((canWalk() || rolling || isOverlappingWithOther()) && !isAttached()) super.doPush(entity) }
+    override fun doPush(entity: Entity) { if ((canWalk() || isOverlappingWithOther()) && !isAttached()) super.doPush(entity) }
     override fun isAffectedByBlocks(): Boolean = if (isAttached()) !isRemoved else super.isAffectedByBlocks()
 
     override fun tick() {
@@ -879,7 +879,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     /** Safely get a block state by using [net.minecraft.world.level.chunk.ChunkSource]
-     * Prevents game from hanging when tring to process block states when saving */
+     * Prevents game from hanging when trying to process block states when saving */
     fun safeGetBlockState(pos: BlockPos): BlockState {
         val chunkX = SectionPos.blockToSectionCoord(pos.x)
         val chunkZ = SectionPos.blockToSectionCoord(pos.z)
@@ -908,8 +908,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     // whether another plant is in the same block space as this one
     fun isOverlappingWithOther(): Boolean {
+        if (canWalk() || rolling) return false
         val otherPlantsAtPos = level().getEntitiesOfClass(Plant::class.java, AABB(blockPosition())) { it != this }
-        return otherPlantsAtPos.any { it.isAlive && !it.isDeadOrDying && boundingBox.clampSize().intersects(it.boundingBox.clampSize()) }
+        return otherPlantsAtPos.any { !(it.canWalk() || it.rolling) && it.isAlive && !it.isDeadOrDying && boundingBox.clampSize().intersects(it.boundingBox.clampSize()) }
     }
 
     override fun finalizeSpawn(

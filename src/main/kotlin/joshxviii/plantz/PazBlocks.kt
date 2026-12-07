@@ -307,10 +307,6 @@ object PazBlocks {
             .component(
                 DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
                     .add(
-                        Attributes.SPAWN_REINFORCEMENTS_CHANCE,
-                        AttributeModifier(pazResource("zombie_leader_flag"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                        EquipmentSlotGroup.HAND
-                    ).add(
                         Attributes.FOLLOW_RANGE,
                         AttributeModifier(pazResource("zombie_leader_flag"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                         EquipmentSlotGroup.HAND

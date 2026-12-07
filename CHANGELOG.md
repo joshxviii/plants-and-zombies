@@ -8,6 +8,11 @@
   - Mows tall grass and mobs in its path.
   - Can be activated with redstone to auto mow for 8 seconds.
 
+# Changelog 1.5.3
+### Changes / Additions
+- Removed reinforcement chance from Brainz Flag
+### Technical Changes
+
 # Changelog 1.5.2
 ### Plants & Zombies has migrated to 26.3!
 ### Changes / Additions

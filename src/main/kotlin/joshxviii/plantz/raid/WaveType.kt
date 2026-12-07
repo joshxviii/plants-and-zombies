@@ -48,7 +48,7 @@ enum class WaveType(
     val lootTableFn: (Int) -> ResourceKey<LootTable> = { PazLootTables.MAIL_REWARD_DEFAULT_EASY },
     val color: Int = 0xCA3D32,
 ): StringRepresentable {
-    //TODO: wave types should also be data-driven. A wave type should be defined in "plantz/wave_type/[wave_name].json".
+    //TODO: wave types should also be data-driven. A wave type should be defined in "plantz/zombie_raid/wave_type/[wave_name].json".
     // SpawnRequirements, Weights, WaveSpawnEntries, LootTables and Zombie Configurations should all be editable in the .json.
     // Parsing should be done in a new [PazAPI] class.
     DEFAULT(

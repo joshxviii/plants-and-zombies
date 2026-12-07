@@ -34,6 +34,8 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 public class ZombieMixin implements ZombieRaider {
 
     @Unique
+    static private final EntityDataAccessor<Integer> RAID_POINTS  = SynchedEntityData.defineId(Zombie.class, EntityDataSerializers.INT);
+    @Unique
     static private final EntityDataAccessor<Boolean> IS_FROM_RAID  = SynchedEntityData.defineId(Zombie.class, EntityDataSerializers.BOOLEAN);
     @Unique
     static private final EntityDataAccessor<Boolean> ADDS_HEALTH_TO_RAID  = SynchedEntityData.defineId(Zombie.class, EntityDataSerializers.BOOLEAN);
@@ -62,6 +64,16 @@ public class ZombieMixin implements ZombieRaider {
     @Override
     public void plantz$setAddsHealthToRaid(boolean value) {
         ((Entity) (Object) this).getEntityData().set(ADDS_HEALTH_TO_RAID, value);
+    }
+
+    @Override
+    public void plantz$setRaidPoints(int value) {
+        ((Entity) (Object) this).getEntityData().set(RAID_POINTS, value);
+    }
+
+    @Override
+    public int plantz$getRaidPoints() {
+        return ((Entity) (Object) this).getEntityData().get(RAID_POINTS);
     }
 
     @Override
@@ -96,6 +108,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     public void syncedData(SynchedEntityData.Builder entityData, CallbackInfo ci) {
+        entityData.define(RAID_POINTS, 0);
         entityData.define(IS_FROM_RAID, false);
         entityData.define(ADDS_HEALTH_TO_RAID, true);
         entityData.define(IS_LEADER, false);
@@ -105,6 +118,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void saveCustomFlags(ValueOutput output, CallbackInfo ci) {
+        output.putInt("plantz:raidPoints", this.plantz$getRaidPoints());
         output.putBoolean("plantz:IsFromRaid", this.plantz$getIsFromRaid());
         output.putBoolean("plantz:AddsHealthToRaid", this.plantz$getAddsHealthToRaid());
         output.putBoolean("plantz:IsLeader", this.plantz$getIsLeader());
@@ -114,6 +128,7 @@ public class ZombieMixin implements ZombieRaider {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void loadCustomFlags(ValueInput input, CallbackInfo ci) {
+        this.plantz$setRaidPoints(input.getIntOr("plantz:raidPoints", 0));
         this.plantz$setIsFromRaid(input.getBooleanOr("plantz:IsFromRaid", false));
         this.plantz$setAddsHealthToRaid(input.getBooleanOr("plantz:AddsHealthToRaid", true));
         this.plantz$setIsLeader(input.getBooleanOr("plantz:IsLeader", false));
