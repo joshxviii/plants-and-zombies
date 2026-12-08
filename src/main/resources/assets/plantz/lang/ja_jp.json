@@ -223,6 +223,7 @@
   "item.plantz.plant_pot_helmet.description": "しゃがむ時にプラントを装備する",
   "item.plantz.seed_packet": "シードパケット",
   "item.plantz.seed_packet.entity": "%sのシード",
+  "item.plantz.seed_packet.description": "%s %s",
   "item.plantz.blueprint": "マシンの設計図",
   "item.plantz.blueprint.entity": "%sの設計図",
 
@@ -482,6 +483,21 @@
   "gui.plantz.almanac.tab.seed_packets": "シードパケット",
   "gui.plantz.almanac.tab.zombies": "ゾンビ事典",
   "gui.plantz.almanac.tab.info": "情報",
+  "gui.plantz.almanac.affinity": "なつき度",
+  "gui.plantz.almanac.affinity.stat": "%s：%s",
+
+  "plantz.affinity.strength": "攻撃",
+  "plantz.affinity.defense": "防御",
+  "plantz.affinity.health": "体力",
+  "plantz.affinity.movement_speed": "速度",
+  "plantz.affinity.action_speed": "移動速度",
+  "plantz.affinity.speciality": "スペシャル",
+
+  "plantz.tier.tier_1": "レベル I",
+  "plantz.tier.tier_2": "レベル II",
+  "plantz.tier.tier_3": "レベル III",
+  "plantz.tier.tier_4": "レベル IV",
+  "plantz.tier.tier_5": "レベル V",
 
   "gui.plantz.letter": "手紙",
   "gui.plantz.letter.sign": "署名",
@@ -532,5 +548,7 @@
   "biome.plantz.jurassic_period": "ジュラ紀",
   "biome.plantz.dark_ages": "暗黒時代",
   "biome.plantz.far_future": "遥かな未来",
-  "biome.plantz.gnome_space": "ノームスペース"
+  "biome.plantz.gnome_space": "ノームスペース",
+
+  "config.jade.plugin_plantz.plant_tier_name": "プラントレベル"
 }
