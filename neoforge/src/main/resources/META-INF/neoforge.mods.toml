@@ -1,0 +1,55 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/joshxviii/plants-and-zombies/issues/new?template=bug-report.md"
+license = "MPL-2.0"
+
+[[mods]]
+modId = "plantz"
+version = "${version}"
+displayName = "Plants & Zombies"
+displayURL = "https://modrinth.com/mod/plants-and-zombies"
+authors = "joshxviii"
+iconFile = "assets/plantz/icon.png"
+description = '''
+Find and grow helpful Plants that can defend your base.
+'''
+
+[[dependencies.plantz]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.plantz]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.plantz]]
+modId = "kotlinforforge"
+type = "required"
+versionRange = "[6.5.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.plantz]]
+modId = "jade"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[mixins]]
+config = "plantz.mixins.json"
+
+[[mixins]]
+config = "plantz.client.mixins.json"
+
+[[mixins]]
+config = "plantz-neoforge.mixins.json"

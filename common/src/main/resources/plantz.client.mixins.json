@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "joshxviii.plantz.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayMixin",
+    "ExampleClientMixin",
+    "HudMixin",
+    "HumanoidModelMixin",
+    "LivingEntityRendererMixin",
+    "NowPlayingToastMixin",
+    "RangeSelectItemModelPropertiesMixin",
+    "SoundManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

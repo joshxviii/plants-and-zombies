@@ -1,0 +1,15 @@
+architectury {
+	common rootProject.enabled_platforms.split(',')
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/plantz.accesswidener")
+}
+
+dependencies {
+	implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+
+	compileOnly "maven.modrinth:terrablender:$rootProject.terrablender_version"
+	compileOnly "maven.modrinth:iris:$rootProject.iris_version"
+	compileOnly "maven.modrinth:jade:$rootProject.jade_version"
+}

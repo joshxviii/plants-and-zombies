@@ -1,0 +1,86 @@
+plugins {
+	id 'com.gradleup.shadow'
+}
+
+architectury {
+	platformSetupLoomIde()
+	neoForge()
+}
+
+loom {
+	mods {
+		plantz {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+configurations {
+	common {
+		canBeResolved = true
+		canBeConsumed = false
+	}
+	compileClasspath.extendsFrom common
+	runtimeClasspath.extendsFrom common
+	developmentNeoForge.extendsFrom common
+
+	shadowBundle {
+		canBeResolved = true
+		canBeConsumed = false
+	}
+}
+
+repositories {
+	maven {
+		name = 'NeoForged'
+		url = 'https://maven.neoforged.net/releases'
+	}
+	maven {
+		name = 'Kotlin for Forge'
+		url = 'https://thedarkcolour.github.io/KotlinForForge/'
+	}
+}
+
+dependencies {
+	neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+	implementation "thedarkcolour:kotlinforforge-neoforge:$rootProject.kotlin_for_forge_version"
+
+	localRuntime "maven.modrinth:jade:$rootProject.jade_neoforge_version"
+
+	common(project(path: ':common')) { transitive = false }
+	shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
+}
+
+processResources {
+	inputs.property 'version', project.version
+
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand version: inputs.properties.version
+	}
+}
+
+jar {
+	archiveClassifier = 'dev'
+}
+
+shadowJar {
+	configurations = [project.configurations.shadowBundle]
+	archiveClassifier = null
+
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_${rootProject.archives_name}" }
+	}
+}
+
+assemble.dependsOn shadowJar
+
+configurations {
+	apiElements {
+		outgoing.artifacts.clear()
+		outgoing.artifact(shadowJar)
+	}
+	runtimeElements {
+		outgoing.artifacts.clear()
+		outgoing.artifact(shadowJar)
+	}
+}
