@@ -9,7 +9,8 @@ version = "${version}"
 displayName = "Plants & Zombies"
 displayURL = "https://modrinth.com/mod/plants-and-zombies"
 authors = "joshxviii"
-iconFile = "assets/plantz/icon.png"
+iconFile = "icon.png"
+bannerFile = "banner.png"
 description = '''
 Find and grow helpful Plants that can defend your base.
 '''
