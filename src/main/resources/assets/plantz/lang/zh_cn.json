@@ -223,6 +223,7 @@
   "item.plantz.plant_pot_helmet.description": "潜行时装备植物",
   "item.plantz.seed_packet": "空的种子包",
   "item.plantz.seed_packet.entity": "%s种子",
+  "item.plantz.seed_packet.description": "%s %s",
   "item.plantz.blueprint": "机器蓝图",
   "item.plantz.blueprint.entity": "%s蓝图",
 
@@ -482,6 +483,21 @@
   "gui.plantz.almanac.tab.seed_packets": "种子包",
   "gui.plantz.almanac.tab.zombies": "僵尸名录",
   "gui.plantz.almanac.tab.info": "信息",
+  "gui.plantz.almanac.affinity": "好感度",
+  "gui.plantz.almanac.affinity.stat": "%s：%s",
+
+  "plantz.affinity.strength": "攻击",
+  "plantz.affinity.defense": "防御",
+  "plantz.affinity.health": "生命",
+  "plantz.affinity.movement_speed": "速度",
+  "plantz.affinity.action_speed": "行动速度",
+  "plantz.affinity.speciality": "特殊",
+
+  "plantz.tier.tier_1": "I阶",
+  "plantz.tier.tier_2": "II阶",
+  "plantz.tier.tier_3": "III阶",
+  "plantz.tier.tier_4": "IV阶",
+  "plantz.tier.tier_5": "V阶",
 
   "gui.plantz.letter": "信",
   "gui.plantz.letter.sign": "签名",
@@ -532,5 +548,7 @@
   "biome.plantz.jurassic_period": "恐龙危机",
   "biome.plantz.dark_ages": "黑暗时代",
   "biome.plantz.far_future": "未来世界",
-  "biome.plantz.gnome_space": "地精宇宙"
+  "biome.plantz.gnome_space": "地精宇宙",
+
+  "config.jade.plugin_plantz.plant_tier_name": "植物阶级"
 }

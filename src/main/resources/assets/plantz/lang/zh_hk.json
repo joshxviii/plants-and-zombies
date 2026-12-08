@@ -223,6 +223,7 @@
   "item.plantz.plant_pot_helmet.description": "潛行時裝備植物",
   "item.plantz.seed_packet": "種子包",
   "item.plantz.seed_packet.entity": "%s種子",
+  "item.plantz.seed_packet.description": "%s %s",
   "item.plantz.blueprint": "機械藍圖",
   "item.plantz.blueprint.entity": "%s藍圖",
 
@@ -482,6 +483,21 @@
   "gui.plantz.almanac.tab.seed_packets": "種子包",
   "gui.plantz.almanac.tab.zombies": "殭屍名錄",
   "gui.plantz.almanac.tab.info": "資訊",
+  "gui.plantz.almanac.affinity": "好感度",
+  "gui.plantz.almanac.affinity.stat": "%s：%s",
+
+  "plantz.affinity.strength": "攻擊",
+  "plantz.affinity.defense": "防禦",
+  "plantz.affinity.health": "生命",
+  "plantz.affinity.movement_speed": "速度",
+  "plantz.affinity.action_speed": "行動速度",
+  "plantz.affinity.speciality": "特殊",
+
+  "plantz.tier.tier_1": "等級 I",
+  "plantz.tier.tier_2": "等級 II",
+  "plantz.tier.tier_3": "等級 III",
+  "plantz.tier.tier_4": "等級 IV",
+  "plantz.tier.tier_5": "等級 V",
 
   "gui.plantz.letter": "信",
   "gui.plantz.letter.sign": "簽名",
@@ -501,9 +517,9 @@
   "plantz.subtitles.entity.gnome.death": "地精死亡",
   "plantz.subtitles.entity.gnome.hurt": "地精受傷",
 
-  "plantz.subtitles.entity.zombie_yeti.ambient": "殭屍雪怪嘶叫聲",
-  "plantz.subtitles.entity.zombie_yeti.death": "殭屍雪怪死亡",
-  "plantz.subtitles.entity.zombie_yeti.hurt": "殭屍雪怪受傷",
+  "plantz.subtitles.entity.zombie_yeti.ambient": "雪怪殭屍嘶叫聲",
+  "plantz.subtitles.entity.zombie_yeti.death": "雪怪殭屍雪怪死亡",
+  "plantz.subtitles.entity.zombie_yeti.hurt": "雪怪殭屍受傷",
 
   "plantz.subtitles.entity.newspaper_zombie.ambient": "讀報殭屍嘶叫聲",
   "plantz.subtitles.entity.newspaper_zombie.death": "讀報殭屍死亡",
@@ -532,5 +548,7 @@
   "biome.plantz.jurassic_period": "大侏羅紀",
   "biome.plantz.dark_ages": "黑暗時代",
   "biome.plantz.far_future": "遙遠未來",
-  "biome.plantz.gnome_space": "地精宇宙"
+  "biome.plantz.gnome_space": "地精宇宙",
+
+  "config.jade.plugin_plantz.plant_tier_name": "植物等級"
 }
