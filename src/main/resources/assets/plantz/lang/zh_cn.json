@@ -493,11 +493,11 @@
   "plantz.affinity.action_speed": "行动速度",
   "plantz.affinity.speciality": "特殊",
 
-  "plantz.tier.tier_1": "I阶",
-  "plantz.tier.tier_2": "II阶",
-  "plantz.tier.tier_3": "III阶",
-  "plantz.tier.tier_4": "IV阶",
-  "plantz.tier.tier_5": "V阶",
+  "plantz.tier.tier_1": "I 阶",
+  "plantz.tier.tier_2": "II 阶",
+  "plantz.tier.tier_3": "III 阶",
+  "plantz.tier.tier_4": "IV 阶",
+  "plantz.tier.tier_5": "V 阶",
 
   "gui.plantz.letter": "信",
   "gui.plantz.letter.sign": "签名",
