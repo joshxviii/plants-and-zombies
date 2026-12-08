@@ -1,4 +1,5 @@
 {
+  "use_affinity_multiplier": true,
   "mutations": [
     {
       "chance": 1.0,

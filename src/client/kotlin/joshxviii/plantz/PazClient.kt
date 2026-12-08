@@ -11,6 +11,7 @@ import joshxviii.plantz.item.DuckTubeItem
 import joshxviii.plantz.item.DyeBlasterItem
 import joshxviii.plantz.item.GardeningGloveItem
 import joshxviii.plantz.item.PlantPotHelmetItem
+import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.renderer.clearTextureResolutionCache
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
@@ -60,6 +61,7 @@ object PazClient : ClientModInitializer {
 			if (stack.`is`(PLANT_POT_HELMET)) PlantPotHelmetItem.addToTooltip(lines)
 			if (stack.`is`(DYE_BLASTER)) DyeBlasterItem.addToTooltip(lines)
 			if (stack.`is`(DUCKY_TUBE)) DuckTubeItem.addToTooltip(lines)
+			if (stack.`is`(PazItems.SEED_PACKET)) SeedPacketItem.addToTooltip(lines, stack)
 		}
 	}
 	fun keybindFormat(keybind: KeyMapping): Component {

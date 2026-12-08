@@ -2,9 +2,12 @@ package joshxviii.plantz.gui.almanac
 
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.ai.PlantState
+import joshxviii.plantz.api.PlantAffinityManager
+import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.renderer.entity.plant.PlantRenderState
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.RenderPipelines
@@ -23,6 +26,7 @@ import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 object PlantProfile {
     private const val INFO_CENTER_X = 150
@@ -53,6 +57,7 @@ object PlantProfile {
     val font = mc.font
 
     private val idleAnimationState = AnimationState()
+    private val previewData = HashMap<EntityType<*>, Any?>()
 
     private const val DETAIL_LEFT = 104
     private const val DETAIL_TOP = 68
@@ -77,6 +82,11 @@ object PlantProfile {
 
     fun extractProfile(graphics: GuiGraphicsExtractor, type: EntityType<*>, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, detailedView: Boolean) {
         val level = mc.level ?: return
+        val data = itemStack?.get(DataComponents.ENTITY_DATA)
+        if (previewData[type] != data) {
+            previewData[type] = data
+            SeedPacketItem.previewEntities.remove(type)
+        }
         val entity = SeedPacketItem.previewEntities.getOrPut(type) { type.create(level, EntitySpawnReason.LOAD)?.also { it.id = -1 } }
         val known = isKnown(itemStack)
 
@@ -106,9 +116,11 @@ object PlantProfile {
 
         val top = y + DETAIL_TOP
         val bottom = y + height - DETAIL_BOTTOM_MARGIN
+        val textWidth = right - left - SCROLL_THUMB_WIDTH - 2
         val lines = if (type == null) emptyList() else if (!known) font.split(Component.literal("???"), right - left) else {
             val key = "almanac.plantz.details.${BuiltInRegistries.ENTITY_TYPE.getKey(type).path}"
-            if (Language.getInstance().has(key)) font.split(Component.translatable(key), right - left - SCROLL_THUMB_WIDTH - 2) else emptyList()
+            val description = if (Language.getInstance().has(key)) font.split(Component.translatable(key), textWidth) else emptyList()
+            affinityLines(type).flatMap { font.split(it, textWidth) } + description
         }
         viewHeight = bottom - top
         contentHeight = lines.size * 9
@@ -127,6 +139,20 @@ object PlantProfile {
             val thumbY = top + (travel * (scroll / maxScroll)).toInt()
             graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL_THUMB, scrollTrackX, thumbY, 0f, 0f, SCROLL_THUMB_WIDTH, SCROLL_THUMB_HEIGHT, SCROLL_THUMB_WIDTH, SCROLL_THUMB_HEIGHT)
         }
+    }
+
+    private fun affinityLines(type: EntityType<*>): List<Component> {
+        val access = mc.level?.registryAccess() ?: return emptyList()
+        val affinity = PlantAffinityManager.get(access, type)
+        if (affinity.isNeutral()) return emptyList()
+        val header = Component.translatable("gui.plantz.almanac.affinity").withStyle(ChatFormatting.BOLD)
+        val stats = PlantAffinity.Stat.entries.map { stat ->
+            val value = affinity[stat]
+            val color = if (value > 0) ChatFormatting.DARK_GREEN else if (value < 0) ChatFormatting.DARK_RED else ChatFormatting.GRAY
+            val percent = Component.literal(String.format("%+d%%", (value * 100).roundToInt())).withStyle(color)
+            Component.translatable("gui.plantz.almanac.affinity.stat", Component.translatable(stat.translationKey), percent)
+        }
+        return listOf(header) + stats + Component.empty()
     }
 
     fun scrollBy(amount: Float) {

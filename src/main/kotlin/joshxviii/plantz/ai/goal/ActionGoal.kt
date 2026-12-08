@@ -17,7 +17,7 @@ import java.util.function.Predicate
  */
 abstract class ActionGoal(
     val usingEntity: PathfinderMob,
-    val cooldownTime: Int = 20,
+    var cooldownTime: Int = 20,
     val actionDelay: Int = 0,
     val actionStartEffect: () -> Unit = {},
     val actionSuccessEffect: () -> Unit = {},
@@ -65,7 +65,8 @@ abstract class ActionGoal(
 
             (usingEntity as? Plant)?.cooldown = Mth.floor(
                 (cooldownTime+cooldownVariationRange.random()) *
-                        if (usingEntity.poweredUp) POWERED_UP_COOLDOWN_REDUCTION else 1.0
+                        (if (usingEntity.poweredUp) POWERED_UP_COOLDOWN_REDUCTION else 1.0) /
+                        usingEntity.actionSpeedScale
             ).coerceAtLeast(actionDelay)
 
             isDoingAction = false

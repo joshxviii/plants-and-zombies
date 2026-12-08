@@ -39,7 +39,8 @@ class GenerateSunGoal(
 
     override fun doAction() : Boolean {
         val serverLevel = usingEntity.level() as? ServerLevel ?: return false
-        Sun.award(serverLevel, usingEntity.position(), if (usingEntity.isBaby) (sunAmount/2).coerceAtLeast(1) else sunAmount )
+        val scaledAmount = (sunAmount * ((usingEntity as? Plant)?.specialityScale ?: 1.0)).toInt().coerceAtLeast(1)
+        Sun.award(serverLevel, usingEntity.position(), if (usingEntity.isBaby) (scaledAmount/2).coerceAtLeast(1) else scaledAmount)
         usingEntity.playSound(PazSounds.PLANT_GENERATE_SUN, 0.3f, 1.0f)
         return true
     }

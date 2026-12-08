@@ -5,6 +5,8 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import joshxviii.plantz.PazRegistries
+import joshxviii.plantz.entity.plant.Plant
+import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.item.SeedPacketItem
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
@@ -50,30 +52,44 @@ object SeedMutationManager {
 
         for (rule in data.mutations) {
             if (rule.matches(level, pos, random)) {
-                return when (val result = rule.result) {
-                    is SeedMutationResult.EntityTypeResult -> listOf(SeedPacketItem.stackFor(result.entityType.value()))
-                    is SeedMutationResult.ItemStackResult ->
-                        listOf(ItemStack(result.item.value(), result.count.roll(random)))
-                    is SeedMutationResult.LootTableResult -> {
-                        val params = LootParams.Builder(level)
-                            .withParameter(LootContextParams.ORIGIN, entity.position())
-                            .create(LootContextParamSets.CHEST)
-                        val key = ResourceKey.create(Registries.LOOT_TABLE, result.lootTable)
-                        level.server.reloadableRegistries().getLootTable(key).getRandomItems(params)
-                    }
-                }
+                val rolls = if (data.useAffinityMultiplier && entity is Plant) rollCount(entity, random) else 1
+                return (0 until rolls).flatMap { rollResult(rule.result, entity, level, random) }
             }
         }
         return default
     }
+
+    fun rollCount(plant: Plant, random: RandomSource): Int {
+        val multiplier = (1.0 + plant.affinity[PlantAffinity.Stat.SPECIALITY] * (plant.tier.ordinal + 1)).coerceAtLeast(0.0)
+        val whole = multiplier.toInt()
+        return whole + if (random.nextDouble() < multiplier - whole) 1 else 0
+    }
+
+    private fun rollResult(result: SeedMutationResult, entity: Entity, level: ServerLevel, random: RandomSource): List<ItemStack> =
+        when (result) {
+            is SeedMutationResult.EntityTypeResult -> listOf(SeedPacketItem.stackFor(result.entityType.value()))
+            is SeedMutationResult.ItemStackResult ->
+                listOf(ItemStack(result.item.value(), result.count.roll(random)))
+            is SeedMutationResult.LootTableResult -> {
+                val params = LootParams.Builder(level)
+                    .withParameter(LootContextParams.ORIGIN, entity.position())
+                    .create(LootContextParamSets.CHEST)
+                val key = ResourceKey.create(Registries.LOOT_TABLE, result.lootTable)
+                level.server.reloadableRegistries().getLootTable(key).getRandomItems(params)
+            }
+        }
 }
 
 @JvmRecord
-data class SeedMutationData(val mutations: List<SeedMutationRule>) {
+data class SeedMutationData(
+    val mutations: List<SeedMutationRule>,
+    val useAffinityMultiplier: Boolean = false,
+) {
     companion object {
         val CODEC: Codec<SeedMutationData> = RecordCodecBuilder.create { inst ->
             inst.group(
-                SeedMutationRule.CODEC.listOf().fieldOf("mutations").forGetter { it.mutations }
+                SeedMutationRule.CODEC.listOf().fieldOf("mutations").forGetter { it.mutations },
+                Codec.BOOL.optionalFieldOf("use_affinity_multiplier", false).forGetter { it.useAffinityMultiplier },
             ).apply(inst, ::SeedMutationData)
         }
     }
@@ -241,8 +257,8 @@ sealed interface TimePredicate {
         ).xmap(
             { it.map({ n -> n }, { r -> r }) },
             { p -> when (p) {
-                is Named -> com.mojang.datafixers.util.Either.left(p)
-                is Range -> com.mojang.datafixers.util.Either.right(p)
+                is Named -> Either.left(p)
+                is Range -> Either.right(p)
             }}
         )
     }

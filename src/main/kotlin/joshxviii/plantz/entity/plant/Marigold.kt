@@ -43,11 +43,6 @@ class Marigold(type: EntityType<out Plant>, level: Level, ) : Plant(type, level)
         if (color != MarigoldColor.NONE) tag.putString("color", color.serializedName)
     }
 
-    override fun getTypeName(): Component {
-        return if (color != MarigoldColor.NONE) Component.translatable("entity.plantz.marigold.color.${color.name.lowercase()}")
-        else super.getTypeName()
-    }
-
     override fun attackGoals() {}
     override fun registerGoals() {
         super.registerGoals()

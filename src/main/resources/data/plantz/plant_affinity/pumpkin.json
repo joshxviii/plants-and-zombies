@@ -1,0 +1,8 @@
+{
+  "strength": 0,
+  "defense": 0.25,
+  "health": 1.0,
+  "movement_speed": 0,
+  "action_speed": 0,
+  "speciality": 0
+}

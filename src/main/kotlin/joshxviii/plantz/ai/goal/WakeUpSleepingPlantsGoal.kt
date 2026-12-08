@@ -59,7 +59,8 @@ class WakeUpSleepingPlantsGoal(
     }
 
     override fun doAction(): Boolean {
-        for (plant in targets) plant.applyCoffeeBuff()
+        val amount = 24_000 * ((usingEntity as? Plant)?.specialityScale ?: 1.0).toInt()
+        for (plant in targets) plant.applyCoffeeBuff(amount)
         return true
     }
 }

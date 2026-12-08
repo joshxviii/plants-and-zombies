@@ -6,6 +6,7 @@ import joshxviii.plantz.entity.PlantPotMinecart
 import joshxviii.plantz.entity.plant.GraveBuster
 import joshxviii.plantz.entity.plant.MarigoldColor
 import joshxviii.plantz.entity.plant.Plant
+import joshxviii.plantz.entity.plant.PlantTier
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -145,6 +146,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 face == Direction.UP
             )?: return InteractionResult.FAIL
             entityData.loadInto(entity)
+            (entity as? Plant)?.applyAffinity(healToFull = true)
 
             if (entity is Plant) {
 
@@ -233,6 +235,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             ) ?: return false
 
             entityData.loadInto(entity)
+            (entity as? Plant)?.applyAffinity(healToFull = true)
 
             val plantPotCart = level.getEntitiesOfClass(PlantPotMinecart::class.java, AABB(spawnPos), EntitySelector.NO_SPECTATORS).firstOrNull()
             if (plantPotCart != null) plantPotCart.addPlant(entity)
@@ -278,6 +281,12 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             stack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(type, retainedData))
 
             return stack
+        }
+
+        fun addToTooltip(lines: MutableList<Component>, itemStack: ItemStack) {
+            val type = typeFromStack(itemStack) ?: return
+            val tier = PlantTier.fromOrdinal(itemStack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0)
+            lines.add(1, Component.translatable("item.plantz.seed_packet.description", type.description.copy().withStyle(ChatFormatting.GRAY), tier.title))
         }
 
         fun typeFromStack(itemStack: ItemStack): EntityType<*>? {

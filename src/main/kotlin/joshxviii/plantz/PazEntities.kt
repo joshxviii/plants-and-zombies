@@ -145,30 +145,22 @@ object PazEntities {
     @JvmField val REPEATER: EntityType<Repeater> = registerPlant(
         "repeater",
         EntityType.Builder.of(::Repeater, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ICE_PEA_SHOOTER: EntityType<IcePeaShooter> = registerPlant(
         "ice_peashooter",
         EntityType.Builder.of(::IcePeaShooter, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val FIRE_PEA_SHOOTER: EntityType<FirePeaShooter> = registerPlant(
         "fire_peashooter",
         EntityType.Builder.of(::FirePeaShooter, MobCategory.CREATURE).fireImmune(),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.25,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val ELECTRIC_PEA_SHOOTER: EntityType<ElectricPeaShooter> = registerPlant(
         "electric_peashooter",
         EntityType.Builder.of(::ElectricPeaShooter, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.0,
-        )
+        attributes = Plant.Companion.PlantAttributes()
     )
     @JvmField val CACTUS: EntityType<Cactus> = registerPlant(
         "cactus",

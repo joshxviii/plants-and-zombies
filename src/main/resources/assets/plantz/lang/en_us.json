@@ -223,6 +223,7 @@
   "item.plantz.plant_pot_helmet.description": "Equip plants while sneaking",
   "item.plantz.seed_packet": "Empty Seed Packet",
   "item.plantz.seed_packet.entity": "%s Seeds",
+  "item.plantz.seed_packet.description": "%s %s",
   "item.plantz.blueprint": "Machine Blueprint",
   "item.plantz.blueprint.entity": "%s Blueprint",
 
@@ -482,6 +483,21 @@
   "gui.plantz.almanac.tab.seed_packets": "Seed Packets",
   "gui.plantz.almanac.tab.zombies": "Zombie Bestiary",
   "gui.plantz.almanac.tab.info": "Information",
+  "gui.plantz.almanac.affinity": "Affinity",
+  "gui.plantz.almanac.affinity.stat": "%s: %s",
+
+  "plantz.affinity.strength": "STR",
+  "plantz.affinity.defense": "DEF",
+  "plantz.affinity.health": "HP",
+  "plantz.affinity.movement_speed": "SPD",
+  "plantz.affinity.action_speed": "A.SPD",
+  "plantz.affinity.speciality": "SP",
+
+  "plantz.tier.tier_1": "Tier I",
+  "plantz.tier.tier_2": "Tier II",
+  "plantz.tier.tier_3": "Tier III",
+  "plantz.tier.tier_4": "Tier IV",
+  "plantz.tier.tier_5": "Tier V",
 
   "gui.plantz.letter": "Letter",
   "gui.plantz.letter.sign": "Sign",
@@ -532,5 +548,7 @@
   "biome.plantz.jurassic_period": "Jurassic Period",
   "biome.plantz.dark_ages": "Dark Ages",
   "biome.plantz.far_future": "Far Future",
-  "biome.plantz.gnome_space": "Gnome Space"
+  "biome.plantz.gnome_space": "Gnome Space",
+
+  "config.jade.plugin_plantz.plant_tier_name": "Plant Tier"
 }

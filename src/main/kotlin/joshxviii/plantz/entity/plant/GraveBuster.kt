@@ -2,19 +2,16 @@ package joshxviii.plantz.entity.plant
 
 import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazCriteria
-import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazLootTables
-import joshxviii.plantz.PazTags
 import joshxviii.plantz.ai.goal.ActionGoal
+import joshxviii.plantz.api.SeedMutationManager
 import net.minecraft.core.particles.BlockParticleOption
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.loot.LootParams
@@ -65,6 +62,7 @@ class GraveBuster(type: EntityType<out Plant>, level: Level) : Plant(type, level
         }
 
         override fun doAction(): Boolean {
+            val rolls = SeedMutationManager.rollCount(graveBuster, graveBuster.random)
             graveBuster.discard()
             val posBelow = graveBuster.blockPosition().below()
             val level = graveBuster.level() as? ServerLevel?: return false
@@ -76,10 +74,11 @@ class GraveBuster(type: EntityType<out Plant>, level: Level) : Plant(type, level
                     .create(LootContextParamSets.CHEST)
                 val lootTable: LootTable =
                     level.server.reloadableRegistries().getLootTable(PazLootTables.GRAVESTONE_TREASURE)
-                val items = lootTable.getRandomItems(params)
-                items.forEach { item ->
-                    val entity = ItemEntity(level, graveBuster.x, graveBuster.y-1f, graveBuster.z, item)
-                    level.addFreshEntity(entity)
+                repeat(rolls) {
+                    lootTable.getRandomItems(params).forEach { item ->
+                        val entity = ItemEntity(level, graveBuster.x, graveBuster.y-1f, graveBuster.z, item)
+                        level.addFreshEntity(entity)
+                    }
                 }
                 (graveBuster.owner as? ServerPlayer)?.let {
                     PazCriteria.GRAVE_BUSTER_BUST.trigger(it, true)

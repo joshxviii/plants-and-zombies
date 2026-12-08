@@ -5,7 +5,9 @@ import io.netty.buffer.ByteBuf
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
+import net.minecraft.ChatFormatting
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.ByIdMap
@@ -14,16 +16,23 @@ import net.minecraft.world.item.ItemStack
 import java.util.function.IntFunction
 
 enum class PlantTier(val value: Int, val color: Int) : StringRepresentable {
-    TIER_1(0, -1),
-    TIER_2(1, -1),
-    TIER_3(2, -1),
-    TIER_4(3, -1),
-    TIER_5(4, -1);
+    TIER_1(0, 0x55FF55),
+    TIER_2(1, 0x55FFFF),
+    TIER_3(2, 0xFF55FF),
+    TIER_4(3, 0xE66700),
+    TIER_5(4, 0xFFD449);
     fun seedPacketTexture() = pazResource("item/seed_packet/${this.getSerializedName()}")
+
+    val isMax: Boolean get() = this == entries.last()
+    val title: Component get() = Component.translatable("chat.square_brackets", Component.translatable("plantz.tier.${getSerializedName()}").withColor(color)).withStyle(ChatFormatting.DARK_GRAY)
+
+    fun next(): PlantTier = entries[(ordinal + 1).coerceAtMost(entries.lastIndex)]
+    fun previous(): PlantTier = entries[(ordinal - 1).coerceAtLeast(0)]
 
     override fun getSerializedName(): String = this.name.lowercase()
     companion object {
         fun getDefault(): PlantTier = TIER_1
+        fun fromOrdinal(ordinal: Int): PlantTier = entries.getOrElse(ordinal) { getDefault() }
 
         val CODEC: Codec<PlantTier> = StringRepresentable.fromEnum(PlantTier::values)
         private val BY_ID: IntFunction<PlantTier> = ByIdMap.continuous(PlantTier::value, entries.toTypedArray(), ByIdMap.OutOfBoundsStrategy.ZERO);
