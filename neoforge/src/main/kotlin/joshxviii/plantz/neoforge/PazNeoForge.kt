@@ -30,9 +30,6 @@ class PazNeoForge(modBus: IEventBus, container: ModContainer) {
         modBus.addListener(EventPriority.LOWEST) { event: RegisterEvent ->
             if (event.registryKey.identifier() == lastRegistry) {
                 PazMain.registerContent()
-                // Client listeners reference PazEntities, whose static init creates entity types.
-                // That must happen while registries are unfrozen, so it runs here and not in init.
-                // It still completes before the first resource reload.
                 if (FMLEnvironment.getDist().isClient) {
                     PazClient.registerListeners()
                     PazNeoForgeClient.initialize(container)
