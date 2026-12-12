@@ -3,6 +3,107 @@
   "pools": [
     {
       "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 3,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:seashroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 3,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:tanglekelp",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:wallnut",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:peashooter",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 0.3
@@ -30,7 +131,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:peashooter"
+              "entity": "plantz:peashooter",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },
@@ -41,7 +147,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:sunflower"
+              "entity": "plantz:sunflower",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },
@@ -52,7 +163,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:wallnut"
+              "entity": "plantz:wallnut",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         }

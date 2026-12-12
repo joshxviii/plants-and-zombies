@@ -7,11 +7,117 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
+          "weight": 3,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:pumpkin",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:scaredyshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:grave_buster",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:fumeshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
           "weight": 22,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:pumpkin"
+              "entity": "plantz:pumpkin",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },
@@ -22,7 +128,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:grave_buster"
+              "entity": "plantz:grave_buster",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },

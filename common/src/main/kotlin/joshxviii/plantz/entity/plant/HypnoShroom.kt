@@ -55,7 +55,8 @@ class HypnoShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level
         cloud.setPotionDurationScale(0.25f)
         cloud.setCustomParticle(PazServerParticles.HYPNO_SPORE)
         cloud.radiusPerTick = -cloud.radius / cloud.duration.toFloat()
-        cloud.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, 1000, 0))
+        val duration = specialityScale.toInt() * 800
+        cloud.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, duration, 0))
         level().addFreshEntity(cloud)
     }
 }

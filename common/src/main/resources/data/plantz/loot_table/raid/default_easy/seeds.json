@@ -26,7 +26,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:potatomine"
+              "entity": "plantz:potatomine",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             },
             {
               "type": "minecraft:set_count",
@@ -45,7 +50,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:bonkchoy"
+              "entity": "plantz:bonkchoy",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             },
             {
               "type": "minecraft:set_count",
@@ -64,7 +74,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:repeater"
+              "entity": "plantz:repeater",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             },
             {
               "type": "minecraft:set_count",
@@ -83,7 +98,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:hypnoshroom"
+              "entity": "plantz:hypnoshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             },
             {
               "type": "minecraft:set_count",

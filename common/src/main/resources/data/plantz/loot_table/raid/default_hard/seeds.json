@@ -27,7 +27,11 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:grave_buster",
-              "tier": 1
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              }
             },
             {
               "type": "minecraft:set_count",

@@ -137,7 +137,7 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
             source,
             EXPLOSION_CALCULATOR,
             x, y, z,
-            radius*sqrt(scale),
+            radius*sqrt(scale)*affinity.scaleAt(PlantAffinity.Stat.STRENGTH, tier).toFloat(),
             false,
             Level.ExplosionInteraction.MOB,
             ParticleTypes.SMOKE,

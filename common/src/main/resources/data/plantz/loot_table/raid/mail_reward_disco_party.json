@@ -6,6 +6,107 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:sunshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:hypnoshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:electric_peashooter",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 2,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:lightning_reed",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "plantz:brain",
           "weight": 60,
           "modifier": [
@@ -45,7 +146,12 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:hypnoshroom"
+              "entity": "plantz:hypnoshroom",
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },
