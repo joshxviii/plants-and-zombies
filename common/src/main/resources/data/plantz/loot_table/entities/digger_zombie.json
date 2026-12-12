@@ -9,12 +9,8 @@
           "name": "plantz:seed_packet",
           "weight": 3,
           "modifier": {
-            "type": "minecraft:set_components",
-            "components": {
-              "minecraft:entity_data": {
-                "id": "plantz:cherrybomb"
-              }
-            }
+            "type": "plantz:set_seed_packet",
+            "entity": "plantz:cherrybomb"
           }
         }
       ],

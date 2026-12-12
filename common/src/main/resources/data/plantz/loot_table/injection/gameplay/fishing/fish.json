@@ -10,12 +10,8 @@
           "name": "plantz:seed_packet",
           "weight": 1,
           "modifier": {
-            "type": "minecraft:set_components",
-            "components": {
-              "minecraft:entity_data": {
-                "id": "plantz:seashroom"
-              }
-            }
+            "type": "plantz:set_seed_packet",
+            "entity": "plantz:seashroom"
           }
         }
       ],

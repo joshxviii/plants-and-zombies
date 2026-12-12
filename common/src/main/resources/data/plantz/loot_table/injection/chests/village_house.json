@@ -19,12 +19,8 @@
               "weight": 8,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:potatomine"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:potatomine"
                 }
               ]
             },
@@ -34,12 +30,8 @@
               "weight": 6,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:cabbagepult"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:cabbagepult"
                 }
               ]
             },
@@ -49,12 +41,8 @@
               "weight": 5,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:kernelpult"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:kernelpult"
                 }
               ]
             },
@@ -63,12 +51,8 @@
               "name": "plantz:seed_packet",
               "weight": 4,
               "modifier": {
-                "type": "minecraft:set_components",
-                "components": {
-                  "minecraft:entity_data": {
-                    "id": "plantz:cherrybomb"
-                  }
-                }
+                "type": "plantz:set_seed_packet",
+                "entity": "plantz:cherrybomb"
               }
             }
           ]

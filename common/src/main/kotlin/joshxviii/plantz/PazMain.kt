@@ -60,6 +60,7 @@ object PazMain {
 		PazBlocks.initialize()
 		PazItems.initialize()
 		PazLootTables.initialize()
+		PazLootFunctions.initialize()
 		PazEffects.initialize()
 		PazSyncedData.initialize()
 		PazCreativeTabs.initialize()

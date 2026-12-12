@@ -13,7 +13,10 @@
           "name": "plantz:seed_packet",
           "weight": 12,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:iceshroom" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:iceshroom"
+            }
           ]
         },
         {
@@ -21,7 +24,10 @@
           "name": "plantz:seed_packet",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:ice_peashooter" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:ice_peashooter"
+            }
           ]
         },
         {
@@ -29,7 +35,10 @@
           "name": "plantz:seed_packet",
           "weight": 4,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:winter_melon" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:winter_melon"
+            }
           ]
         },
         {
@@ -37,7 +46,16 @@
           "name": "minecraft:enchanted_book",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_enchantments", "enchantments": { "minecraft:frost_walker": { "type": "minecraft:uniform", "min": 1, "max": 2 } } }
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:frost_walker": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 2
+                }
+              }
+            }
           ]
         }
       ]

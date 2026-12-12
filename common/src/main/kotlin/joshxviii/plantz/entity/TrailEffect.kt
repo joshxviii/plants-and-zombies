@@ -8,7 +8,7 @@ data class TrailEffect(
     val width: Float = 0.35f,
     val color: Int = 0xFFFFFF,
     val lifetime: Int = 10,
-    val deadzone: Float = 0.03f
+    val deadzone: Float = 0.09f
 ) {
     fun emit(entity: Entity, widthScale: Float = 1f, yOffset: Double = entity.bbHeight * 0.5) {
         val level = entity.level()

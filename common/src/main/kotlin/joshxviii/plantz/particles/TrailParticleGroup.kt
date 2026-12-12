@@ -16,12 +16,6 @@ import net.minecraft.client.renderer.state.level.ParticleGroupRenderState
 import net.minecraft.world.phys.Vec3
 import kotlin.math.sqrt
 
-/**
- * Renders every [TrailParticle] as one camera-facing quad.
- *
- * Segments of a trail are spawned one per tick, so segment N's tail is segment N-1's head. A segment's head is sized
- * for its own age and its tail for its age + 1, which makes neighbouring segments meet and the trail taper smoothly.
- */
 class TrailParticleGroup(engine: ParticleEngine) : ParticleGroup<TrailParticle>(engine) {
     companion object {
         val TRAIL = RenderType.create(

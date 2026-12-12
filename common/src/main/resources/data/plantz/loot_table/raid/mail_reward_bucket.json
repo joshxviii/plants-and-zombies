@@ -13,7 +13,14 @@
           "name": "plantz:brain",
           "weight": 70,
           "modifier": [
-            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 2 } }
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
           ]
         },
         {
@@ -21,7 +28,10 @@
           "name": "plantz:seed_packet",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:peashooter" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:peashooter"
+            }
           ]
         },
         {
@@ -29,7 +39,10 @@
           "name": "plantz:seed_packet",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:sunflower" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:sunflower"
+            }
           ]
         },
         {
@@ -37,7 +50,10 @@
           "name": "plantz:seed_packet",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:wallnut" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:wallnut"
+            }
           ]
         }
       ]

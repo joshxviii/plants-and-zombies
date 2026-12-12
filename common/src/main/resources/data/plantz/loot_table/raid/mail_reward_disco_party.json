@@ -9,7 +9,14 @@
           "name": "plantz:brain",
           "weight": 60,
           "modifier": [
-            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 10 } }
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 10
+              }
+            }
           ]
         }
       ]
@@ -36,7 +43,10 @@
           "name": "plantz:seed_packet",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:hypnoshroom" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:hypnoshroom"
+            }
           ]
         },
         {

@@ -13,7 +13,14 @@
           "name": "plantz:brainz_alloy",
           "weight": 15,
           "modifier": [
-            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 10 } }
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 10
+              }
+            }
           ]
         },
         {
@@ -21,7 +28,14 @@
           "name": "minecraft:diamond",
           "weight": 10,
           "modifier": [
-            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 15 } }
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 15
+              }
+            }
           ]
         },
         {
@@ -29,7 +43,10 @@
           "name": "plantz:seed_packet",
           "weight": 8,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:electric_peashooter" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:electric_peashooter"
+            }
           ]
         },
         {
@@ -37,7 +54,10 @@
           "name": "plantz:seed_packet",
           "weight": 7,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:lightning_reed" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:lightning_reed"
+            }
           ]
         }
       ]

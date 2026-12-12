@@ -22,12 +22,8 @@
                   }
                 },
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:cherrybomb"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:cherrybomb"
                 }
               ]
             },
@@ -45,12 +41,8 @@
                   }
                 },
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:doomshroom"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:doomshroom"
                 }
               ]
             }

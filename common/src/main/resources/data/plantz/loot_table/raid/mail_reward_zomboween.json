@@ -9,7 +9,10 @@
           "name": "plantz:seed_packet",
           "weight": 22,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:pumpkin" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:pumpkin"
+            }
           ]
         },
         {
@@ -17,7 +20,10 @@
           "name": "plantz:seed_packet",
           "weight": 22,
           "modifier": [
-            { "type": "minecraft:set_components", "components": { "minecraft:entity_data": { "id": "plantz:grave_buster" } } }
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:grave_buster"
+            }
           ]
         },
         {

@@ -13,12 +13,8 @@
               "weight": 1,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:sunflower"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:sunflower"
                 }
               ]
             },
@@ -28,12 +24,8 @@
               "weight": 1,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:peashooter"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:peashooter"
                 }
               ]
             },
@@ -43,12 +35,8 @@
               "weight": 1,
               "modifier": [
                 {
-                  "type": "minecraft:set_components",
-                  "components": {
-                    "minecraft:entity_data": {
-                      "id": "plantz:wallnut"
-                    }
-                  }
+                  "type": "plantz:set_seed_packet",
+                  "entity": "plantz:wallnut"
                 }
               ]
             }
