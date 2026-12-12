@@ -50,6 +50,7 @@ object PazServerParticles {
     @JvmField val PAINT_BALL: ParticleType<PaintParticleOptions> = register("paint_ball", {PaintParticleOptions.CODEC}, {PaintParticleOptions.STREAM_CODEC})
     @JvmField val ELECTRIC_ARC: ParticleType<ElectricArcParticleOptions> = register("electric_arc", {ElectricArcParticleOptions.CODEC}, {ElectricArcParticleOptions.STREAM_CODEC})
     @JvmField val BEAM: ParticleType<BeamParticleOptions> = register("beam", { BeamParticleOptions.CODEC}, {BeamParticleOptions.STREAM_CODEC})
+    @JvmField val TRAIL: ParticleType<TrailParticleOptions> = register("trail", { TrailParticleOptions.CODEC}, {TrailParticleOptions.STREAM_CODEC})
 
     fun registerSimple(name: String): SimpleParticleType {
         val particleType = object : SimpleParticleType(false) {}
@@ -220,6 +221,40 @@ class BeamParticleOptions(
                 ByteBufCodecs.FLOAT, { it.width },
                 ByteBufCodecs.INT, { it.lifeTime },
                 { x, y, z, color, width, life -> BeamParticleOptions(Vec3(x,y,z), color, width, life) }
+            )
+    }
+}
+
+class TrailParticleOptions(
+    val targetPos: Vec3 = Vec3.ZERO,
+    val color: Int = 0xFFFFFF,
+    val width: Float = 0.15f,
+    val lifeTime: Int = 10
+) : ParticleOptions {
+
+    override fun getType(): ParticleType<TrailParticleOptions> = PazServerParticles.TRAIL
+
+    companion object {
+        val CODEC: MapCodec<TrailParticleOptions> = RecordCodecBuilder.mapCodec { builder ->
+            builder.group(
+                Codec.DOUBLE.optionalFieldOf("tx", 0.0).forGetter { it.targetPos.x },
+                Codec.DOUBLE.optionalFieldOf("ty", 0.0).forGetter { it.targetPos.y },
+                Codec.DOUBLE.optionalFieldOf("tz", 0.0).forGetter { it.targetPos.z },
+                ExtraCodecs.RGB_COLOR_CODEC.optionalFieldOf("color", 0xFFFFFF).forGetter { it.color },
+                Codec.FLOAT.optionalFieldOf("width", 0.15f).forGetter { it.width },
+                Codec.INT.optionalFieldOf("lifeTime", 10).forGetter { it.lifeTime }
+            ).apply(builder) { x, y, z, color, width, life -> TrailParticleOptions(Vec3(x, y, z), color, width, life) }
+        }
+
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, TrailParticleOptions> =
+            StreamCodec.composite(
+                ByteBufCodecs.DOUBLE, { it.targetPos.x },
+                ByteBufCodecs.DOUBLE, { it.targetPos.y },
+                ByteBufCodecs.DOUBLE, { it.targetPos.z },
+                ByteBufCodecs.INT, { it.color },
+                ByteBufCodecs.FLOAT, { it.width },
+                ByteBufCodecs.INT, { it.lifeTime },
+                { x, y, z, color, width, life -> TrailParticleOptions(Vec3(x, y, z), color, width, life) }
             )
     }
 }

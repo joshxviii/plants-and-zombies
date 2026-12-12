@@ -12,6 +12,8 @@ object PazParticles {
     val ELECTRIC_ARC = ParticleRenderType(pazResource("electric_arc").toString(), "electric_arc")
     @JvmField
     val BEAM = ParticleRenderType(pazResource("beam").toString(), "beam")
+    @JvmField
+    val TRAIL = ParticleRenderType(pazResource("trail").toString(), "trail")
 
     fun registerAll() {
         // particle groups
@@ -20,6 +22,9 @@ object PazParticles {
         }
         PazClientPlatform.registerParticleGroup(BEAM) {
             BeamParticleGroup(it)
+        }
+        PazClientPlatform.registerParticleGroup(TRAIL) {
+            TrailParticleGroup(it)
         }
 
         // particle providers
@@ -77,6 +82,10 @@ object PazParticles {
 
         PazClientPlatform.registerParticleProvider(PazServerParticles.BEAM) { _ ->
             BeamParticle.Provider()
+        }
+
+        PazClientPlatform.registerParticleProvider(PazServerParticles.TRAIL) { _ ->
+            TrailParticle.Provider()
         }
 
         PazClientPlatform.registerParticleProvider(PazServerParticles.ENERGIZED) { spriteSet ->

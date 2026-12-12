@@ -42,6 +42,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
         private const val MAX_VALUE = 64
         private const val MAX_AWARD_VALUE = 3
         private const val DEFAULT_LIFETIME = 750
+        private val TRAIL = TrailEffect(width = 0.4f, color = 0xFFD83A, lifetime = 10)
 
         @JvmStatic
         fun scaleForValue(value: Int): Float = 1.2f - (8.0f / (value.coerceAtLeast(1) + 8f))
@@ -134,6 +135,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
     override fun tick() {
         super.tick()
         if (level().isClientSide) {
+            TRAIL.emit(this, widthScale = scaleForValue(value))
             return
         }
 
