@@ -46,16 +46,12 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 10,
+          "weight": 3,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:bonkchoy",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "entity": "plantz:peashooter",
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -70,16 +66,12 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 5,
+          "weight": 3,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:repeater",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "entity": "plantz:sunflower",
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -98,16 +90,36 @@
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
-              "entity": "plantz:hypnoshroom",
-              "tier": {
+              "entity": "plantz:wallnut",
+              "tier": 1
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "plantz:set_seed_packet",
+              "entity": "plantz:cherrybomb",
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
-              "count": 1
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         }

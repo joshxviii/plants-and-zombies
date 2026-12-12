@@ -133,6 +133,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.BRAINZ_FLAG_BLOCK)
         output.accept(PazBlocks.PLANTZ_FLAG_BLOCK)
         output.accept(PazItems.TACO)
+        output.accept(PazItems.ZOMBURGER)
         output.accept(PazItems.ALMANAC)
         output.accept(PazItems.LETTER)
         if (PazConfig.SPLIT_ITEM_TABS) {

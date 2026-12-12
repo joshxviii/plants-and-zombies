@@ -177,6 +177,11 @@ object PazItems {
         properties = Item.Properties().food(FoodProperties.Builder().nutrition(10).saturationModifier(1.1f).build())
     )
     @JvmField
+    val ZOMBURGER: Item = registerItem(
+        "zomburger",
+        properties = Item.Properties().food(FoodProperties.Builder().nutrition(7).saturationModifier(0.8f).build())
+    )
+    @JvmField
     val DOOR_SHIELD: Item = registerItem(
         "door_shield", ::DoorShieldItem,
         properties = Item.Properties()

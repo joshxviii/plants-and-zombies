@@ -3,6 +3,41 @@
   "pools": [
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.35
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 15,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:football_helmet",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.8
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -99,53 +134,6 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.35
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "plantz:seed_packet",
-          "weight": 15,
-          "modifier": [
-            {
-              "type": "plantz:set_seed_packet",
-              "entity": "plantz:explode_o_nut",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:enchanted_book",
-          "weight": 15,
-          "modifier": [
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:protection": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "plantz:football_helmet",
-          "weight": 5
         }
       ]
     }

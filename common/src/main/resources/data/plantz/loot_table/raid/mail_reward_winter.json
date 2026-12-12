@@ -3,6 +3,36 @@
   "pools": [
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 10,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:frost_walker": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.8
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -72,80 +102,6 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.4
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "plantz:seed_packet",
-          "weight": 12,
-          "modifier": [
-            {
-              "type": "plantz:set_seed_packet",
-              "entity": "plantz:iceshroom",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "plantz:seed_packet",
-          "weight": 10,
-          "modifier": [
-            {
-              "type": "plantz:set_seed_packet",
-              "entity": "plantz:ice_peashooter",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "plantz:seed_packet",
-          "weight": 4,
-          "modifier": [
-            {
-              "type": "plantz:set_seed_packet",
-              "entity": "plantz:winter_melon",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:enchanted_book",
-          "weight": 10,
-          "modifier": [
-            {
-              "type": "minecraft:set_enchantments",
-              "enchantments": {
-                "minecraft:frost_walker": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 2
-                }
               }
             }
           ]
