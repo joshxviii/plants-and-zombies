@@ -10,8 +10,52 @@
 
 # Changelog 1.5.3
 ### Changes / Additions
+
+- Added "Plant Affinities"
+  - Affinities are sets of values a plant has that determine how it's attributes change with each Tier.
+  - Here is a list of each affinity and what it controls:
+| Affinity | Description |
+|:--------:| :---------|
+| Strength (STR) | Attack damage / Explosiveness|
+| Defense (DEF) | Armor |
+| Health (HP) | Max Health |
+|Movement Speed (SPD)| Movement speed|
+|Action Speed (A.SPD)| How fast the plant attacks/performs actions|
+| Specialty (SP)| How effective the plant's specialty is (Sun generation, Coffee Time, Hypnotizium, etc)|
+- Added "Plant Tiers"
+  - There are now 5 different tiers a plant can be. I, II, III, IV, and V.
+  - For now, Plants with a higher tier can only be obtained through raid rewards.
+- Updated Seed Packet raid rewards:
+| Wave         | Plant                                                           | Tier   |
+|:------------:|-----------------------------------------------------------------|:------:|
+| *Default Easy* ( Waves 1 - 6 ) | peashooter, sunflower, wallnut, potatomine, cherrybomb, chomper | II–III |
+| *Default Hard* ( Waves 7 - 20 )| wallnut, chomper, cabbagepult, kernelpult, melonpult, repeater, grave_buster | III–IV |
+| **Bucket Brigade**| seashroom, tanglekelp, wallnut, peashooter | II–III |
+| **Halftime**| wallnut, bonkchoy, squash, explode_o_nut                            | II–III |
+| **Disco**| sunshroom, hypnoshroom, electric_peashooter, lightning_reed        | II–III |
+| **Winter**| ice_peashooter, iceshroom, winter_melon                            | II–III |
+| **Zomboween**| pumpkin, scaredyshroom, grave_buster, fumeshroom                   | II–III |
+| **Army**| repeater, fire_peashooter, cabbagepult, melonpult, electric_peashooter | III–IV |
+| **Pirate**| seashroom, tanglekelp, cactus, cherrybomb                          | III–IV |
+| **League**| cherrybomb, doomshroom, explode_o_nut, chomper | III–IV |
+
+### Technical Changes / Fixes
+- Added `plant_affinity` data directory.
+  - The path for editing Plant Affinities is: `data/<namespace>/plant_affinity/<entity_name>.json`
+  - Example Format:
+```
+{
+  "strength": 2,
+  "defense": 1.0,
+  "health": 0.5,
+  "movement_speed": -0.01,
+  "action_speed": -0.04,
+  "speciality": 0.5
+}
+```
 - Removed reinforcement chance from Brainz Flag
-### Technical Changes
+
+
 
 # Changelog 1.5.2
 ### Plants & Zombies has migrated to 26.3!
