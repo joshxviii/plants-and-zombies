@@ -3,25 +3,15 @@
   "pools": [
     {
       "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "plantz:baron_staff",
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
-        "chance": 0.8
+        "chance": 0.85
       },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 3,
+          "weight": 15,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
@@ -45,7 +35,7 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 2,
+          "weight": 14,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
@@ -69,7 +59,7 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 2,
+          "weight": 14,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
@@ -93,7 +83,7 @@
         {
           "type": "minecraft:item",
           "name": "plantz:seed_packet",
-          "weight": 2,
+          "weight": 12,
           "modifier": [
             {
               "type": "plantz:set_seed_packet",
@@ -113,6 +103,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:baron_staff",
+          "weight": 1
         }
       ]
     }

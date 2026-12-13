@@ -149,15 +149,23 @@ class AlmanacMenu(
         server.getAlmanacManager().setSeedPackets(ownerId, stacks)
     }
 
-    private fun tryInsert(stack: ItemStack): Boolean {
+    private fun tryInsert(stack: ItemStack, source: Slot): Boolean {
         val index = plantTypes.indexOf(plantTypeOf(stack) ?: return false)
-        if (index < 0 || !collection.getItem(index).isEmpty) return false
+        if (index < 0) return false
+        val old = collection.getItem(index).copy()
+        if (!old.isEmpty && stack.count != 1) return false
         collection.setItem(index, stack.copyWithCount(1))
         stack.shrink(1)
+        if (!old.isEmpty) {
+            source.setByPlayer(old)
+            swapped = true
+        }
         selectedData.set(index)
         setTabAndPage(AlmanacTab.SEED_PACKETS.ordinal, index / SLOTS_PER_PAGE)
         return true
     }
+
+    private var swapped = false
 
     private fun setTabAndPage(newTab: Int, newPage: Int) {
         val safeTab = newTab.coerceIn(0, AlmanacTab.entries.lastIndex)
@@ -202,13 +210,15 @@ class AlmanacMenu(
 
         val stack = slot.item
         val original = stack.copy()
+        swapped = false
         val moved = when {
             slotIndex < plantCount -> moveItemStackTo(stack, plantCount, slots.size, true)
-            !readOnly && tryInsert(stack) -> true
+            !readOnly && tryInsert(stack, slot) -> true
             slotIndex < plantCount + 27 -> moveItemStackTo(stack, plantCount + 27, slots.size, false)
             else -> moveItemStackTo(stack, plantCount, plantCount + 27, false)
         }
         if (!moved) return ItemStack.EMPTY
+        if (swapped) { slot.setChanged(); return ItemStack.EMPTY }
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         return original
     }

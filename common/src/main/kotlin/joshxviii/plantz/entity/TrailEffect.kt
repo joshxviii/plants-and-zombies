@@ -8,7 +8,7 @@ data class TrailEffect(
     val width: Float = 0.35f,
     val color: Int = 0xFFFFFF,
     val lifetime: Int = 10,
-    val deadzone: Float = 0.09f
+    val movementDeadzone: Float = 0.07f
 ) {
     fun emit(entity: Entity, widthScale: Float = 1f, yOffset: Double = entity.bbHeight * 0.5) {
         val level = entity.level()
@@ -16,7 +16,7 @@ data class TrailEffect(
 
         val from = Vec3(entity.xOld, entity.yOld + yOffset, entity.zOld)
         val to = Vec3(entity.x, entity.y + yOffset, entity.z)
-        if (from.distanceToSqr(to) < deadzone * deadzone) return
+        if (from.distanceToSqr(to) < movementDeadzone * movementDeadzone) return
 
         level.addParticle(
             TrailParticleOptions(to, color, width * widthScale, lifetime.coerceAtLeast(1)),

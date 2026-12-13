@@ -13,5 +13,5 @@
       ]
     }
   ],
-  "random_sequence": "minecraft:chests/raid/league_mail_rewards"
+  "random_sequence": "minecraft:raid/mail_reward_zomboss"
 }

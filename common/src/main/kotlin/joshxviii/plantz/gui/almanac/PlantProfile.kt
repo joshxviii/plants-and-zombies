@@ -3,7 +3,9 @@ package joshxviii.plantz.gui.almanac
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.api.PlantAffinityManager
+import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
+import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.renderer.entity.plant.PlantRenderState
@@ -22,6 +24,8 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes
 import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
@@ -40,6 +44,16 @@ object PlantProfile {
     private const val ICON_SIZE = 10
     private val ICON_SUN = pazResource("textures/gui/almanac/info_icon_sun.png")
     private val ICON_HEALTH = pazResource("textures/gui/almanac/info_icon_health.png")
+    private val STAT_ICONS = PlantAffinity.Stat.entries.associateWith {
+        if (it == PlantAffinity.Stat.HEALTH) ICON_HEALTH else pazResource("textures/gui/almanac/info_icon_${it.key}.png")
+    }
+    private const val AFFINITY_ROW_HEIGHT = 10
+    private const val AFFINITY_GOOD = 0xFF2E7D32.toInt()
+    private const val AFFINITY_BAD = 0xFFB3261E.toInt()
+
+    private const val MODEL_BOX_WIDTH = 44
+    private const val MODEL_BOX_HEIGHT = 64
+    private val MODEL_BOX = pazResource("textures/gui/almanac/model_box.png")
 
     private const val MODEL_PLATFORM_WIDTH = 83
     private const val MODEL_PLATFORM_HEIGHT = 21
@@ -60,7 +74,7 @@ object PlantProfile {
     private val previewData = HashMap<EntityType<*>, Any?>()
 
     private const val DETAIL_LEFT = 104
-    private const val DETAIL_TOP = 68
+    private const val DETAIL_TOP = 56
     private const val DETAIL_RIGHT_MARGIN = 14
     private const val DETAIL_BOTTOM_MARGIN = 14
     private const val SCROLL_THUMB_WIDTH = 6
@@ -92,9 +106,14 @@ object PlantProfile {
 
         if (detailedView) {
             val left = x + DETAIL_LEFT
-            renderEntity(graphics, entity, itemStack, left, y + 12, left + 44, y + 64, known)
+            graphics.blit(RenderPipelines.GUI_TEXTURED, MODEL_BOX, left + 2, y + 11, 0f, 0f, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT)
+            renderEntity(graphics, entity, itemStack, left, y + 12, left + MODEL_BOX_WIDTH, y + 12 + MODEL_BOX_HEIGHT, known)
+            if (known && entity is Plant) {
+                val title = entity.tier.title
+                graphics.text(font, title.visualOrderText, x + width - 9 - font.width(title), y + 13, TEXT_COLOR, false)
+            }
             if (!known) blitUnknown(graphics, left + 22, y + 40, 0.45f)
-            renderDetails(graphics, entity, known, x+4, y, width, height)
+            renderDetails(graphics, entity, itemStack, known, x+4, y, width, height)
         }
         else {
             renderPlantModel(graphics, entity, itemStack, x+(width/2)+5, y+20, width-30, height-30)
@@ -109,7 +128,7 @@ object PlantProfile {
         graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN, centerX - w / 2, centerY - h, 0f, 0f, w, h, w, h)
     }
 
-    private fun renderDetails(graphics: GuiGraphicsExtractor, entity: Entity?, known: Boolean, x: Int, y: Int, width: Int, height: Int) {
+    private fun renderDetails(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, known: Boolean, x: Int, y: Int, width: Int, height: Int) {
         val type = entity?.type
         val left = x + DETAIL_LEFT
         val right = x + width - DETAIL_RIGHT_MARGIN
@@ -120,17 +139,22 @@ object PlantProfile {
         val lines = if (type == null) emptyList() else if (!known) font.split(Component.literal("???"), right - left) else {
             val key = "almanac.plantz.details.${BuiltInRegistries.ENTITY_TYPE.getKey(type).path}"
             val description = if (Language.getInstance().has(key)) font.split(Component.translatable(key), textWidth) else emptyList()
-            affinityLines(type).flatMap { font.split(it, textWidth) } + description
+            description
         }
+        val affinity = if (type != null && known) affinityOf(type) else null
+        val tier = (entity as? Plant)?.tier ?: PlantTier.getDefault()
+        val affinityHeight = if (affinity == null) 0 else (1 + PlantAffinity.Stat.entries.size) * AFFINITY_ROW_HEIGHT + 4
         viewHeight = bottom - top
-        contentHeight = lines.size * 9
+        contentHeight = affinityHeight + lines.size * 9
         scroll = scroll.coerceIn(0f, maxScroll)
         scrollTrackX = right - SCROLL_THUMB_WIDTH
         scrollTrackY = top
 
         graphics.enableScissor(left, top, right, bottom)
+        val textTop = top + affinityHeight - scroll.toInt()
+        if (affinity != null) renderAffinity(graphics, affinity, tier, left, top - scroll.toInt())
         lines.forEachIndexed { i, line ->
-            graphics.text(font, line, left, top + i * 9 - scroll.toInt(), TEXT_COLOR, false)
+            graphics.text(font, line, left, textTop + i * 9, TEXT_COLOR, false)
         }
         graphics.disableScissor()
 
@@ -141,18 +165,29 @@ object PlantProfile {
         }
     }
 
-    private fun affinityLines(type: EntityType<*>): List<Component> {
-        val access = mc.level?.registryAccess() ?: return emptyList()
-        val affinity = PlantAffinityManager.get(access, type)
-        if (affinity.isNeutral()) return emptyList()
+    private fun affinityOf(type: EntityType<*>): PlantAffinity? {
+        val access = mc.level?.registryAccess() ?: return null
+        return PlantAffinityManager.get(access, type).takeUnless { it.isNeutral() }
+    }
+
+    private fun percent(value: Double) = String.format("%d%%", (value * 100).roundToInt())
+
+    private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, x: Int, y: Int) {
         val header = Component.translatable("gui.plantz.almanac.affinity").withStyle(ChatFormatting.BOLD)
-        val stats = PlantAffinity.Stat.entries.map { stat ->
-            val value = affinity[stat]
-            val color = if (value > 0) ChatFormatting.DARK_GREEN else if (value < 0) ChatFormatting.DARK_RED else ChatFormatting.GRAY
-            val percent = Component.literal(String.format("%+d%%", (value * 100).roundToInt())).withStyle(color)
-            Component.translatable("gui.plantz.almanac.affinity.stat", Component.translatable(stat.translationKey), percent)
+        graphics.text(font, header, x, y + 1, TEXT_COLOR, false)
+        PlantAffinity.Stat.entries.forEachIndexed { i, stat ->
+            val rowY = y + (i + 1) * AFFINITY_ROW_HEIGHT + 1
+            val default = affinity[stat]
+            val current = affinity.bonusAt(stat, tier)
+            graphics.blit(RenderPipelines.GUI_TEXTURED, STAT_ICONS.getValue(stat), x, rowY - 1, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE)
+            val defaultText = percent(default)
+            val textX = x + ICON_SIZE + 3
+            graphics.text(font, defaultText, textX, rowY, TEXT_COLOR, false)
+            if (current > 0) {
+                val color = if (current < default) AFFINITY_BAD else AFFINITY_GOOD
+                graphics.text(font, "(+${percent(current)})", textX + font.width(defaultText) + 4, rowY, color, false)
+            }
         }
-        return listOf(header) + stats + Component.empty()
     }
 
     fun scrollBy(amount: Float) {
@@ -176,13 +211,13 @@ object PlantProfile {
         graphics.blit(RenderPipelines.GUI_TEXTURED, NAMEPLATE, centerX - (NAMEPLATE_WIDTH/2), y + NAME_Y - 1, 0f, 0f, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT)
         graphics.text(font, name.visualOrderText, centerX - (font.width(name)/2), y + NAME_Y, TEXT_COLOR, false)
 
-        val health = if (entity == null || !known) "???" else "${(entity as? LivingEntity)?.maxHealth ?: 0f}"
-        val sunCost = if (entity == null || !known) "???" else "${PazConfig.getSunCost(type)}"
+        if (known && entity is Plant) {
+            val title = entity.tier.title
+            graphics.text(font, title.visualOrderText, centerX - font.width(title) / 2, y + DESCRIPTION_TOP + 10, TEXT_COLOR, false)
+        }
 
-        val infoY = y + DESCRIPTION_TOP
-        val infoX = x + 10 + (width / 2)
-        infoStat(graphics, sunCost, ICON_SUN, infoX, infoY)
-        infoStat(graphics, health, ICON_HEALTH, infoX, infoY + 12)
+        val sunCost = if (entity == null || !known) "???" else "${PazConfig.getSunCost(type)}"
+        //infoStat(graphics, sunCost, ICON_SUN, centerX - 40, y + DESCRIPTION_TOP)
     }
 
     private fun renderPlantModel(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int) {
@@ -199,6 +234,8 @@ object PlantProfile {
         if (entity == null) return
         val name = if (known) itemStack?.get(DataComponents.CUSTOM_NAME)?.string ?: "" else ""
         if (known) itemStack?.get(DataComponents.ENTITY_DATA)?.loadInto(entity)
+        // loading sets the tier without applying its attribute modifiers, so apply them and fill health
+        if (known && entity is Plant) entity.applyAffinity(healToFull = true)
         val partial = mc.deltaTracker.getGameTimeDeltaPartialTick(true)
         val state = mc.entityRenderDispatcher.extractEntity(entity, 1f)
 
@@ -212,6 +249,7 @@ object PlantProfile {
             state.customName = name
             state.bodyRot = 0f
             state.yRot = 0f
+            state.prepareTextures()
         }
         val size = max(max(state.boundingBoxHeight, state.boundingBoxWidth), 0.1f)
         val scale = (y2 - y) * 0.7f / size * 0.45f

@@ -318,9 +318,6 @@ open class PlantRenderState : LivingEntityRenderState() {
     fun hasIdentityRotation(): Boolean =
         rotations.x == 0f && rotations.y == 0f && rotations.z == 0f && rotations.w == 1f
 
-    /**
-     * Resolves every texture this state needs. Call once per extraction, after the fields above are set,
-     */
     fun prepareTextures() {
         val magicName = validMagicName(customName)
         bodySuffixes = buildList {
