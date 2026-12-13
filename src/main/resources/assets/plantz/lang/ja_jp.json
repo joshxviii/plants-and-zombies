@@ -118,7 +118,7 @@
   "commands.plantz.raid.wave_start.unknown_boss_type": "不明なボスタイプ：%s",
 
   "event.plantz.zombie_raid": "ゾンビ襲撃",
-  "event.plantz.zombie_raid.start": "ゾンビがやってくる...",
+  "event.plantz.zombie_raid.start": "ゾンビがやってくる…",
   "event.plantz.zombie_raid.start.after_credits": "ゾンビたちがさらに強くなって戻ってくる……",
   "event.plantz.zombie_raid.huge_wave": "ゾンビの大群が接近中！",
   "event.plantz.zombie_raid.final_wave": "最終ヴィーブ！",
@@ -136,7 +136,7 @@
   "event.plantz.zombie_raid.wave.zomboss": "ゾンボス",
   "event.plantz.zombie_raid.victory": "ゾンビをすべて倒した！",
   "event.plantz.zombie_raid.victory_title": "勝利！",
-  "event.plantz.zombie_raid.defeat": "旗が破壊された...",
+  "event.plantz.zombie_raid.defeat": "旗が破壊された…",
   "event.plantz.zombie_raid.defeat_title": "敗北",
 
   "effect.plantz.zombie_omen": "ゾンビの予感",
@@ -469,7 +469,7 @@
   "container.plantz.send_mail": "メールを郵送",
   "container.plantz.mailbox_coords": "%d, %d, %d",
   "container.plantz.mailbox_coords_mini": "%s（%s）",
-  "container.plantz.address_search": "郵便箱探し中...",
+  "container.plantz.address_search": "郵便箱探し中…",
   "container.plantz.no_address": "他の郵便箱は見つかりませんでした。",
   "container.plantz.mailbox_full": "郵便箱がいっぱいです！",
   "container.plantz.mailbox_success": "送信完了！",
