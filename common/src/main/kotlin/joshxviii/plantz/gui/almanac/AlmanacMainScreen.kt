@@ -14,6 +14,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState
 import net.minecraft.core.component.DataComponents
 import net.minecraft.locale.Language
@@ -52,11 +53,13 @@ class AlmanacMainScreen(
         private val BACKGROUND = pazResource("textures/gui/almanac/background.png")
         private val PAPER_BACKGROUND = pazResource("textures/gui/almanac/paper_background.png")
         private val PAPER_DETAILS_BACKGROUND = pazResource("textures/gui/almanac/paper_details_background.png")
+        private val PAPER_INFORMATION_BACKGROUND = pazResource("textures/gui/almanac/paper_information_background.png")
         private val INVENTORY_BACKGROUND = pazResource("textures/gui/letter/inventory.png")
         private val PLANT_SLOT = pazResource("textures/gui/almanac/plant_slot.png")
         private val PLANT_SLOT_SELECTED = pazResource("textures/gui/almanac/plant_slot_selected.png")
         private val PAGE_BACK = pazResource("textures/gui/almanac/page_back.png")
         private val PAGE_FORWARD = pazResource("textures/gui/almanac/page_forward.png")
+        private val PAGE_INDEX = pazResource("textures/gui/almanac/page_index.png")
         private val DETAILS_BUTTON = pazResource("textures/gui/almanac/details_button.png")
         private val DETAILS_BUTTON_HOVER = pazResource("textures/gui/almanac/details_button_hover.png")
 
@@ -66,6 +69,8 @@ class AlmanacMainScreen(
     private lateinit var backButton: PazButton
     private lateinit var forwardButton: PazButton
     private lateinit var detailsButton: PazButton
+    private lateinit var indexButton: PazButton
+    private val infoView = AlmanacInfoView(menu)
 
     override fun init() {
         super.init()
@@ -93,6 +98,13 @@ class AlmanacMainScreen(
                 sound = SoundEvents.BOOK_PAGE_TURN,
             )
         )
+        indexButton = addRenderableWidget(
+            PazButton(
+                leftPos + (BACKGROUND_WIDTH - PAGE_BUTTON_WIDTH) / 2, topPos + BACKGROUND_HEIGHT - 10, PAGE_BUTTON_WIDTH, PAGE_BUTTON_HEIGHT,
+                { navigate(AlmanacTab.INFO.ordinal, 0) }, PAGE_INDEX,
+                sound = SoundEvents.BOOK_PAGE_TURN,
+            ).also { it.setTooltip(Tooltip.create(Component.translatable("gui.plantz.almanac.info.contents"))) }
+        )
         detailsButton = addRenderableWidget(
             PazButton(
                 leftPos + BACKGROUND_WIDTH - DETAILS_BUTTON_WIDTH - 9, topPos + 23,
@@ -110,9 +122,15 @@ class AlmanacMainScreen(
 
     private fun updateButtons() {
         val seedTab = menu.tab == AlmanacTab.SEED_PACKETS.ordinal
+        val reading = menu.tab == AlmanacTab.INFO.ordinal && infoView.entryIndex >= 0
         backButton.visible = seedTab && menu.page > 0
         forwardButton.visible = seedTab && menu.page < menu.pageCount - 1
+        indexButton.visible = reading
         detailsButton.visible = seedTab
+    }
+
+    private fun playPageTurn() {
+        Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0f))
     }
 
     private var lastSelected = -1
@@ -127,6 +145,7 @@ class AlmanacMainScreen(
     private var skipRelease = false
     override fun mouseReleased(event: MouseButtonEvent): Boolean {
         draggingScroll = false
+        draggingInfoScroll = false
         if (skipRelease) {
             skipRelease = false
             return true
@@ -135,9 +154,14 @@ class AlmanacMainScreen(
     }
 
     private var draggingScroll = false
+    private var draggingInfoScroll = false
     override fun mouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean {
         if (menu.detailedView && menu.tab == AlmanacTab.SEED_PACKETS.ordinal && x >= leftPos + BACKGROUND_WIDTH / 2) {
             PlantProfile.scrollBy((-scrollY * 9).toFloat())
+            return true
+        }
+        if (menu.tab == AlmanacTab.INFO.ordinal && infoView.overView(x, y)) {
+            infoView.scrollBy((-scrollY * 12).toFloat())
             return true
         }
         return super.mouseScrolled(x, y, scrollX, scrollY)
@@ -148,10 +172,27 @@ class AlmanacMainScreen(
             PlantProfile.scrollToMouse(event.y)
             return true
         }
+        if (draggingInfoScroll) {
+            infoView.scrollToMouse(event.y)
+            return true
+        }
         return super.mouseDragged(event, dx, dy)
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        if (menu.tab == AlmanacTab.INFO.ordinal) {
+            if (infoView.overScrollbar(event.x, event.y)) {
+                draggingInfoScroll = true
+                infoView.scrollToMouse(event.y)
+                return true
+            }
+            val page = infoView.click(event.x, event.y)
+            if (page != null) {
+                playPageTurn()
+                navigate(AlmanacTab.INFO.ordinal, page)
+                return true
+            }
+        }
         if (menu.detailedView && PlantProfile.overScrollTrack(event.x, event.y)) {
             draggingScroll = true
             PlantProfile.scrollToMouse(event.y)
@@ -182,13 +223,22 @@ class AlmanacMainScreen(
     override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         super.extractBackground(graphics, mouseX, mouseY, a)
         blit(graphics, BACKGROUND, leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT)
-        blit(graphics, if (menu.detailedView && menu.tab == AlmanacTab.SEED_PACKETS.ordinal) PAPER_DETAILS_BACKGROUND else PAPER_BACKGROUND, leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT)
+        val paper = when {
+            menu.tab == AlmanacTab.INFO.ordinal -> PAPER_INFORMATION_BACKGROUND
+            menu.detailedView && menu.tab == AlmanacTab.SEED_PACKETS.ordinal -> PAPER_DETAILS_BACKGROUND
+            else -> PAPER_BACKGROUND
+        }
+        blit(graphics, paper, leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT)
         blit(
             graphics, INVENTORY_BACKGROUND,
             leftPos + AlmanacMenu.INVENTORY_X - 8, topPos + AlmanacMenu.INVENTORY_Y - 7,
             INVENTORY_WIDTH, INVENTORY_HEIGHT
         )
 
+        if (menu.tab == AlmanacTab.INFO.ordinal) {
+            infoView.extract(graphics, leftPos, topPos, mouseX, mouseY)
+            return
+        }
         if (menu.tab != AlmanacTab.SEED_PACKETS.ordinal) return
 
         menu.slots.take(menu.plantCount).filter { it.isActive }.forEach { slot ->

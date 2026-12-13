@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:seed_packet",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:sunflower\",tier:3}"
+      }
+    },
+    "title": {
+      "translate": "advancements.plantz.level_up"
+    },
+    "description": {
+      "translate": "advancements.plantz.level_up.description"
+    }
+  },
+  "parent": "plantz:grow_plant_seeds",
+  "criteria": {
+    "obtain_tiered_seed": {
+      "trigger": "plantz:obtain_tiered_seed"
+    }
+  },
+  "sends_telemetry_event": false
+}

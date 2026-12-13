@@ -39,8 +39,8 @@ import java.util.function.IntFunction
 import kotlin.math.pow
 
 enum class WaveType(
-    private val minWave: Int,
-    private val maxWave: Int,
+    val minWave: Int,
+    val maxWave: Int,
     private val creditsRequired: Boolean,
     private val weightFn: (ZombieRaid, Boolean) -> Float,
     private val spawnFn: (ZombieRaid, Boolean) -> List<WaveSpawnEntry>,

@@ -27,11 +27,6 @@ class AlmanacTabButton(
         private const val TAB_HEIGHT = 14
         private val TAB_SELECTED = pazResource("textures/gui/almanac/tab_selected.png")
         private val TAB_UNSELECTED = pazResource("textures/gui/almanac/tab_unselected.png")
-        private val TAB_ICONS = listOf(
-            pazResource("textures/gui/almanac/tab_icon_plant.png"),
-            pazResource("textures/gui/almanac/tab_icon_zombie.png"),
-            pazResource("textures/gui/almanac/tab_icon_info.png")
-        )
     }
 
     init {
@@ -40,6 +35,6 @@ class AlmanacTabButton(
 
     override fun extractContents(graphics: GuiGraphicsExtractor, mx: Int, my: Int, a: Float) {
         super.extractContents(graphics, mx, my, a)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TAB_ICONS[tab.ordinal], x, y + if (isPressed()) 0 else 2, 0f, 0f, width, height, width, height)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, tab.icon, x, y + if (isPressed()) 0 else 2, 0f, 0f, width, height, width, height)
     }
 }

@@ -180,7 +180,7 @@ object PazCreativeTabs {
         }
 
         // gnome
-        if (PazConfig.SPLIT_ITEM_TABS) output.accept(PazItems.GNOME_SPAWN_EGG)
+        if (PazConfig.SPLIT_ITEM_TABS && PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.GNOME_SPAWN_EGG)
 
         // blueprints
         if (PazConfig.SPLIT_ITEM_TABS && PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {

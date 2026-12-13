@@ -7,6 +7,7 @@
     "BiomeDataMixin",
     "BlocksAttacksBreakChanceMixin",
     "EntityMixin",
+    "InventoryChangeTriggerMixin",
     "LivingEntityAccessor",
     "LivingEntityMixin",
     "LivingEntityProtectsHeadMixin",

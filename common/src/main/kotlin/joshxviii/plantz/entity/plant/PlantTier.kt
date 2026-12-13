@@ -6,6 +6,7 @@ import joshxviii.plantz.PazEntities
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
 import net.minecraft.ChatFormatting
+import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.ByteBufCodecs
@@ -24,6 +25,7 @@ enum class PlantTier(val value: Int, val color: Int) : StringRepresentable {
     fun seedPacketTexture() = pazResource("item/seed_packet/${this.getSerializedName()}")
 
     val isMax: Boolean get() = this == entries.last()
+    val displayName: Component get() = Component.translatable("plantz.tier.${getSerializedName()}").withColor(color)
     val title: Component get() = Component.translatable("chat.square_brackets", Component.translatable("plantz.tier.${getSerializedName()}").withColor(color)).withStyle(ChatFormatting.DARK_GRAY)
 
     fun next(): PlantTier = entries[(ordinal + 1).coerceAtMost(entries.lastIndex)]
@@ -31,6 +33,11 @@ enum class PlantTier(val value: Int, val color: Int) : StringRepresentable {
 
     override fun getSerializedName(): String = this.name.lowercase()
     companion object {
+        @JvmStatic
+        fun isTiered(stack: ItemStack): Boolean =
+            stack.item is SeedPacketItem &&
+                (stack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0) > 0
+
         fun getDefault(): PlantTier = TIER_1
         fun fromOrdinal(ordinal: Int): PlantTier = entries.getOrElse(ordinal) { getDefault() }
 

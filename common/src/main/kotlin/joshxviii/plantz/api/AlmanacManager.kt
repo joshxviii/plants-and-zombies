@@ -15,6 +15,7 @@ import java.util.UUID
 data class AlmanacData(
     val seedPackets: List<ItemStack> = emptyList(),
     val zombieProgress: Set<Identifier> = emptySet(),
+    val infoSeen: Set<Identifier> = emptySet(),
 ) {
     companion object {
         const val MAX_SEED_PACKETS = 512
@@ -25,7 +26,9 @@ data class AlmanacData(
                     .forGetter(AlmanacData::seedPackets),
                 Identifier.CODEC.listOf().optionalFieldOf("zombie_progress", emptyList())
                     .forGetter { it.zombieProgress.toList() },
-            ).apply(instance) { packets, zombies -> AlmanacData(packets, zombies.toSet()) }
+                Identifier.CODEC.listOf().optionalFieldOf("info_seen", emptyList())
+                    .forGetter { it.infoSeen.toList() },
+            ).apply(instance) { packets, zombies, seen -> AlmanacData(packets, zombies.toSet(), seen.toSet()) }
         }
     }
 }
@@ -46,6 +49,12 @@ class AlmanacManager private constructor(
 
     fun setSeedPackets(player: UUID, seedPackets: List<ItemStack>) =
         set(player, get(player).copy(seedPackets = seedPackets.map { it.copy() }))
+
+    fun setInfoSeen(player: UUID, seen: Set<Identifier>) {
+        val data = get(player)
+        if (data.infoSeen == seen) return
+        set(player, data.copy(infoSeen = seen))
+    }
 
     fun discoverZombie(player: UUID, zombie: Identifier) {
         val data = get(player)

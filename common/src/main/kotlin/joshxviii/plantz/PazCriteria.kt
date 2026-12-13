@@ -17,6 +17,9 @@ object PazCriteria {
     val BOWLING_TRIGGER: WallNutBowlingTrigger = registerTrigger("wallnut_bowling", WallNutBowlingTrigger())
 
     @JvmField
+    val OBTAIN_TIERED_SEED = registerCriteria("obtain_tiered_seed", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
+
+    @JvmField
     val SEND_MAIL = registerCriteria("send_mail", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
 
     @JvmField

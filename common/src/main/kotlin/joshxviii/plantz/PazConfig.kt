@@ -231,11 +231,14 @@ object PazConfig {
     }
 
     fun getTameChance(type: EntityType<*>?): Double {
+        return tameChanceForCost(getSunCost(type))
+    }
+
+    fun tameChanceForCost(cost: Int): Double {
         val a = server.sunCostTamingThreshold
-        val sunCost = getSunCost(type).coerceAtMost(a)
+        val sunCost = cost.coerceAtMost(a)
         val weight = 3 // higher weight = harder to tame
-        val chance = ((a - sunCost).toDouble() / (a + sunCost).toDouble()).pow(weight).coerceIn(0.02, 1.0)
-        return chance
+        return ((a - sunCost).toDouble() / (a + sunCost).toDouble()).pow(weight).coerceIn(0.02, 1.0)
     }
 
     fun putDefaultSunCost(entityId: Identifier, sunCost: Int) {

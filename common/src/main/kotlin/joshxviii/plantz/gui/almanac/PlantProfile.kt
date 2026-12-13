@@ -234,7 +234,6 @@ object PlantProfile {
         if (entity == null) return
         val name = if (known) itemStack?.get(DataComponents.CUSTOM_NAME)?.string ?: "" else ""
         if (known) itemStack?.get(DataComponents.ENTITY_DATA)?.loadInto(entity)
-        // loading sets the tier without applying its attribute modifiers, so apply them and fill health
         if (known && entity is Plant) entity.applyAffinity(healToFull = true)
         val partial = mc.deltaTracker.getGameTimeDeltaPartialTick(true)
         val state = mc.entityRenderDispatcher.extractEntity(entity, 1f)

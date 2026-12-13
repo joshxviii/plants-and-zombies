@@ -2,6 +2,7 @@ package joshxviii.plantz.item.component
 
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import joshxviii.plantz.pazResource
 import net.minecraft.ChatFormatting
 import net.minecraft.core.UUIDUtil
 import net.minecraft.core.component.DataComponentGetter
@@ -9,6 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.TooltipProvider
@@ -57,8 +59,8 @@ data class AlmanacDataComponent(
     }
 }
 
-enum class AlmanacTab {
-    SEED_PACKETS,
-    ZOMBIES,
-    INFO
+enum class AlmanacTab(val icon: Identifier) {
+    INFO(pazResource("textures/gui/almanac/tab_icon_info.png")),
+    SEED_PACKETS(pazResource("textures/gui/almanac/tab_icon_plant.png")),
+    ZOMBIES(pazResource("textures/gui/almanac/tab_icon_zombie.png")),
 }
