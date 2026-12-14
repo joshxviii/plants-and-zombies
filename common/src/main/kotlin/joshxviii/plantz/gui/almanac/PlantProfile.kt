@@ -1,6 +1,7 @@
 package joshxviii.plantz.gui.almanac
 
 import joshxviii.plantz.PazConfig
+import joshxviii.plantz.ai.goal.ActionGoal
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.entity.plant.Plant
@@ -48,6 +49,8 @@ object PlantProfile {
         if (it == PlantAffinity.Stat.HEALTH) ICON_HEALTH else pazResource("textures/gui/almanac/info_icon_${it.key}.png")
     }
     private const val AFFINITY_ROW_HEIGHT = 10
+    private const val RAW_STAT_LEFT = -44
+    private const val RAW_STAT_RIGHT = 2
     private const val AFFINITY_GOOD = 0xFF2E7D32.toInt()
     private const val AFFINITY_BAD = 0xFFB3261E.toInt()
 
@@ -94,7 +97,7 @@ object PlantProfile {
         idleAnimationState.startIfStopped(0)
     }
 
-    fun extractProfile(graphics: GuiGraphicsExtractor, type: EntityType<*>, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, detailedView: Boolean) {
+    fun extractProfile(graphics: GuiGraphicsExtractor, type: EntityType<*>, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, detailedView: Boolean, mouseX: Int, mouseY: Int) {
         val level = mc.level ?: return
         val data = itemStack?.get(DataComponents.ENTITY_DATA)
         if (previewData[type] != data) {
@@ -110,14 +113,14 @@ object PlantProfile {
             renderEntity(graphics, entity, itemStack, left, y + 12, left + MODEL_BOX_WIDTH, y + 12 + MODEL_BOX_HEIGHT, known)
             if (known && entity is Plant) {
                 val title = entity.tier.title
-                graphics.text(font, title.visualOrderText, x + width - 9 - font.width(title), y + 13, TEXT_COLOR, false)
+                graphics.text(font, title.visualOrderText, x + width - 10 - font.width(title), y + 13, TEXT_COLOR, true)
             }
             if (!known) blitUnknown(graphics, left + 22, y + 40, 0.45f)
-            renderDetails(graphics, entity, itemStack, known, x+4, y, width, height)
+            renderDetails(graphics, entity, itemStack, known, x+4, y, width, height, mouseX, mouseY)
         }
         else {
             renderPlantModel(graphics, entity, itemStack, x+(width/2)+5, y+20, width-30, height-30)
-            renderPlantInformation(graphics, entity, itemStack, x, y, width, height)
+            renderPlantInformation(graphics, entity, itemStack, x, y, width, height, mouseX, mouseY)
         }
     }
 
@@ -128,7 +131,7 @@ object PlantProfile {
         graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN, centerX - w / 2, centerY - h, 0f, 0f, w, h, w, h)
     }
 
-    private fun renderDetails(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, known: Boolean, x: Int, y: Int, width: Int, height: Int) {
+    private fun renderDetails(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, known: Boolean, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int) {
         val type = entity?.type
         val left = x + DETAIL_LEFT
         val right = x + width - DETAIL_RIGHT_MARGIN
@@ -152,7 +155,7 @@ object PlantProfile {
 
         graphics.enableScissor(left, top, right, bottom)
         val textTop = top + affinityHeight - scroll.toInt()
-        if (affinity != null) renderAffinity(graphics, affinity, tier, left, top - scroll.toInt())
+        if (affinity != null) renderAffinity(graphics, affinity, tier, entity as? Plant, left, top - scroll.toInt(), mouseX, mouseY, top, bottom)
         lines.forEachIndexed { i, line ->
             graphics.text(font, line, left, textTop + i * 9, TEXT_COLOR, false)
         }
@@ -172,7 +175,7 @@ object PlantProfile {
 
     private fun percent(value: Double) = String.format("%d%%", (value * 100).roundToInt())
 
-    private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, x: Int, y: Int) {
+    private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, plant: Plant?, x: Int, y: Int, mouseX: Int, mouseY: Int, clipTop: Int, clipBottom: Int) {
         val header = Component.translatable("gui.plantz.almanac.affinity").withStyle(ChatFormatting.BOLD)
         graphics.text(font, header, x, y + 1, TEXT_COLOR, false)
         PlantAffinity.Stat.entries.forEachIndexed { i, stat ->
@@ -186,6 +189,10 @@ object PlantProfile {
             if (current > 0) {
                 val color = if (current < default) AFFINITY_BAD else AFFINITY_GOOD
                 graphics.text(font, "(+${percent(current)})", textX + font.width(defaultText) + 4, rowY, color, false)
+            }
+            val rowRight = textX + font.width(defaultText) + if (current > 0) 4 + font.width("(+${percent(current)})") else 0
+            if (plant != null && mouseY in clipTop until clipBottom && mouseX in x until rowRight && mouseY in (rowY - 1) until (rowY - 1 + ICON_SIZE)) {
+                statTooltip(graphics, stat, reading(stat, plant), mouseX, mouseY)
             }
         }
     }
@@ -203,7 +210,7 @@ object PlantProfile {
     fun overScrollTrack(mx: Double, my: Double): Boolean =
         maxScroll > 0 && mx >= scrollTrackX && mx < scrollTrackX + SCROLL_THUMB_WIDTH && my >= scrollTrackY && my < scrollTrackY + viewHeight
 
-    private fun renderPlantInformation(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int) {
+    private fun renderPlantInformation(graphics: GuiGraphicsExtractor, entity: Entity?, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int) {
         val type = entity?.type
         val centerX = x + (width/2) + 48
         val known = itemStack != null && !itemStack.isEmpty
@@ -213,7 +220,8 @@ object PlantProfile {
 
         if (known && entity is Plant) {
             val title = entity.tier.title
-            graphics.text(font, title.visualOrderText, centerX - font.width(title) / 2, y + DESCRIPTION_TOP + 10, TEXT_COLOR, false)
+            graphics.text(font, title.visualOrderText, centerX - font.width(title) / 2, y + NAME_Y + NAMEPLATE_HEIGHT + 1, TEXT_COLOR, true)
+            renderRawStats(graphics, entity, centerX, y + DESCRIPTION_TOP, mouseX, mouseY)
         }
 
         val sunCost = if (entity == null || !known) "???" else "${PazConfig.getSunCost(type)}"
@@ -257,6 +265,62 @@ object PlantProfile {
         graphics.guiRenderState.addPicturesInPictureState(
             GuiEntityRenderState(state, Vector3f(), flip, null, x, y, x2, y2, scale, null)
         )
+    }
+
+    private class StatReading(val value: String, val base: String, val color: Int)
+
+    private fun tint(value: Double, base: Double) = when {
+        value > base + 1e-6 -> AFFINITY_GOOD
+        value < base - 1e-6 -> AFFINITY_BAD
+        else -> TEXT_COLOR
+    }
+
+    private fun number(value: Double) = String.format("%.2f", value).trimEnd('0').trimEnd('.')
+
+    private fun baseActionSeconds(plant: Plant): Double? = plant.goalSelector.availableGoals
+        .mapNotNull { wrapped -> (wrapped.goal as? ActionGoal)?.let { wrapped.priority to it.cooldownTime } }
+        .minByOrNull { it.first }?.second?.takeIf { it > 0 }?.let { it / 20.0 }
+
+    private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading = when (stat) {
+        PlantAffinity.Stat.ACTION_SPEED -> {
+            val base = baseActionSeconds(plant)
+            if (base == null) StatReading("-", "-", TEXT_COLOR)
+            else {
+                val current = base / plant.actionSpeedScale
+                StatReading("${number(current)}s", "${number(base)}s", tint(base, current))
+            }
+        }
+        PlantAffinity.Stat.SPECIALITY -> {
+            val bonus = plant.affinity.bonusAt(stat, plant.tier)
+            StatReading(percent(bonus), percent(0.0), tint(bonus, 0.0))
+        }
+        else -> {
+            val attribute = stat.attribute!!
+            val base = plant.getAttribute(attribute)?.baseValue ?: 0.0
+            val value = plant.getAttributeValue(attribute)
+            StatReading(number(value), number(base), tint(value, base))
+        }
+    }
+
+    private fun statTooltip(graphics: GuiGraphicsExtractor, stat: PlantAffinity.Stat, reading: StatReading, mouseX: Int, mouseY: Int) {
+        val lines = listOf<Component>(
+            Component.translatable("gui.plantz.almanac.stat.${stat.key}"),
+            Component.translatable("gui.plantz.almanac.stat.base", reading.base).withStyle(ChatFormatting.GRAY),
+        )
+        graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY)
+    }
+
+    private fun renderRawStats(graphics: GuiGraphicsExtractor, plant: Plant, centerX: Int, y: Int, mouseX: Int, mouseY: Int) {
+        PlantAffinity.Stat.entries.forEachIndexed { i, stat ->
+            val x = centerX + if (i < 3) RAW_STAT_LEFT else RAW_STAT_RIGHT
+            val rowY = y + (i % 3) * AFFINITY_ROW_HEIGHT + 1
+            val reading = reading(stat, plant)
+            graphics.blit(RenderPipelines.GUI_TEXTURED, STAT_ICONS.getValue(stat), x, rowY - 1, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE)
+            graphics.text(font, reading.value, x + ICON_SIZE + 3, rowY, reading.color, false)
+            if (mouseX in x until x + ICON_SIZE + 3 + font.width(reading.value) && mouseY in (rowY - 1) until (rowY - 1 + ICON_SIZE)) {
+                statTooltip(graphics, stat, reading, mouseX, mouseY)
+            }
+        }
     }
 
     private fun infoStat(graphics: GuiGraphicsExtractor, text: String, icon: Identifier, x: Int, y: Int) {

@@ -155,11 +155,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         private val KNOCK_BACK_MODIFIER = AttributeModifier(ROLLING_ID, 99.0, AttributeModifier.Operation.ADD_VALUE)
         private val STEP_HEIGHT_MODIFIER = AttributeModifier(ROLLING_ID, 0.75, AttributeModifier.Operation.ADD_VALUE)
 
-        const val PLANT_DAMAGE = 1.25
+        const val PLANT_DAMAGE = 1.0
 
         data class PlantAttributes(
             val maxHealth: Double = 20.0,
             val attackDamage: Double = PLANT_DAMAGE,
+            val attackSpeed: Double = 1.0,
             val attackKnockback: Double = 0.001,
             val knockbackResistance: Double = 0.0,
             val attackRange: Double = 2.5,
@@ -175,6 +176,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
                     .add(Attributes.MAX_HEALTH, maxHealth)
                     .add(Attributes.FOLLOW_RANGE, followRange)
                     .add(Attributes.ATTACK_DAMAGE, attackDamage)
+                    .add(Attributes.ATTACK_SPEED, attackSpeed)
                     .add(Attributes.ATTACK_KNOCKBACK, attackKnockback)
                     .add(Attributes.KNOCKBACK_RESISTANCE, knockbackResistance)
                     .add(Attributes.ENTITY_INTERACTION_RANGE, attackRange)
@@ -231,7 +233,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         get() = PlantAffinityManager.get(level().registryAccess(), type)
 
     val actionSpeedScale: Double
-        get() = affinity.scaleAt(PlantAffinity.Stat.ACTION_SPEED, tier)
+        get() = getAttributeValue(Attributes.ATTACK_SPEED)
 
     val specialityScale: Double
         get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALITY, tier)

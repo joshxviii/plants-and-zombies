@@ -27,7 +27,7 @@ data class PlantAffinity(
         DEFENSE("defense", AttributeModifier.Operation.ADD_VALUE, Attributes.ARMOR),
         HEALTH("health", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, Attributes.MAX_HEALTH),
         MOVEMENT_SPEED("movement_speed", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, Attributes.MOVEMENT_SPEED),
-        ACTION_SPEED("action_speed", AttributeModifier.Operation.ADD_VALUE, null),
+        ACTION_SPEED("action_speed", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, Attributes.ATTACK_SPEED),
         SPECIALITY("speciality", AttributeModifier.Operation.ADD_VALUE, null);
 
         val modifierId: Identifier = pazResource("affinity/$key")

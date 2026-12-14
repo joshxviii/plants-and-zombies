@@ -74,6 +74,9 @@ object PazEntities {
         "sunflower",
         EntityType.Builder.of(::Sunflower, MobCategory.CREATURE),
         height = 1.1f,
+        attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0
+        )
     )
     @JvmField val MARIGOLD: EntityType<Marigold> = registerPlant(
         "marigold",
@@ -180,7 +183,7 @@ object PazEntities {
         eyeHeight = 0.7f,
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 18.0,
-            attackDamage = 1.5,
+            attackDamage = 1.25,
             attackRange = 7.25,
             followRange = 6.5,
         )
@@ -191,7 +194,7 @@ object PazEntities {
         width = 0.9f,
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 2.0,
+            attackDamage = 1.5,
             attackKnockback = 0.5,
             followRange = 22.0,
         )
@@ -202,7 +205,7 @@ object PazEntities {
         width = 0.9f,
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 1.5,
+            attackDamage = 1.25,
             attackKnockback = 0.5,
             followRange = 26.0,
         )
@@ -225,7 +228,7 @@ object PazEntities {
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 35.0,
-            attackDamage = 2.25,
+            attackDamage = 2.5,
             followRange = 38.0,
         )
     )
@@ -235,7 +238,7 @@ object PazEntities {
         height = 0.8f,
         eyeHeight = 0.5f,
         attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 4.0,
+            attackDamage = 3.5,
             attackKnockback = 0.45,
             attackRange = 2.5,
             followRange = 4.0,
@@ -283,13 +286,16 @@ object PazEntities {
         width = 0.8f,
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
-            attackDamage = 2.0,
+            attackDamage = 1.75,
         )
     )
     @JvmField val SUN_SHROOM: EntityType<SunShroom> = registerPlant(
         "sunshroom",
         EntityType.Builder.of(::SunShroom, MobCategory.CREATURE),
-        height = 0.85f
+        height = 0.85f,
+        attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0
+        )
     )
     @JvmField val HYPNOSHROOM: EntityType<HypnoShroom> = registerPlant(
         "hypnoshroom", EntityType.Builder.of(::HypnoShroom, MobCategory.CREATURE),

@@ -247,7 +247,7 @@ class AlmanacMainScreen(
             blit(graphics, if (slot.index == menu.selected) PLANT_SLOT_SELECTED else PLANT_SLOT, x, y, PLANT_SLOT_SIZE, PLANT_SLOT_SIZE)
         }
         menu.selectedType()?.let {
-            PlantProfile.extractProfile(graphics, it, menu.selectedItem(), leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, menu.detailedView)
+            PlantProfile.extractProfile(graphics, it, menu.selectedItem(), leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, menu.detailedView, mouseX, mouseY)
         }
     }
 
