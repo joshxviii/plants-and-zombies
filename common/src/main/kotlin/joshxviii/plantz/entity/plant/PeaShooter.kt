@@ -21,7 +21,6 @@ class PeaShooter(type: EntityType<out Plant>, level: Level) : Plant(type, level)
         this.goalSelector.addGoal(2, ProjectileAttackGoal(
             usingEntity = this,
             projectileFactory = { Pea(level(), this)},
-            cooldownTime = 19,
             actionDelay = 3))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant

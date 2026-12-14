@@ -19,7 +19,7 @@ import java.util.function.Predicate
 
 class BeamAttackGoal(
     usingEntity: PathfinderMob,
-    cooldownTime: Int = 20,
+    cooldownTime: Double = 1.0,
     actionDelay: Int = 0,
     actionStartEffect: () -> Unit = {},
     actionSuccessEffect: () -> Unit = {},

@@ -11,7 +11,7 @@ import java.util.function.Predicate
 
 class WakeUpSleepingPlantsGoal(
     usingEntity: Plant,
-    cooldownTime: Int = 20,
+    cooldownTime: Double = 1.0,
     actionDelay: Int = 0,
     actionStartEffect: () -> Unit = {},
     actionSuccessEffect: () -> Unit = {},
@@ -31,7 +31,7 @@ class WakeUpSleepingPlantsGoal(
     }
 
     override fun canUse(): Boolean {
-        return (usingEntity.tickCount > cooldownTime
+        return (usingEntity.tickCount > baseCooldownTicks
                 && usingEntity.isAlive
                 && !(usingEntity is Plant && (usingEntity.isAsleep || usingEntity.isGrowingSeeds)))
     }

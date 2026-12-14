@@ -1,7 +1,6 @@
 package joshxviii.plantz.gui.almanac
 
 import joshxviii.plantz.PazConfig
-import joshxviii.plantz.ai.goal.ActionGoal
 import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.entity.plant.Plant
@@ -49,7 +48,7 @@ object PlantProfile {
         if (it == PlantAffinity.Stat.HEALTH) ICON_HEALTH else pazResource("textures/gui/almanac/info_icon_${it.key}.png")
     }
     private const val AFFINITY_ROW_HEIGHT = 10
-    private const val RAW_STAT_LEFT = -44
+    private const val RAW_STAT_LEFT = -42
     private const val RAW_STAT_RIGHT = 2
     private const val AFFINITY_GOOD = 0xFF2E7D32.toInt()
     private const val AFFINITY_BAD = 0xFFB3261E.toInt()
@@ -183,7 +182,7 @@ object PlantProfile {
             val default = affinity[stat]
             val current = affinity.bonusAt(stat, tier)
             graphics.blit(RenderPipelines.GUI_TEXTURED, STAT_ICONS.getValue(stat), x, rowY - 1, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE)
-            val defaultText = percent(default)
+            val defaultText = default.toString()
             val textX = x + ICON_SIZE + 3
             graphics.text(font, defaultText, textX, rowY, TEXT_COLOR, false)
             if (current > 0) {
@@ -275,19 +274,18 @@ object PlantProfile {
         else -> TEXT_COLOR
     }
 
-    private fun number(value: Double) = String.format("%.2f", value).trimEnd('0').trimEnd('.')
-
-    private fun baseActionSeconds(plant: Plant): Double? = plant.goalSelector.availableGoals
-        .mapNotNull { wrapped -> (wrapped.goal as? ActionGoal)?.let { wrapped.priority to it.cooldownTime } }
-        .minByOrNull { it.first }?.second?.takeIf { it > 0 }?.let { it / 20.0 }
+    private fun number(value: Double, decimals: Int): String {
+        val text = String.format("%.${decimals}f", value)
+        return if (decimals == 0) text else text.trimEnd('0').trimEnd('.')
+    }
 
     private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading = when (stat) {
         PlantAffinity.Stat.ACTION_SPEED -> {
-            val base = baseActionSeconds(plant)
-            if (base == null) StatReading("-", "-", TEXT_COLOR)
+            if (plant.baseActionSpeed <= 0.0) StatReading("-", "-", TEXT_COLOR)
             else {
-                val current = base / plant.actionSpeedScale
-                StatReading("${number(current)}s", "${number(base)}s", tint(base, current))
+                val base = 1.0 / plant.baseActionSpeed
+                val current = 1.0 / plant.actionSpeed
+                StatReading("${number(current, 2)}s", "${number(base, 2)}s", tint(base, current))
             }
         }
         PlantAffinity.Stat.SPECIALITY -> {
@@ -298,7 +296,14 @@ object PlantProfile {
             val attribute = stat.attribute!!
             val base = plant.getAttribute(attribute)?.baseValue ?: 0.0
             val value = plant.getAttributeValue(attribute)
-            StatReading(number(value), number(base), tint(value, base))
+            val decimals = when (stat) {
+                PlantAffinity.Stat.HEALTH -> 0
+                PlantAffinity.Stat.STRENGTH, PlantAffinity.Stat.DEFENSE -> 1
+                else -> 2
+            }
+            if (stat == PlantAffinity.Stat.MOVEMENT_SPEED && base <= 0.0) StatReading("-", "-", TEXT_COLOR)
+            else if ((stat == PlantAffinity.Stat.STRENGTH || stat == PlantAffinity.Stat.DEFENSE) && base == 0.0) StatReading("-", "-", TEXT_COLOR)
+            else StatReading(number(value, decimals), number(base, decimals), tint(value, base))
         }
     }
 

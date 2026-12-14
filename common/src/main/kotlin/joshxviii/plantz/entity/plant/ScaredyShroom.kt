@@ -53,7 +53,6 @@ class ScaredyShroom(type: EntityType<out Plant>, level: Level) : Plant(type, lev
         this.goalSelector.addGoal(2, ProjectileAttackGoal(
             usingEntity = this,
             projectileFactory = { Spore(level(), this) },
-            cooldownTime = 20,
             actionDelay = 6,
             actionPredicate = {
                 !isHiding

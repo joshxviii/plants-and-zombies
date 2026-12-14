@@ -143,7 +143,6 @@ class TangleKelp(type: EntityType<out Plant>, level: Level) : Plant(type, level)
         val tangleKelp: TangleKelp,
     ) : MeleeAttackActionGoal(
         usingEntity = tangleKelp,
-        cooldownTime = 60,
         actionDelay = 10,
         damageType = PazDamageTypes.PLANT_CHOMP,
         actionStartEffect = {},

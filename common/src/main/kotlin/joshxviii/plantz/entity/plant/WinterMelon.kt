@@ -24,7 +24,6 @@ class WinterMelon(type: EntityType<out Plant>, level: Level) : Plant(type, level
             projectileFactory = { FrozenMelon(level(), this, spawnOffset = Vec2(-1f, 1f))},
             useHighArc = true,
             velocity = 1.0,
-            cooldownTime = 80,
             actionDelay = 12))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, false, false) { target, level ->
             target !is Plant

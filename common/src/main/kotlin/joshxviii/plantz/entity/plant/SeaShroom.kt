@@ -42,8 +42,7 @@ class SeaShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level) 
 
         this.goalSelector.addGoal(2, ProjectileAttackGoal(
             usingEntity = this,
-            projectileFactory = { WaterSpore(level(), this) },
-            cooldownTime = 20))
+            projectileFactory = { WaterSpore(level(), this) }))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant
                     && target !is Creeper

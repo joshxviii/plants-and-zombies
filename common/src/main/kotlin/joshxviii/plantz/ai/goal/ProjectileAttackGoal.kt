@@ -19,7 +19,7 @@ import kotlin.math.sqrt
 
 class ProjectileAttackGoal(
     usingEntity: PathfinderMob,
-    cooldownTime: Int = 20,
+    cooldownTime: Double = 1.0,
     actionDelay: Int = 0,
     actionStartEffect: () -> Unit = {},
     actionSuccessEffect: () -> Unit = {},

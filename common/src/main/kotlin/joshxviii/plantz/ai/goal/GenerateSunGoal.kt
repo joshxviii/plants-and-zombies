@@ -11,7 +11,7 @@ import java.util.function.Predicate
 
 class GenerateSunGoal(
     usingEntity: Plant,
-    cooldownTime: Int = 900,
+    cooldownTime: Double = 1.0,
     actionDelay: Int = 0,
     actionStartEffect: () -> Unit = {},
     actionSuccessEffect: () -> Unit = {},

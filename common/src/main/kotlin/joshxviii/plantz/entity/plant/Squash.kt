@@ -109,7 +109,6 @@ class Squash(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
         val squash: Squash,
     ) : MeleeAttackActionGoal(
         usingEntity = squash,
-        cooldownTime = 75,
         actionDelay = 0,
         damageType = PazDamageTypes.PLANT,
         actionStartEffect = {

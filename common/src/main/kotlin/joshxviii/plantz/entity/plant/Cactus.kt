@@ -43,7 +43,6 @@ class Cactus(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
             aimAtBalloons = true,
             projectileFactory = { Needle(level(), this) },
             velocity = 1.5,
-            cooldownTime = 40,
             actionDelay = 6))
         this.targetSelector.addGoal(4, FurthestAttackableTargetGoal(this, LivingEntity::class.java, 5,
             mustSee = true,

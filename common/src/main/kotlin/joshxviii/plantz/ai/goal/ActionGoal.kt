@@ -11,13 +11,14 @@ import java.util.function.Predicate
 /**
  * Defines an action goal for plants.
  * Used for triggering animations and action timing
+ * @param cooldownTime time between actions, as a multiple of the plant's attack_speed period (20 / attack_speed ticks)
  * @param actionDelay amount of time in ticks before [doAction] is called from when the action started.
  * @param actionStartEffect Callback function used to add effects at the start of the action
  * @param actionSuccessEffect Callback function used to add effects at the end of the action
  */
 abstract class ActionGoal(
     val usingEntity: PathfinderMob,
-    var cooldownTime: Int = 20,
+    var cooldownTime: Double = 1.0,
     val actionDelay: Int = 0,
     val actionStartEffect: () -> Unit = {},
     val actionSuccessEffect: () -> Unit = {},
@@ -27,11 +28,14 @@ abstract class ActionGoal(
     val delayedEffect: () -> Unit = {},
     val cooldownVariationRange: IntRange = 0..0
 ): Goal() {
+    val baseCooldownTicks: Int
+        get() = (usingEntity as? Plant)?.baseActionTicks(cooldownTime) ?: (cooldownTime * 20.0).toInt()
+
     var isDoingAction = false
     var actionTimer = -1
 
     init {
-        (usingEntity as? Plant)?.cooldown = if (startOnCooldown()) cooldownTime else 0
+        (usingEntity as? Plant)?.let { it.cooldown = if (startOnCooldown()) it.baseActionTicks(cooldownTime) else 0 }
     }
 
     override fun start() {}
@@ -63,11 +67,13 @@ abstract class ActionGoal(
         if (actionTimer == 0) {// do action
             if (actionPredicate.test(usingEntity)) if (doAction()) actionSuccessEffect()
 
-            (usingEntity as? Plant)?.cooldown = Mth.floor(
-                (cooldownTime+cooldownVariationRange.random()) *
-                        (if (usingEntity.poweredUp) POWERED_UP_COOLDOWN_REDUCTION else 1.0) /
-                        usingEntity.actionSpeedScale
-            ).coerceAtLeast(actionDelay)
+            (usingEntity as? Plant)?.let {
+                it.cooldown = it.actionTicks(
+                    cooldownTime,
+                    cooldownVariationRange.random(),
+                    if (it.poweredUp) POWERED_UP_COOLDOWN_REDUCTION else 1.0
+                ).coerceAtLeast(actionDelay)
+            }
 
             isDoingAction = false
             actionTimer = -1

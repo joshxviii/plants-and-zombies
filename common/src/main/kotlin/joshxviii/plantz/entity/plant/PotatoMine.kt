@@ -69,7 +69,6 @@ class PotatoMine(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
         )
     }
 
-    override fun getMaxSwellTime() = 4
     override fun doPush(entity: Entity) {
         if (isGrowingSeeds || cooldown > 0) return
         if (entity is Plant || (entity is Player && isTame) || this.hasSameRootOwner(entity)) return

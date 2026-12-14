@@ -111,7 +111,7 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
         return super.mobInteract(player, hand)
     }
 
-    open fun getMaxSwellTime() : Int = 30
+    fun getMaxSwellTime(): Int = actionTicks(1.0).coerceAtLeast(3)
     var oldSwell = 0; var swell = 0
     fun getSwelling(a: Float): Float = Mth.lerp(a, oldSwell.toFloat(), swell.toFloat()) / (getMaxSwellTime() - 2).toFloat()
 

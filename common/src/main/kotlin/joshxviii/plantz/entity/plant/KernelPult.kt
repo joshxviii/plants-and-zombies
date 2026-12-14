@@ -42,7 +42,6 @@ class KernelPult(type: EntityType<out Plant>, level: Level) : Plant(type, level)
             },
             velocity = 0.92,
             useHighArc = true,
-            cooldownTime = 26,
             actionDelay = 12,
             actionEndEffect = { hasButterShot = random.nextFloat() < 0.25 }),
         )

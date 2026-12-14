@@ -6,7 +6,6 @@ import joshxviii.plantz.entity.projectile.Pea
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
@@ -36,13 +35,13 @@ class Repeater(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
         this.goalSelector.addGoal(2, ProjectileAttackGoal(
             usingEntity = this,
             projectileFactory = { Pea(level(), this) },
-            cooldownTime = 4,
             actionDelay = 2,
+            cooldownTime = 0.25,
             actionEndEffect = {
                 actionCount++
                 if (actionCount >= 2) {
                     actionCount = 0
-                    cooldown = Mth.floor(12 / this.actionSpeedScale)
+                    cooldown = actionTicks(0.75)
                 }
             }))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->

@@ -156,11 +156,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         private val STEP_HEIGHT_MODIFIER = AttributeModifier(ROLLING_ID, 0.75, AttributeModifier.Operation.ADD_VALUE)
 
         const val PLANT_DAMAGE = 1.0
+        private const val TICK_EPSILON = 1.0e-6
 
         data class PlantAttributes(
             val maxHealth: Double = 20.0,
             val attackDamage: Double = PLANT_DAMAGE,
-            val attackSpeed: Double = 1.0,
+            val actionSpeed: Double = 1.0,
             val attackKnockback: Double = 0.001,
             val knockbackResistance: Double = 0.0,
             val attackRange: Double = 2.5,
@@ -176,7 +177,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
                     .add(Attributes.MAX_HEALTH, maxHealth)
                     .add(Attributes.FOLLOW_RANGE, followRange)
                     .add(Attributes.ATTACK_DAMAGE, attackDamage)
-                    .add(Attributes.ATTACK_SPEED, attackSpeed)
+                    .add(Attributes.ATTACK_SPEED, if (actionSpeed > 0.0) 1.0 / actionSpeed else 0.0)
                     .add(Attributes.ATTACK_KNOCKBACK, attackKnockback)
                     .add(Attributes.KNOCKBACK_RESISTANCE, knockbackResistance)
                     .add(Attributes.ENTITY_INTERACTION_RANGE, attackRange)
@@ -232,8 +233,20 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     val affinity: PlantAffinity
         get() = PlantAffinityManager.get(level().registryAccess(), type)
 
+    val actionSpeed: Double
+        get() = getAttribute(Attributes.ATTACK_SPEED)?.value ?: 1.0
+
+    val baseActionSpeed: Double
+        get() = getAttribute(Attributes.ATTACK_SPEED)?.baseValue ?: 1.0
+
     val actionSpeedScale: Double
-        get() = getAttributeValue(Attributes.ATTACK_SPEED)
+        get() = if (baseActionSpeed > 0.0) (actionSpeed / baseActionSpeed).coerceAtLeast(1.0e-3) else 1.0
+
+    fun baseActionTicks(periods: Double): Int =
+        Mth.floor(periods * 20.0 / baseActionSpeed + TICK_EPSILON)
+
+    fun actionTicks(periods: Double, variation: Int = 0, multiplier: Double = 1.0): Int =
+        Mth.floor((periods * 20.0 / baseActionSpeed + variation) * multiplier / actionSpeedScale + TICK_EPSILON)
 
     val specialityScale: Double
         get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALITY, tier)

@@ -43,7 +43,6 @@ class FumeShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level)
             beamRange = 8.0,
             beamWidth = 2.0,
             damageType = PazDamageTypes.PLANT_FUME,
-            cooldownTime = 35,
             actionDelay = 12,
             afterHitEntityEffect = {
                 it.addEffect(MobEffectInstance(PazEffects.TOXIC, 100, 1))

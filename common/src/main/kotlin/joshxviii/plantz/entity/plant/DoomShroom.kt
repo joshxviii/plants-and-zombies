@@ -39,8 +39,6 @@ class DoomShroom(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
         }
     }
 
-    override fun getMaxSwellTime(): Int = 48
-
     override fun registerGoals() {
         super.registerGoals()
         this.goalSelector.addGoal(1, ExplodeGoal(

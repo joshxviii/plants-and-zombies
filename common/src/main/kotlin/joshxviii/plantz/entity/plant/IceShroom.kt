@@ -43,7 +43,6 @@ class IceShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosiveP
         })
     }
 
-    override fun getMaxSwellTime(): Int = 28
     override fun discardOnExplode(): Boolean = false
 
     override fun explode(

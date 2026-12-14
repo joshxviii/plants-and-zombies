@@ -99,7 +99,6 @@ class Chomper(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
         val chomperEntity: Chomper,
     ) : MeleeAttackActionGoal(
         usingEntity = chomperEntity,
-        cooldownTime = 60,
         actionDelay = 10,
         damageType = PazDamageTypes.PLANT_CHOMP,
         actionStartEffect = {

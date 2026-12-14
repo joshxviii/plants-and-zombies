@@ -47,7 +47,7 @@ class GraveBuster(type: EntityType<out Plant>, level: Level) : Plant(type, level
     class BustGraveGoal(
         private val graveBuster: GraveBuster,
     ) : ActionGoal(
-        graveBuster, cooldownTime = 20, actionDelay = 37,
+        graveBuster, actionDelay = 37,
     ) {
         override fun startOnCooldown(): Boolean = true
 

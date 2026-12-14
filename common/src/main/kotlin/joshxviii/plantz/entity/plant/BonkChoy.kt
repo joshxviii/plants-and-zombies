@@ -31,7 +31,6 @@ class BonkChoy(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
     val punchGoal = MeleeAttackActionGoal(
         usingEntity = this,
         actionDelay = 7,
-        cooldownTime = 16,
         actionSuccessEffect = {
             playSound(PazSounds.BONKCHOY_LIGHT_PUNCH, 1.0f, 1.0f)
         }
@@ -41,7 +40,7 @@ class BonkChoy(type: EntityType<out Plant>, level: Level) : Plant(type, level) {
     val uppercutGoal = MeleeAttackActionGoal(
         usingEntity = this,
         actionDelay = 18,
-        cooldownTime = 40,
+        cooldownTime = 2.5,
         damageMultiplier = 2.0f,
         actionStartEffect = {
             playSound(PazSounds.BONKCHOY_WINDUP, 1.0f, 1.0f)

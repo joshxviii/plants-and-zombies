@@ -75,6 +75,7 @@ object PazEntities {
         EntityType.Builder.of(::Sunflower, MobCategory.CREATURE),
         height = 1.1f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 45.0,
             attackDamage = 0.0
         )
     )
@@ -83,12 +84,17 @@ object PazEntities {
         EntityType.Builder.of(::Marigold, MobCategory.CREATURE),
         height = 0.94f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0,
+            actionSpeed = 0.0,
             maxHealth = 16.0
         )
     )
     @JvmField val PEA_SHOOTER: EntityType<PeaShooter> = registerPlant(
         "peashooter",
         EntityType.Builder.of(::PeaShooter, MobCategory.CREATURE),
+        attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.95
+        ),
     )
     @JvmField val WALL_NUT: EntityType<WallNut> = registerPlant(
         "wallnut",
@@ -96,6 +102,7 @@ object PazEntities {
         width = 1.0f,
         height = 1.125f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.0,
             maxHealth = 50.0,
             armor = 8.0,
             armorToughness = 5.0
@@ -107,6 +114,7 @@ object PazEntities {
         width = 1.0f,
         height = 1.125f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.0,
             maxHealth = 50.0,
             armor = 8.0,
             armorToughness = 5.0
@@ -119,6 +127,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 25.0,
             attackDamage = 10.0,
+            actionSpeed = 3.0,
             attackKnockback = 0.15,
             attackRange = 2.25,
             followRange = 4.75,
@@ -131,6 +140,7 @@ object PazEntities {
         height = 0.78f,
         eyeHeight = 0.35f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 1.5,
             followRange = 3.75,
         )
     )
@@ -140,6 +150,7 @@ object PazEntities {
         width = 0.65f,
         height = 0.35f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.2,
             maxHealth = 8.0,
             followRange = 3.75,
         )
@@ -147,7 +158,9 @@ object PazEntities {
     @JvmField val REPEATER: EntityType<Repeater> = registerPlant(
         "repeater",
         EntityType.Builder.of(::Repeater, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes()
+        attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.8
+        )
     )
     @JvmField val ICE_PEA_SHOOTER: EntityType<IcePeaShooter> = registerPlant(
         "ice_peashooter",
@@ -162,7 +175,9 @@ object PazEntities {
     @JvmField val ELECTRIC_PEA_SHOOTER: EntityType<ElectricPeaShooter> = registerPlant(
         "electric_peashooter",
         EntityType.Builder.of(::ElectricPeaShooter, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes()
+        attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 1.1
+        )
     )
     @JvmField val CACTUS: EntityType<Cactus> = registerPlant(
         "cactus",
@@ -172,6 +187,7 @@ object PazEntities {
         eyeHeight = 0.85f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 1.5,
+            actionSpeed = 2.0,
             followRange = 34.0,
         )
     )
@@ -195,6 +211,7 @@ object PazEntities {
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 1.5,
+            actionSpeed = 1.5,
             attackKnockback = 0.5,
             followRange = 22.0,
         )
@@ -206,6 +223,7 @@ object PazEntities {
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 1.25,
+            actionSpeed = 1.3,
             attackKnockback = 0.5,
             followRange = 26.0,
         )
@@ -218,6 +236,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 35.0,
             attackDamage = 3.0,
+            actionSpeed = 3.25,
             followRange = 38.0,
         )
     )
@@ -229,6 +248,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 35.0,
             attackDamage = 2.5,
+            actionSpeed = 4.0,
             followRange = 38.0,
         )
     )
@@ -239,6 +259,7 @@ object PazEntities {
         eyeHeight = 0.5f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 3.5,
+            actionSpeed = 0.8,
             attackKnockback = 0.45,
             attackRange = 2.5,
             followRange = 4.0,
@@ -252,6 +273,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             maxHealth = 25.0,
             attackDamage = 0.75,
+            actionSpeed = 3.0,
             attackKnockback = 0.0,
             attackRange = 4.5,
             followRange = 5.75,
@@ -287,6 +309,7 @@ object PazEntities {
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 1.75,
+            actionSpeed = 1.75,
         )
     )
     @JvmField val SUN_SHROOM: EntityType<SunShroom> = registerPlant(
@@ -294,6 +317,7 @@ object PazEntities {
         EntityType.Builder.of(::SunShroom, MobCategory.CREATURE),
         height = 0.85f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 65.0,
             attackDamage = 0.0
         )
     )
@@ -303,6 +327,7 @@ object PazEntities {
         height = 1.3f,
         eyeHeight = 0.6f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.0,
             maxHealth = 4.0,
             followRange = 20.0
         )
@@ -316,6 +341,7 @@ object PazEntities {
             maxHealth = 15.0,
             followRange = 5.0,
             attackDamage = 2.0,
+            actionSpeed = 1.4,
         )
     )
     @JvmField val DOOM_SHROOM: EntityType<DoomShroom> = registerPlant(
@@ -323,6 +349,7 @@ object PazEntities {
         eyeHeight = 0.6f,
         height = 0.8f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 2.4,
             maxHealth = 28.0,
             followRange = 5.0
         )
@@ -361,6 +388,7 @@ object PazEntities {
         width = 0.85f,
         height = 0.5f,
         attributes = Plant.Companion.PlantAttributes(
+            actionSpeed = 0.0,
             maxHealth = PazConfig.PUMPKIN_ARMOR_AMOUNT.toDouble(),
         )
     )
@@ -371,6 +399,7 @@ object PazEntities {
         eyeHeight = 0.68f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 10.0,
+            actionSpeed = 3.75,
             maxHealth = 35.0,
             attackRange = 7.25,
         )
