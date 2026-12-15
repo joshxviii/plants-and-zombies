@@ -6,7 +6,7 @@ import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
-import joshxviii.plantz.gui.NameTierLabel
+import joshxviii.plantz.gui.NameLabel
 import joshxviii.plantz.gui.SpiderChart
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
@@ -26,9 +26,7 @@ import net.minecraft.world.entity.AnimationState
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.world.entity.ai.attributes.DefaultAttributes
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
@@ -93,8 +91,8 @@ object PlantProfile {
     private const val NAMEPLATE_HEIGHT = 10
     private val NAMEPLATE = pazResource("textures/gui/almanac/info_box_name.png")
     private const val NAME_LABEL_WIDTH = NAMEPLATE_WIDTH - 6
-    private val NAME_LABEL = NameTierLabel(NameTierLabel.Plate(NAMEPLATE, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT))
-    private val DETAIL_NAME_LABEL = NameTierLabel()
+    private val NAME_LABEL = NameLabel(NameLabel.Plate(NAMEPLATE, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT))
+    private val DETAIL_NAME_LABEL = NameLabel()
 
     val mc = Minecraft.getInstance()
     val font = mc.font
@@ -137,9 +135,9 @@ object PlantProfile {
             val left = x + DETAIL_LEFT
             //graphics.blit(RenderPipelines.GUI_TEXTURED, MODEL_BOX, left + 2, y + 11, 0f, 0f, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT)
             renderEntity(graphics, entity, itemStack, left, y + 10, left + MODEL_BOX_WIDTH, y + 12 + MODEL_BOX_HEIGHT, known, -90f)
-            val nameLeft = left + MODEL_BOX_WIDTH + 6
+            val nameLeft = left + MODEL_BOX_WIDTH
             val tierTitle = (entity as? Plant)?.takeIf { known }?.tier?.shortName
-            DETAIL_NAME_LABEL.extract(graphics, font, if (known) type.description else Component.literal("???"), tierTitle, nameLeft, y + NAME_Y, x + width - 10 - nameLeft)
+            DETAIL_NAME_LABEL.extract(graphics, font, if (known) type.description else Component.literal("???"), tierTitle, nameLeft, y + NAME_Y, x + width - 9 - nameLeft)
             if (!known) blitUnknown(graphics, left + 22, y + 40, 0.45f)
             renderDetails(graphics, entity, itemStack, known, x+4, y, width, height, mouseX, mouseY)
         }
@@ -199,7 +197,7 @@ object PlantProfile {
         return PlantAffinityManager.get(access, type).takeUnless { it.isNeutral() }
     }
 
-    private fun percent(value: Double) = String.format("%d%%", (value * 100).roundToInt())
+    private fun percent(value: Double, signed: Boolean = false) = (if (signed) "+" else "") + String.format("%d%%", (value * 100).roundToInt())
 
     private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, plant: Plant?, x: Int, y: Int, areaWidth: Int, mouseX: Int, mouseY: Int, clipTop: Int, clipBottom: Int) {
 //        val header = Component.translatable("gui.plantz.almanac.affinity").withStyle(ChatFormatting.BOLD)
@@ -215,7 +213,7 @@ object PlantProfile {
         val hovered = AFFINITY_CHART.extract(graphics, chartX, y + AFFINITY_HEADER_HEIGHT, series, mouseX, hoverY)
         if (plant != null && hovered >= 0) {
             val stat = stats[hovered]
-            statTooltip(graphics, stat, reading(stat, plant), plant.affinity.bonusAt(stat, plant.tier), mouseX, mouseY)
+            statTooltip(graphics, stat, reading(stat, plant), mouseX, mouseY)
         }
     }
 
@@ -289,7 +287,7 @@ object PlantProfile {
         )
     }
 
-    private class StatReading(val value: String, val base: String, val color: Int)
+    private class StatReading(val value: String, val base: String, val color: Int, val change: Double? = null, val goodIfUp: Boolean = true)
 
     private fun tint(value: Double, base: Double) = when {
         value > base + 1e-6 -> AFFINITY_GOOD
@@ -302,41 +300,56 @@ object PlantProfile {
         return if (decimals == 0) text else text.trimEnd('0').trimEnd('.')
     }
 
-    private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading = when (stat) {
-        PlantAffinity.Stat.ACTION_SPEED -> {
-            if (plant.baseActionSpeed <= 0.0) StatReading("-", "-", TEXT_COLOR)
-            else {
-                val base = 1.0 / plant.baseActionSpeed
-                val current = 1.0 / plant.actionSpeed
-                StatReading("${number(current, 2)}s", "${number(base, 2)}s", tint(base, current))
-            }
+    private fun seconds(value: Double): String = when {
+        value >= 100 -> number(value, 0)
+        value >= 10 -> number(value, 1)
+        else -> number(value, 2)
+    } + "s"
+
+    private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading {
+        val affinity = plant.affinity[stat]
+        val dash = StatReading("-", "-", TEXT_COLOR)
+        if (stat == PlantAffinity.Stat.ACTION_SPEED) {
+            val base = plant.baseActionSpeed
+            if (base <= 0.0) return if (affinity == 0.0) dash else StatReading("0s", "0s", TEXT_COLOR)
+            val baseSeconds = 1.0 / base
+            val currentSeconds = 1.0 / plant.actionSpeed
+            return StatReading(seconds(currentSeconds), seconds(baseSeconds), tint(baseSeconds, currentSeconds), currentSeconds / baseSeconds - 1.0, goodIfUp = false)
         }
-        PlantAffinity.Stat.SPECIALITY -> {
+        if (stat == PlantAffinity.Stat.SPECIALITY) {
+            if (affinity == 0.0) return dash
             val bonus = plant.affinity.bonusAt(stat, plant.tier)
-            StatReading(percent(bonus), percent(0.0), tint(bonus, 0.0))
+            return StatReading(percent(bonus), percent(0.0), tint(bonus, 0.0), bonus)
         }
-        else -> {
-            val attribute = stat.attribute!!
-            val base = plant.getAttribute(attribute)?.baseValue ?: 0.0
-            val value = plant.getAttributeValue(attribute)
-            val decimals = when (stat) {
-                PlantAffinity.Stat.HEALTH -> 0
-                PlantAffinity.Stat.STRENGTH, PlantAffinity.Stat.DEFENSE -> 1
-                else -> 2
+        val decimals = when (stat) {
+            PlantAffinity.Stat.HEALTH -> 0
+            PlantAffinity.Stat.STRENGTH, PlantAffinity.Stat.DEFENSE -> 1
+            else -> 2
+        }
+        val attribute = stat.attribute!!
+        val attributeBase = plant.getAttribute(attribute)?.baseValue ?: 0.0
+        val attributeValue = plant.getAttributeValue(attribute)
+        if (attributeBase == 0.0) {
+            if (affinity == 0.0) return dash
+            if (stat.operation == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL && plant.tier.value > 0) {
+                val bonus = plant.affinity.bonusAt(stat, plant.tier)
+                return StatReading(number(1.0 + bonus, decimals), number(1.0, decimals), tint(1.0 + bonus, 1.0), bonus)
             }
-            if (stat == PlantAffinity.Stat.MOVEMENT_SPEED && base <= 0.0) StatReading("-", "-", TEXT_COLOR)
-            else if ((stat == PlantAffinity.Stat.STRENGTH || stat == PlantAffinity.Stat.DEFENSE) && base == 0.0) StatReading("-", "-", TEXT_COLOR)
-            else StatReading(number(value, decimals), number(base, decimals), tint(value, base))
+            return StatReading(number(attributeValue, decimals), number(0.0, decimals), tint(attributeValue, 0.0))
         }
+        return StatReading(number(attributeValue, decimals), number(attributeBase, decimals), tint(attributeValue, attributeBase), attributeValue / attributeBase - 1.0)
     }
 
-    private fun statTooltip(graphics: GuiGraphicsExtractor, stat: PlantAffinity.Stat, reading: StatReading, bonus: Double, mouseX: Int, mouseY: Int) {
+    private fun statTooltip(graphics: GuiGraphicsExtractor, stat: PlantAffinity.Stat, reading: StatReading, mouseX: Int, mouseY: Int) {
         val lines = mutableListOf<Component>(
             Component.translatable("gui.plantz.almanac.stat.${stat.key}"),
             Component.translatable("gui.plantz.almanac.stat.base", reading.base).withStyle(ChatFormatting.GRAY),
         )
-        if (abs(bonus) > 1e-6) {
-            lines.add(Component.literal("${if (bonus > 0) "+" else ""}${percent(bonus)}").withStyle(if (bonus > 0) ChatFormatting.GREEN else ChatFormatting.RED))
+        val change = reading.change
+        if (change != null && abs(change) > 1e-6) {
+            val good = (change > 0) == reading.goodIfUp
+            val text = percent(change, (change > 0))
+            lines.add(Component.literal(text).withStyle(if (good) ChatFormatting.GREEN else ChatFormatting.RED))
         }
         graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY)
     }
@@ -349,7 +362,7 @@ object PlantProfile {
             graphics.blit(RenderPipelines.GUI_TEXTURED, STAT_ICONS.getValue(stat), x, rowY - 1, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE)
             graphics.text(font, reading.value, x + ICON_SIZE + 3, rowY, reading.color, false)
             if (mouseX in x until x + ICON_SIZE + 3 + font.width(reading.value) && mouseY in (rowY - 1) until (rowY - 1 + ICON_SIZE)) {
-                statTooltip(graphics, stat, reading, plant.affinity.bonusAt(stat, plant.tier), mouseX, mouseY)
+                statTooltip(graphics, stat, reading, mouseX, mouseY)
             }
         }
     }

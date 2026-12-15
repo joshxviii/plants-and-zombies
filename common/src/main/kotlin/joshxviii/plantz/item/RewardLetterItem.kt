@@ -46,7 +46,7 @@ class RewardLetterItem(properties: Properties) : Item(properties) {
 
         if (level is ServerLevel) {
             for (id in data.lootTables) {
-                rollLoot(level, player.position(), ResourceKey.create(Registries.LOOT_TABLE, id), data.wave.brains.random()).forEach { loot ->
+                rollLoot(level, player.position(), ResourceKey.create(Registries.LOOT_TABLE, id)).forEach { loot ->
                     level.addFreshEntity(ItemEntity(level, player.x, player.y, player.z, loot))
                 }
             }
@@ -66,12 +66,11 @@ class RewardLetterItem(properties: Properties) : Item(properties) {
             return stack
         }
 
-        fun rollLoot(level: ServerLevel, origin: Vec3, lootTable: ResourceKey<LootTable>, brainCount: Int): List<ItemStack> {
-            val brains = PazItems.BRAIN.defaultInstance.copyWithCount(brainCount)
+        fun rollLoot(level: ServerLevel, origin: Vec3, lootTable: ResourceKey<LootTable>): List<ItemStack> {
             val params = LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, origin)
                 .create(LootContextParamSets.CHEST)
-            return level.server.reloadableRegistries().getLootTable(lootTable).getRandomItems(params).plus(brains)
+            return level.server.reloadableRegistries().getLootTable(lootTable).getRandomItems(params)
         }
     }
 }

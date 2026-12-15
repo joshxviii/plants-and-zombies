@@ -264,6 +264,9 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
             val bonus = affinity.bonusAt(stat, tier)
             if (bonus == 0.0) instance.removeModifier(stat.modifierId)
             else instance.addOrUpdateTransientModifier(AttributeModifier(stat.modifierId, bonus, stat.operation))
+            if (instance.baseValue == 0.0 && stat.operation == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL && affinity[stat] != 0.0 && tier.value > 0)
+                instance.addOrUpdateTransientModifier(AttributeModifier(stat.baseModifierId, PlantAffinity.ZERO_BASE_FALLBACK, AttributeModifier.Operation.ADD_VALUE))
+            else instance.removeModifier(stat.baseModifierId)
         }
         health = if (healToFull) maxHealth else health.coerceAtMost(maxHealth)
     }
@@ -1153,7 +1156,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     fun verifyOwner(player: Player): Boolean {
         if (!isTame || (player != owner && !PazConfig.COOP_PLANTING)) {
-            player.sendOverlayMessage(Component.translatable("message.plantz.not_yours", name.copy().withStyle(ChatFormatting.BOLD)).withStyle(ChatFormatting.RED))
+            if (!level().isClientSide) player.sendOverlayMessage(Component.translatable("message.plantz.not_yours", name.copy().withStyle(ChatFormatting.BOLD)).withStyle(ChatFormatting.RED))
             return false
         }
         return true

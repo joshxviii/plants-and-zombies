@@ -27,7 +27,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:grave_buster",
-              "tier": 2
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -43,7 +43,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:wallnut",
-              "tier": 2
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -63,7 +63,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:chomper",
-              "tier": 2
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -83,7 +83,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:cabbagepult",
-              "tier": 2
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",

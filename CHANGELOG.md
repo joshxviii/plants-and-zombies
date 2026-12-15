@@ -28,15 +28,15 @@
 - Updated Seed Packet raid rewards:
 | Wave         | Plant                                                           | Tier   |
 |:------------:|-----------------------------------------------------------------|:------:|
-| *Default Easy* ( Waves 1 - 6 ) | peashooter, sunflower, wallnut, potatomine, cherrybomb | II |
-| *Default Hard* ( Waves 7 - 20 )| wallnut, chomper, cabbagepult, kernelpult, melonpult, repeater, grave_buster | III |
-| **Bucket Brigade**| potatomine, wallnut, peashooter | II |
-| **Halftime**| wallnut, bonkchoy, squash, explode_o_nut                            | II |
-| **Disco**| sunshroom, hypnoshroom, electric_peashooter, lightning_reed        | II–III |
-| **Winter**| ice_peashooter, iceshroom, winter_melon                            | II–III |
+| *Default Easy* ( Waves 1 - 6 ) | peashooter, sunflower, wallnut, potatomine, cherrybomb | I |
+| *Default Hard* ( Waves 7 - 20 )| wallnut, chomper, cabbagepult, kernelpult, melonpult, repeater, grave_buster | II |
+| **Bucket Brigade**| potatomine, wallnut, peashooter | I |
+| **Halftime**| wallnut, bonkchoy, squash, explode_o_nut                            | I-II |
+| **Disco**| sunshroom, hypnoshroom, electric_peashooter, lightning_reed        | II |
+| **Winter**| ice_peashooter, iceshroom, winter_melon                            | I-II |
 | **Zomboween**| pumpkin, scaredyshroom, grave_buster, fumeshroom                   | II–III |
+| **Pirate**| seashroom, tanglekelp, cactus, cherrybomb                          | II-III |
 | **Army**| repeater, fire_peashooter, cabbagepult, melonpult, electric_peashooter | III–IV |
-| **Pirate**| seashroom, tanglekelp, cactus, cherrybomb                          | III–IV |
 | **League**| cherrybomb, doomshroom, explode_o_nut, chomper | III–IV |
 - Added Zomburger
 ### Technical Changes / Fixes

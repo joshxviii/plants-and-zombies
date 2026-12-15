@@ -1,6 +1,7 @@
 package joshxviii.plantz.compat.jade
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.PazConfig
 import joshxviii.plantz.block.SunBatteryBlock
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.gui.ZombieRaidOverlay
@@ -25,14 +26,12 @@ import snownee.jade.impl.ui.TextElementImpl
 
 object PlantTierNameProvider : IEntityComponentProvider {
     override fun getUid(): Identifier = pazResource("plant_tier_name")
-    override fun getDefaultPriority(): Int = 10101
+    override fun getDefaultPriority(): Int = 0
 
     override fun appendTooltip(tooltip: ITooltip, accessor: EntityAccessor, config: IPluginConfig) {
         val plant = accessor.entity as? Plant ?: return
-        if (plant.customName == null || plant.tier.value <= 0) return
-        val id = Identifier.fromNamespaceAndPath("jade", "object_name")
-
-        tooltip.replace(id, Component.translatable("item.plantz.seed_packet.description", plant.name.copy().withStyle(ChatFormatting.WHITE), plant.tier.title))
+        if (plant.tier.value <= 0 || !plant.verifyOwner(accessor.player)) return
+        tooltip.add(plant.tier.displayName)
     }
 }
 

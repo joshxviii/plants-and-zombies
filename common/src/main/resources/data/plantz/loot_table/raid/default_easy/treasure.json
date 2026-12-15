@@ -18,7 +18,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:experience_bottle",
-          "weight": 15,
+          "weight": 10,
           "modifier": [
             {
               "type": "minecraft:set_count",
@@ -50,8 +50,8 @@
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 3,
+                "max": 8
               }
             }
           ]

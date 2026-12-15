@@ -1,6 +1,6 @@
 {
   "strength": 1.5,
-  "defense": 0.1,
+  "defense": 0.25,
   "health": 0.2,
   "movement_speed": 0,
   "action_speed": -0.04,

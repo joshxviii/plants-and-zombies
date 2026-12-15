@@ -34,7 +34,7 @@ class IceShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosiveP
             explosiveEntity = this,
             activateRange = 4.0,
             startSound = SoundEvents.EMPTY,
-            actionEndEffect = { cooldown = 480 },
+            actionEndEffect = { cooldown = actionTicks(1.0) },
             actionPredicate = { cooldown <= 0 }
         ))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->

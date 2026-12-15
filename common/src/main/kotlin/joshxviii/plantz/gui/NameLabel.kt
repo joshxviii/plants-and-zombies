@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 
-class NameTierLabel(
+class NameLabel(
     private val plate: Plate? = null,
     private val color: Int = 0xFF3F2A14.toInt(),
 ) {

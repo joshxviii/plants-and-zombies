@@ -31,6 +31,7 @@ data class PlantAffinity(
         SPECIALITY("speciality", AttributeModifier.Operation.ADD_VALUE, null);
 
         val modifierId: Identifier = pazResource("affinity/$key")
+        val baseModifierId: Identifier = pazResource("affinity/${key}_base")
         val translationKey: String get() = "plantz.affinity.$key"
     }
 
@@ -53,6 +54,7 @@ data class PlantAffinity(
 
     companion object {
         const val MIN_SCALE = 0.1
+        const val ZERO_BASE_FALLBACK = 1.0
 
         val DEFAULT = PlantAffinity(strength = 1.5, health = 1.25, actionSpeed = 1.1)
 

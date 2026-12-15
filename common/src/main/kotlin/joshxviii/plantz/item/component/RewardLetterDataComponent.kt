@@ -29,10 +29,6 @@ data class RewardLetterDataComponent(
         components: DataComponentGetter
     ) {
         return
-        val data = components.get(PazComponents.REWARD_LETTER_DATA) ?: return
-        val brains = data.wave.brains
-        consumer.accept(Component.translatable("component.plantz.reward_letter.brains", brains.first, brains.last)
-            .withStyle(ChatFormatting.GRAY))
     }
 
     companion object {

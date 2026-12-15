@@ -193,6 +193,10 @@ open class PlantRenderer(
             is ExplosivePlant -> entity.getSwelling(partialTick)
             else -> 0f
         }
+        val mc = Minecraft.getInstance()
+        if (entity.tier.value > 0 && mc.player?.let { entity.verifyOwner(it) } == true && mc.crosshairPickEntity == entity) {
+            state.outlineColor = ARGB.opaque(entity.tier.color)
+        }
         state.prepareTextures()
     }
 

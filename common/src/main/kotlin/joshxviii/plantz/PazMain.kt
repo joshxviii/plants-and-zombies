@@ -69,7 +69,6 @@ object PazMain {
 		PazDamageTypes.initialize()
 		PazCriteria.initialize()
 		PazDataSerializers.initialize()
-		PazAttributes.initialize()
 		PazSounds.initialize()
 		PazSpawnPlacements.initialize()
 		PazMenus.initialize()

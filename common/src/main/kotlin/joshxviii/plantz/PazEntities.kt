@@ -117,7 +117,8 @@ object PazEntities {
             actionSpeed = 0.0,
             maxHealth = 50.0,
             armor = 8.0,
-            armorToughness = 5.0
+            armorToughness = 5.0,
+            attackDamage = 57.0,
         )
     )
     @JvmField val CHOMPER: EntityType<Chomper> = registerPlant(
@@ -142,6 +143,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             actionSpeed = 1.5,
             followRange = 3.75,
+            attackDamage = 36.0,
         )
     )
     @JvmField val POTATO_MINE: EntityType<PotatoMine> = registerPlant(
@@ -153,6 +155,7 @@ object PazEntities {
             actionSpeed = 0.2,
             maxHealth = 8.0,
             followRange = 3.75,
+            attackDamage = 15.0,
         )
     )
     @JvmField val REPEATER: EntityType<Repeater> = registerPlant(
@@ -341,17 +344,19 @@ object PazEntities {
             maxHealth = 15.0,
             followRange = 5.0,
             attackDamage = 2.0,
-            actionSpeed = 1.4,
+            actionSpeed = 30.0,
         )
     )
     @JvmField val DOOM_SHROOM: EntityType<DoomShroom> = registerPlant(
         "doomshroom", EntityType.Builder.of(::DoomShroom, MobCategory.CREATURE),
         eyeHeight = 0.6f,
-        height = 0.8f,
+        height = 0.92f,
+        width = 0.7f,
         attributes = Plant.Companion.PlantAttributes(
             actionSpeed = 2.4,
             maxHealth = 28.0,
-            followRange = 5.0
+            followRange = 5.0,
+            attackDamage = 90.0,
         )
     )
     @JvmField val SEA_SHROOM: EntityType<SeaShroom> = registerPlant(

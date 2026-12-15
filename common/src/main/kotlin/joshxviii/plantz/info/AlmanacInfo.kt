@@ -316,7 +316,7 @@ object AlmanacInfo {
                 section("alloy") {
                     heading("alloy")
                     recipe(
-                        stack(PazItems.BRAINZ_ALLOY),
+                        stack(PazItems.BRAINZ_ALLOY, 2),
                         stack(PazItems.BRAIN), stack(Items.GOLD_INGOT), stack(Items.COPPER_INGOT), stack(Items.IRON_INGOT),
                     )
                     text("alloy_use")

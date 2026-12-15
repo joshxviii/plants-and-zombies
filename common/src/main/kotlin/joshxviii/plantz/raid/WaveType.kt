@@ -44,7 +44,6 @@ enum class WaveType(
     private val creditsRequired: Boolean,
     private val weightFn: (ZombieRaid, Boolean) -> Float,
     private val spawnFn: (ZombieRaid, Boolean) -> List<WaveSpawnEntry>,
-    val brains: IntRange = 0..0,
     val lootTableFn: (Int) -> ResourceKey<LootTable> = { PazLootTables.MAIL_REWARD_DEFAULT_EASY },
     val color: Int = 0xCA3D32,
 ): StringRepresentable {
@@ -133,7 +132,6 @@ enum class WaveType(
                 )
             )
         },
-        brains = 1..2,
         lootTableFn = { PazLootTables.MAIL_REWARD_BUCKET },
     ),
     HALFTIME_SHOWDOWN(
@@ -167,7 +165,6 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        brains = 1..3,
         lootTableFn = { PazLootTables.MAIL_REWARD_HALFTIME },
         color = 0xf72811,
     ),
@@ -202,7 +199,6 @@ enum class WaveType(
                 ),
             )
         },
-        brains = 3..10,
         lootTableFn = { PazLootTables.MAIL_REWARD_DISCO_PARTY },
         color = 0xf792f4
     ),
@@ -238,7 +234,6 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        brains = 2..5,
         lootTableFn = { PazLootTables.MAIL_REWARD_WINTER },
         color = 0x00cbeb,
     ),
@@ -285,7 +280,6 @@ enum class WaveType(
                 )
             )
         },
-        brains = 5..10,
         lootTableFn = { PazLootTables.MAIL_REWARD_ZOMBOWEEN },
         color = 0xeb8500,
     ),
@@ -320,7 +314,6 @@ enum class WaveType(
                 graveDiggerEntry(raid),
             )
         },
-        brains = 3..8,
         lootTableFn = { PazLootTables.MAIL_REWARD_PIRATE },
         color = 0x000000,
     ),
@@ -359,7 +352,6 @@ enum class WaveType(
                 ),
             )
         },
-        brains = 10..16,
         lootTableFn = { PazLootTables.MAIL_REWARD_ARMY },
         color = 0x8c898f,
     ),
@@ -387,7 +379,6 @@ enum class WaveType(
                 )
             )
         },
-        brains = 10..16,
         lootTableFn = { PazLootTables.MAIL_REWARD_LEAGUE },
         color = 0xa53dff,
     ),

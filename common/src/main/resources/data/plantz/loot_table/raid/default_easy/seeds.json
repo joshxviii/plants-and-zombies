@@ -27,11 +27,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:potatomine",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "tier": 0
             },
             {
               "type": "minecraft:set_count",
@@ -51,7 +47,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:peashooter",
-              "tier": 1
+              "tier": 0
             },
             {
               "type": "minecraft:set_count",
@@ -71,7 +67,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:sunflower",
-              "tier": 1
+              "tier": 0
             },
             {
               "type": "minecraft:set_count",
@@ -91,7 +87,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:wallnut",
-              "tier": 1
+              "tier": 0
             },
             {
               "type": "minecraft:set_count",
@@ -111,7 +107,11 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:cherrybomb",
-              "tier": 1
+              "tier": {
+                "type": "minecraft:uniform",
+                "min": 0,
+                "max": 1
+              }
             },
             {
               "type": "minecraft:set_count",

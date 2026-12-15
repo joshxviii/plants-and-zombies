@@ -75,6 +75,8 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
 
         val DESTRUCTIVE_EXPLOSION_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(true, false, Optional.of<Float>(1.5f), Optional.ofNullable(null))
 
+        private const val FIXED_SWELL_TICKS = 30
+
         val SWELL_DIR: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(ExplosivePlant::class.java, EntityDataSerializers.INT)
     }
 
@@ -115,7 +117,7 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
         return super.mobInteract(player, hand)
     }
 
-    fun getMaxSwellTime(): Int = actionTicks(1.0).coerceAtLeast(3)
+    fun getMaxSwellTime(): Int = if (discardOnExplode()) actionTicks(1.0).coerceAtLeast(3) else FIXED_SWELL_TICKS
     var oldSwell = 0; var swell = 0
     fun getSwelling(a: Float): Float = Mth.lerp(a, oldSwell.toFloat(), swell.toFloat()) / (getMaxSwellTime() - 2).toFloat()
 
