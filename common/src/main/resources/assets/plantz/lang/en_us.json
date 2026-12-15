@@ -228,7 +228,6 @@
   "item.plantz.plant_pot_helmet.description": "Equip plants while sneaking",
   "item.plantz.seed_packet": "Empty Seed Packet",
   "item.plantz.seed_packet.entity": "%s Seeds",
-  "item.plantz.seed_packet.description": "%s %s",
   "item.plantz.blueprint": "Machine Blueprint",
   "item.plantz.blueprint.entity": "%s Blueprint",
 
@@ -655,6 +654,11 @@
   "plantz.tier.tier_3": "Tier III",
   "plantz.tier.tier_4": "Tier IV",
   "plantz.tier.tier_5": "Tier V",
+  "plantz.tier.tier_1.short": "I",
+  "plantz.tier.tier_2.short": "II",
+  "plantz.tier.tier_3.short": "III",
+  "plantz.tier.tier_4.short": "IV",
+  "plantz.tier.tier_5.short": "V",
 
   "gui.plantz.letter": "Letter",
   "gui.plantz.letter.sign": "Sign",

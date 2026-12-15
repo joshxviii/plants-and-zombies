@@ -286,7 +286,8 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
         fun addToTooltip(lines: MutableList<Component>, itemStack: ItemStack) {
             val type = typeFromStack(itemStack) ?: return
             val tier = PlantTier.fromOrdinal(itemStack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0)
-            lines.add(1, Component.translatable("item.plantz.seed_packet.description", type.description.copy().withStyle(ChatFormatting.GRAY), tier.title))
+            lines.add(1, type.description.copy().withStyle(ChatFormatting.GRAY))
+            lines.add(2, tier.displayName)
         }
 
         fun typeFromStack(itemStack: ItemStack): EntityType<*>? {
