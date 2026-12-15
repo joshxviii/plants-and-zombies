@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.*
+import net.minecraft.world.level.block.Block.column
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -46,16 +47,13 @@ import java.util.function.ToIntFunction
 class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), SimpleWaterloggedBlock  {
     companion object {
         val SHAPE: VoxelShape = Util.make {
-            Shapes.or(column(16.0, 0.0, 6.0))
-        }
-        val BATTERY_SHAPE: VoxelShape = Util.make {
             Shapes.or(
-                column(16.0, 0.0, 6.0),
-                column(8.0, 0.0, 11.0).move(0.0, 0.125, -0.25),
+                column(16.0, 0.0, 8.0),
+                column(16.0, 3.0, 8.0, 14.0).move(0.0, 0.0, 0.40625),
+                column(8.0, 8.0, 14.0)
             )
         }
         var SHAPES: MutableMap<Direction, VoxelShape> = Shapes.rotateHorizontal(SHAPE)
-        var BATTERY_SHAPES: MutableMap<Direction, VoxelShape> = Shapes.rotateHorizontal(BATTERY_SHAPE)
 
         val FACING: EnumProperty<Direction> = HorizontalDirectionalBlock.FACING
         val WATERLOGGED: BooleanProperty = BlockStateProperties.WATERLOGGED
@@ -112,10 +110,7 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
         val facing = state.getValue(FACING)
-        return if (state.getValue(STATE) == TimeMachineState.INACTIVE)
-            SHAPES[facing] as VoxelShape
-        else
-            BATTERY_SHAPES[facing] as VoxelShape
+        return SHAPES[facing] as VoxelShape
     }
 
     override fun getDestroyProgress(state: BlockState, player: Player, level: BlockGetter, pos: BlockPos): Float {
@@ -150,7 +145,7 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
         val replacedFluidState = context.level.getFluidState(context.clickedPos)
         return defaultBlockState()
-            .setValue(FACING, context.horizontalDirection)
+            .setValue(FACING, context.horizontalDirection.opposite)
             .setValue(WATERLOGGED, replacedFluidState.`is`(Fluids.WATER))
             .setValue(LEVEL, 0)
     }

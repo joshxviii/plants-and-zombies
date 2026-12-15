@@ -5,11 +5,6 @@
     "time_machine_state=inactive,facing=east":  { "model": "plantz:block/time_machine", "y": 90 },
     "time_machine_state=inactive,facing=west":  { "model": "plantz:block/time_machine", "y": 270 },
 
-    "time_machine_state=battery,facing=north": { "model": "plantz:block/time_machine_battery" },
-    "time_machine_state=battery,facing=south": { "model": "plantz:block/time_machine_battery", "y": 180 },
-    "time_machine_state=battery,facing=east":  { "model": "plantz:block/time_machine_battery", "y": 90 },
-    "time_machine_state=battery,facing=west":  { "model": "plantz:block/time_machine_battery", "y": 270 },
-
     "time_machine_state=active,facing=north": { "model": "plantz:block/time_machine_active" },
     "time_machine_state=active,facing=south": { "model": "plantz:block/time_machine_active", "y": 180 },
     "time_machine_state=active,facing=east":  { "model": "plantz:block/time_machine_active", "y": 90 },

@@ -29,18 +29,6 @@ class SunBatteryItem(properties: Properties) : BlockItem(PazBlocks.SUN_BATTERY_B
 
     override fun useOn(context: UseOnContext): InteractionResult {
         val player = context.player
-        val blockState = context.level.getBlockState(context.clickedPos)
-        if (blockState.`is`(PazBlocks.TIME_MACHINE)) {
-            val blockEntity = context.level.getBlockEntity(context.clickedPos)
-            (blockEntity as? TimeMachineBlockEntity)?.let {
-                if (!it.item.isEmpty) return InteractionResult.FAIL
-                if (!context.level.isClientSide) {
-                    it.setTheItem(context.itemInHand.copyWithCount(1))
-                    context.itemInHand.shrink(1)
-                }
-                return InteractionResult.SUCCESS_SERVER
-            }
-        }
         if (player?.isShiftKeyDown==true) return super.useOn(context)
         return InteractionResult.PASS
     }

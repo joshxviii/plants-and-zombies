@@ -17,6 +17,21 @@
         },
         {
           "type": "minecraft:item",
+          "name": "plantz:brain",
+          "weight": 10,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:experience_bottle",
           "weight": 10,
           "modifier": [
@@ -38,21 +53,6 @@
             {
               "type": "minecraft:set_potion",
               "id": "minecraft:strong_healing"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "plantz:brain",
-          "weight": 2,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              }
             }
           ]
         }

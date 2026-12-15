@@ -9,7 +9,6 @@ import joshxviii.plantz.item.component.StoredSun
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponentGetter
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
@@ -28,23 +27,41 @@ class SunBatteryBlockEntity(
 ), BlockContainerSingleItem {
 
     companion object {
-        fun findAttachedSunBattery(level: Level, targetPos: BlockPos, hasSunAmount: Int = 0): SunBatteryBlockEntity? {
-            for (dir in Direction.entries) {
+        fun findAttachedSunBatteries(level: Level, targetPos: BlockPos, hasSunAmount: Int = 0): List<SunBatteryBlockEntity> =
+            Direction.entries.mapNotNull { dir ->
                 val batteryPos = targetPos.relative(dir)
-                val be = level.getBlockEntity(batteryPos) as? SunBatteryBlockEntity ?: continue
+                val be = level.getBlockEntity(batteryPos) as? SunBatteryBlockEntity ?: return@mapNotNull null
                 val state = be.blockState
-                if (!state.`is`(PazBlocks.SUN_BATTERY_BLOCK)) continue
-
+                if (!state.`is`(PazBlocks.SUN_BATTERY_BLOCK)) return@mapNotNull null
                 val supportDir = (state.block as SunBatteryBlock).getConnectedDirection(state).opposite
-                val supportPos = batteryPos.relative(supportDir)
-
-                if (hasSunAmount > 0 && !be.hasSun(hasSunAmount)) continue
-
-                if (supportPos == targetPos) return be
+                if (batteryPos.relative(supportDir) != targetPos) return@mapNotNull null
+                if (hasSunAmount > 0 && !be.hasSun(hasSunAmount)) return@mapNotNull null
+                be
             }
-            return null
+
+        fun findAttachedSunBattery(level: Level, targetPos: BlockPos, hasSunAmount: Int = 0): SunBatteryBlockEntity? =
+            findAttachedSunBatteries(level, targetPos, hasSunAmount).firstOrNull()
+
+        fun getSun(level: Level, targetPos: BlockPos): Int =
+            findAttachedSunBatteries(level, targetPos).sumOf { it.getStoredSun() }
+
+        fun consumeSun(level: Level, targetPos: BlockPos, amount: Int): Boolean {
+            if (amount <= 0) return true
+            val batteries = findAttachedSunBatteries(level, targetPos)
+            if (batteries.sumOf { it.getStoredSun() } < amount) return false
+            var remaining = amount
+            for (battery in batteries) {
+                val take = minOf(remaining, battery.getStoredSun())
+                if (take > 0) battery.removeSun(take)
+                remaining -= take
+                if (remaining <= 0) break
+            }
+            return true
         }
     }
+
+    fun getStoredSun(): Int = batteryItem.get(PazComponents.STORED_SUN)?.storedSun ?: 0
+    fun getSunLevel(): Int = batteryItem.get(PazComponents.STORED_SUN)?.getLevel() ?: 0
 
     private var batteryItem: ItemStack = PazItems.SUN_BATTERY.defaultInstance
 

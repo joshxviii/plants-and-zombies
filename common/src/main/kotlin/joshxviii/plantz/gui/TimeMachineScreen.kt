@@ -1,6 +1,8 @@
 package joshxviii.plantz.gui
 
-import joshxviii.plantz.PazComponents
+import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.block.TimeMachineBlock
+import joshxviii.plantz.block.TimeMachineState
 import joshxviii.plantz.gui.Fonts.withFont
 import joshxviii.plantz.inventory.TimeMachineMenu
 import joshxviii.plantz.pazResource
@@ -45,12 +47,8 @@ class TimeMachineScreen(
         val xo = leftPos
         val yo = topPos
 
-        val batterySlot: Slot = this.menu.batterySlot
 
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, xo, yo, 0f, 0f, imageWidth, imageHeight, 256, 256)
-        if (!batterySlot.hasItem()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SUN_BATTERY_SLOT, xo + batterySlot.x, yo + batterySlot.y, 0f, 0f, 16, 16, 16, 16)
-        }
 
         val dimensionName = Component.translatable(minecraft.level?.dimensionTypeRegistration()?.registeredName ?: "").withStyle(ChatFormatting.GREEN)
         val wipText = Component.translatable("container.plantz.time_machine.display", dimensionName).withoutShadow().withStyle(ChatFormatting.RED).withFont(Fonts.DOT_DISPLAY)
@@ -65,8 +63,8 @@ class TimeMachineScreen(
     }
 
     fun hasPower(): Boolean {
-        val batterySlot: Slot = this.menu.batterySlot
-        return batterySlot.item.get(PazComponents.STORED_SUN)?.hasSun() ?: false
+        val state = minecraft.level?.getBlockState(menu.blockPos) ?: return false
+        return state.`is`(PazBlocks.TIME_MACHINE) && state.getValue(TimeMachineBlock.STATE) == TimeMachineState.ACTIVE
     }
 
     fun drawScrollingText(

@@ -39,11 +39,7 @@ class TimeMachineRenderer() : BlockEntityRenderer<TimeMachineBlockEntity, TimeMa
         collector: SubmitNodeCollector,
         camera: CameraRenderState
     ) {
-        val scale = (state.sunPercent).pow(0.5f) * 0.9f
-        val d = .25f
-        poseStack.translate(state.facing.stepX.toFloat()*d+0.5f, 0.45f, state.facing.stepZ.toFloat()*d+0.5f)
 
-        SunBatteryRenderer.submitSun(state, poseStack, collector, camera, scale, state.time)
     }
 }
 

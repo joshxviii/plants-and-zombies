@@ -36,16 +36,7 @@ import kotlin.jvm.optionals.getOrDefault
 class TimeMachineBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState
-) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), BlockContainerSingleItem, PazMenuProvider<TimeMachineData> {
-    internal var legacyItem: ItemStack = ItemStack.EMPTY
-    private var detached = false
-    var item: ItemStack
-        get() {
-            if (detached || isRemoved) return ItemStack.EMPTY
-            val serverLevel = level as? ServerLevel ?: return legacyItem
-            return serverLevel.getTimeMachineManager().register(this).battery
-        }
-        set(value) { setTheItem(value) }
+) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData> {
     var tickCount: Int = 0
     var activeTime: Int = 0
 
@@ -58,46 +49,18 @@ class TimeMachineBlockEntity(
         }
     }
 
-    override fun saveAdditional(output: ValueOutput) {
-        super.saveAdditional(output)
-        if (!legacyItem.isEmpty) output.store("Item", ItemStack.CODEC, legacyItem)
-    }
-
-    override fun loadAdditional(input: ValueInput) {
-        super.loadAdditional(input)
-        legacyItem = input.read("Item", ItemStack.CODEC).getOrDefault(ItemStack.EMPTY)
-    }
-
-    override fun getContainerBlockEntity(): BlockEntity = this
-
     override fun getScreenOpeningData(player: ServerPlayer): TimeMachineData = TimeMachineData(blockPos)
     override fun getDisplayName(): Component  = Component.translatable("block.plantz.time_machine")
-    override fun createMenu(containerId: Int, inventory: Inventory, player: Player): AbstractContainerMenu = TimeMachineMenu(containerId, inventory, blockPos, this)
-
-    override fun getTheItem(): ItemStack = item
-    override fun setTheItem(itemStack: ItemStack) {
-        if (detached || isRemoved || (!itemStack.isEmpty && !itemStack.`is`(PazItems.SUN_BATTERY))) return
-        val serverLevel = level as? ServerLevel
-        if (serverLevel == null) legacyItem = itemStack
-        else serverLevel.getTimeMachineManager().register(this).battery = itemStack
-        setChanged()
-    }
-
-    override fun splitTheItem(count: Int): ItemStack = item.split(count).also { setChanged() }
+    override fun createMenu(containerId: Int, inventory: Inventory, player: Player): AbstractContainerMenu = TimeMachineMenu(containerId, inventory, blockPos)
 
     override fun setChanged() {
         super.setChanged()
         (level as? ServerLevel)?.getTimeMachineManager()?.changed()
     }
 
-    override fun getMaxStackSize(): Int = 1
-    override fun canPlaceItem(slot: Int, stack: ItemStack): Boolean = slot == 0 && stack.`is`(PazItems.SUN_BATTERY)
-
     override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
         val serverLevel = level as? ServerLevel ?: return
-        val drop = serverLevel.getTimeMachineManager().remove(this)
-        detached = true
-        if (!drop.isEmpty) Containers.dropItemStack(serverLevel, pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), drop)
+        serverLevel.getTimeMachineManager().remove(this)
     }
 
     internal fun applySharedState(newState: TimeMachineState, charge: Int, facing: Direction) {
