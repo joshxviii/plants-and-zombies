@@ -27,6 +27,11 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
+import joshxviii.plantz.applyImpulse
+import joshxviii.plantz.hasSameRootOwner
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ExplosionDamageCalculator
 import net.minecraft.world.level.Level
@@ -68,7 +73,6 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
         }
 
 
-        val EXPLOSION_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(false, true, Optional.of<Float>(1f), Optional.ofNullable(null))
         val DESTRUCTIVE_EXPLOSION_CALCULATOR: ExplosionDamageCalculator = SimpleExplosionDamageCalculator(true, false, Optional.of<Float>(1.5f), Optional.ofNullable(null))
 
         val SWELL_DIR: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(ExplosivePlant::class.java, EntityDataSerializers.INT)
@@ -120,48 +124,48 @@ abstract class ExplosivePlant(type: EntityType<out ExplosivePlant>, level: Level
         swell = (swell + swellDir.coerceIn(-1,1)).coerceIn(0, getMaxSwellTime())
     }
 
+    open val blastRadius: Float = 2.5f
+    open val blastSound: SoundEvent = SoundEvents.GENERIC_EXPLODE.value()
+    open val blastDamageType: ResourceKey<DamageType> = PazDamageTypes.PLANT_EXPLODE
+    open val blastBreaksBlocks: Boolean = false
+
+    open fun falloff(distance: Double, radius: Double): Double = (1.0 - distance / radius).coerceIn(0.0, 1.0)
+
     open fun explode(
-        radius: Float = 4.0f,
-        sound: Holder.Reference<SoundEvent> = PazSounds.PLANT_EXPLODE,
-        damageType: ResourceKey<DamageType> = PazDamageTypes.PLANT_EXPLODE,
-        destroyBlocks: Boolean = false,
+        radius: Float = blastRadius,
+        destroyBlocks: Boolean = blastBreaksBlocks,
         discardOnExplode: Boolean = discardOnExplode()
     ) {
+        val level = level() as? ServerLevel ?: return
         swellDir = -1
         swell = 0
-        val level = this.level()
-        val source = this.damageSources().source(damageType, this,
-            if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) this.rootOwner else this)
-        level.explode(
-            this,
-            source,
-            EXPLOSION_CALCULATOR,
-            x, y, z,
-            radius*sqrt(scale)*affinity.scaleAt(PlantAffinity.Stat.STRENGTH, tier).toFloat(),
-            false,
-            Level.ExplosionInteraction.MOB,
-            ParticleTypes.SMOKE,
-            ParticleTypes.EXPLOSION,
-            WeightedList.of(),
-            sound
+        detonateBlast(
+            radius = radius,
+            damage = getAttributeValue(Attributes.ATTACK_DAMAGE).toFloat(),
+            damageType = blastDamageType,
+            destroyBlocks = destroyBlocks,
+            falloff = this::falloff,
+            onHit = this::onBlastHit,
         )
-        if (destroyBlocks) level.explode(
-            this,
-            null,
-            DESTRUCTIVE_EXPLOSION_CALCULATOR,
-            x, y, z,
-            radius*.5f*sqrt(scale),
-            false,
-            Level.ExplosionInteraction.MOB,
-            ParticleTypes.SMOKE,
-            ParticleTypes.EXPLOSION,
-            WeightedList.of(),
-            SoundEvents.ITEM_BREAK
-        )
-        if (discardOnExplode()) {
+        playBlastEffects(level, blastCenter())
+        if (discardOnExplode) {
             restorePumpkinFromArmor()
             discard()
         }
     }
+
+    open fun onBlastHit(level: ServerLevel, target: LivingEntity, damage: Float, direction: Vec3, factor: Float) {
+        hurtInBlast(level, target, damage, direction, factor, blastDamageType)
+    }
+
+    open fun playBlastEffects(level: ServerLevel, center: Vec3) {
+        playBlastSound(level, center)
+        scaledExplosion()
+    }
+
+    fun playBlastSound(level: ServerLevel, center: Vec3) {
+        level.playSound(null, center.x, center.y, center.z, blastSound, SoundSource.BLOCKS, 4f, (1f + (random.nextFloat() - random.nextFloat()) * 0.2f) * 0.7f)
+    }
+
     open fun discardOnExplode(): Boolean = true
 }

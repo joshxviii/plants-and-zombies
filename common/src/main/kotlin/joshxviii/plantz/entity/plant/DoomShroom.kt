@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 
 class DoomShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosivePlant(type, level) {
 
@@ -39,39 +40,19 @@ class DoomShroom(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
         }
     }
 
+    override val blastRadius: Float = 7f
+    override val blastBreaksBlocks: Boolean = true
+
+    override fun playBlastEffects(level: ServerLevel, center: Vec3) {
+        playBlastSound(level, center)
+        playSound(SoundEvents.DRAGON_FIREBALL_EXPLODE, 2f, 0.0f)
+        playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2f, 0.0f)
+        scaledExplosion(0xCAACF6, 0xC093FF, 0x7425A3)
+    }
+
     override fun registerGoals() {
         super.registerGoals()
-        this.goalSelector.addGoal(1, ExplodeGoal(
-            explosiveEntity = this,
-            explosionRadius = 7f,
-            activateRange = 4.0,
-            destroyBlocks = true,
-            actionEndEffect = {
-                //TODO custom sounds
-                playSound(SoundEvents.DRAGON_FIREBALL_EXPLODE, 2f, 0.0f)
-                playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2f, 0.0f)
-                scaledExplosion(
-                    0xCAACF6,
-                    0xC093FF,
-                    0x7425A3
-                )
-//                addParticlesAroundSelf(
-//                    particle = ParticleTypes.LARGE_SMOKE,
-//                    amount = 58..60,
-//                    speed = 0.15,
-//                )
-//                val level = level() as? ServerLevel ?: return@ExplodeGoal
-//                level.sendParticles(NukeWaveParticleOptions(color = 0xCAACF6, scale = 4f),
-//                    x, y, z, 1, 0.0, 0.0, 0.0, 0.0
-//                )
-//                level.sendParticles(NukeBlastParticleOptions(color = 0xC093FF, scale = 2.5f),
-//                    x, y, z, 1, 0.0, 0.0, 0.0, 0.0
-//                )
-//                level.sendParticles(NukeSmokeParticleOptions(color = 0x7425A3, scale = 0.85f),
-//                    x, y+2.5, z, 17, 0.0, 1.0, 0.0, 0.0
-//                )
-            }
-        ))
+        this.goalSelector.addGoal(1, ExplodeGoal(explosiveEntity = this, activateRange = 4.0))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant
                     && (target is Zombie

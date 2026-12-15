@@ -40,12 +40,7 @@ class CherryBomb(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
 
     override fun registerGoals() {
         super.registerGoals()
-        this.goalSelector.addGoal(1, ExplodeGoal(
-            explosiveEntity = this,
-            actionEndEffect = {
-                scaledExplosion()
-            }
-        ))
+        this.goalSelector.addGoal(1, ExplodeGoal(explosiveEntity = this))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant
                     && (target is Zombie

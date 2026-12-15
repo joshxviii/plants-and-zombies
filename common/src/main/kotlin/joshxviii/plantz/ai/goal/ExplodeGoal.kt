@@ -1,7 +1,6 @@
 package joshxviii.plantz.ai.goal
 
 import joshxviii.plantz.entity.plant.ExplosivePlant
-import net.minecraft.core.Holder
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.LivingEntity
@@ -13,10 +12,7 @@ import java.util.function.Predicate
 
 class ExplodeGoal(
     private val explosiveEntity: ExplosivePlant,
-    val explosionRadius: Float = 2.5f,
-    val sound: Holder.Reference<SoundEvent> = SoundEvents.GENERIC_EXPLODE,
     val startSound: SoundEvent = SoundEvents.CREEPER_PRIMED,
-    val destroyBlocks: Boolean = false,
     val activateRange: Double = 3.0,
     val actionPredicate: Predicate<PathfinderMob> = Predicate { true },
     val actionEndEffect: () -> Unit = {},
@@ -76,11 +72,7 @@ class ExplodeGoal(
 
         if (explosiveEntity.swell == explosiveEntity.getMaxSwellTime()) {
             actionEndEffect()
-            explosiveEntity.explode(
-                radius = explosionRadius,
-                sound = sound,
-                destroyBlocks = destroyBlocks,
-            )
+            explosiveEntity.explode()
         }
     }
 }

@@ -3,13 +3,10 @@ package joshxviii.plantz.entity.plant
 import joshxviii.plantz.PazSounds
 import joshxviii.plantz.PazTags
 import joshxviii.plantz.hasSameRootOwner
-import net.minecraft.core.Holder
 import net.minecraft.core.particles.ItemParticleOption
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.resources.ResourceKey
-import net.minecraft.sounds.SoundEvent
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.DifficultyInstance
-import net.minecraft.world.damagesource.DamageType
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
@@ -19,6 +16,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 
 class PotatoMine(type: EntityType<out ExplosivePlant>, level: Level) : ExplosivePlant(type, level) {
     override fun registerGoals() {
@@ -40,20 +38,11 @@ class PotatoMine(type: EntityType<out ExplosivePlant>, level: Level) : Explosive
         if (cooldown>0) coolDownAnimationState.startIfStopped(tickCount)
     }
 
-    override fun explode(
-        radius: Float,
-        sound: Holder.Reference<SoundEvent>,
-        damageType: ResourceKey<DamageType>,
-        destroyBlocks: Boolean,
-        discardOnExplode: Boolean
-    ) {
-        super.explode(
-            radius = 1f,
-            sound = PazSounds.POTATOMINE_EXPLODE,
-            damageType,
-            destroyBlocks,
-            discardOnExplode
-        )
+    override val blastRadius: Float = 1f
+    override val blastSound = PazSounds.POTATOMINE_EXPLODE.value()
+
+    override fun playBlastEffects(level: ServerLevel, center: Vec3) {
+        playBlastSound(level, center)
         addParticlesAroundSelf(
             particle = ItemParticleOption(
                 ParticleTypes.ITEM,

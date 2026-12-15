@@ -1171,12 +1171,6 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         if (tier.value > 0) tag.putInt("tier", tier.ordinal)
     }
 
-    override fun getTypeName(): Component {
-        val name = super.getTypeName()
-        if (tier.value <= 0) return name
-        return Component.translatable("item.plantz.seed_packet.description", name, tier.title)
-    }
-
     fun dropAsSeedPacketItem(force: Boolean = false, dropPumpkin: Boolean = false): Boolean {
         val level = level() as? ServerLevel ?: return false
         if (force || customName!=null) {// Spawn a seed packet item containing this plant's data

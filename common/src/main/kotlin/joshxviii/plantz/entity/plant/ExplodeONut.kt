@@ -3,7 +3,6 @@ package joshxviii.plantz.entity.plant
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazDamageTypes
 import joshxviii.plantz.PazSounds
-import joshxviii.plantz.entity.plant.ExplosivePlant.Companion.EXPLOSION_CALCULATOR
 import joshxviii.plantz.entity.plant.ExplosivePlant.Companion.scaledExplosion
 import net.minecraft.core.Holder
 import net.minecraft.core.particles.ParticleTypes
@@ -15,8 +14,9 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageType
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.Level
-import kotlin.math.sqrt
 
 class ExplodeONut(type: EntityType<out Plant>, level: Level) : WallNut(type, level) {
 
@@ -41,23 +41,13 @@ class ExplodeONut(type: EntityType<out Plant>, level: Level) : WallNut(type, lev
         sound: Holder.Reference<SoundEvent> = PazSounds.PLANT_EXPLODE,
         damageType: ResourceKey<DamageType> = PazDamageTypes.PLANT_EXPLODE
     ) {
-        if (level() !is ServerLevel) return
-        val source = this.damageSources().source(damageType, this,
-            if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) this.rootOwner else this)
-        level().explode(
-            this,
-            source,
-            EXPLOSION_CALCULATOR,
-            x, y, z,
-            radius * sqrt(scale),
-            false,
-            Level.ExplosionInteraction.MOB,
-            ParticleTypes.SMOKE,
-            ParticleTypes.EXPLOSION,
-            WeightedList.of(),
-            sound
+        val level = level() as? ServerLevel ?: return
+        detonateBlast(
+            radius = radius,
+            damage = getAttributeValue(Attributes.ATTACK_DAMAGE).toFloat(),
+            damageType = damageType,
         )
-
+        level.playSound(null, x, y, z, sound.value(), SoundSource.BLOCKS, 4f, 0.7f)
         scaledExplosion()
         restorePumpkinFromArmor()
         discard()

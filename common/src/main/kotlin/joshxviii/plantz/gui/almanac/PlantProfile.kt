@@ -6,7 +6,6 @@ import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
-import joshxviii.plantz.entity.plant.ExplosivePlant
 import joshxviii.plantz.gui.NameTierLabel
 import joshxviii.plantz.gui.SpiderChart
 import joshxviii.plantz.item.SeedPacketItem
@@ -303,17 +302,7 @@ object PlantProfile {
         return if (decimals == 0) text else text.trimEnd('0').trimEnd('.')
     }
 
-    private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading =
-        if (stat == PlantAffinity.Stat.STRENGTH && plant is ExplosivePlant && plant.blastRadius != null) explosiveStrength(plant)
-        else attributeReading(stat, plant)
-
-    private fun explosiveStrength(plant: ExplosivePlant): StatReading {
-        val base = plant.blastDamage(1.0)
-        val current = plant.blastDamage(plant.affinity.scaleAt(PlantAffinity.Stat.STRENGTH, plant.tier))
-        return StatReading(number(current, 1), number(base, 1), tint(current, base))
-    }
-
-    private fun attributeReading(stat: PlantAffinity.Stat, plant: Plant): StatReading = when (stat) {
+    private fun reading(stat: PlantAffinity.Stat, plant: Plant): StatReading = when (stat) {
         PlantAffinity.Stat.ACTION_SPEED -> {
             if (plant.baseActionSpeed <= 0.0) StatReading("-", "-", TEXT_COLOR)
             else {

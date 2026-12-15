@@ -23,13 +23,15 @@ import net.minecraft.world.entity.monster.zombie.Zombie
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 
 class IceShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosivePlant(type, level) {
+    override val blastRadius: Float = 6f
+
     override fun registerGoals() {
         super.registerGoals()
         this.goalSelector.addGoal(1, ExplodeGoal(
             explosiveEntity = this,
-            explosionRadius = 6f,
             activateRange = 4.0,
             startSound = SoundEvents.EMPTY,
             actionEndEffect = { cooldown = 480 },
@@ -45,19 +47,17 @@ class IceShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosiveP
 
     override fun discardOnExplode(): Boolean = false
 
-    override fun explode(
-        radius: Float,
-        sound: Holder.Reference<SoundEvent>,
-        damageType: ResourceKey<DamageType>,
-        destroyBlocks: Boolean,
-        discardOnExplode: Boolean
-    ) {
-        swellDir = -1
-        swell = 0
+    override fun falloff(distance: Double, radius: Double): Double = 1.0
 
+    override fun onBlastHit(level: ServerLevel, target: LivingEntity, damage: Float, direction: Vec3, factor: Float) {
+        if (!target.hurtServer(level, damageSources().source(PazDamageTypes.PLANT_FREEZE), damage)) return
+        target.addEffect(MobEffectInstance(PazEffects.FROZEN, 260, 0))
+        target.applyImpulse(direction.x, direction.y + 0.2, direction.z, pow = factor)
+    }
+
+    override fun playBlastEffects(level: ServerLevel, center: Vec3) {
         playSound(SoundEvents.PLAYER_HURT_FREEZE, 1.0f, 0.5f)
-
-        if (!level().isClientSide) addParticlesAroundSelf(
+        addParticlesAroundSelf(
             particle = PazServerParticles.ICE_PEA_HIT,
             amount = 60..80,
             horizontalSpreadScale = 1.6,
@@ -65,22 +65,6 @@ class IceShroom(type: EntityType<out ExplosivePlant>, level: Level) : ExplosiveP
             height = 0.6f,
             speed = 1.4
         )
-
-        val candidates = level().getEntities(this, boundingBox.inflate(radius.toDouble())) { entity ->
-            entity is LivingEntity && entity.isAlive && !entity.hasSameRootOwner(this) && owner != entity
-        }
-
-        for (entity in candidates) {
-            val level = level() as? ServerLevel?: return
-            val damage : Float = this.attributes.getValue(Attributes.ATTACK_DAMAGE).toFloat()
-            val success = entity.hurtServer(level, damageSources().source(PazDamageTypes.PLANT_FREEZE), damage)
-            if (success) {
-                entity as LivingEntity
-                entity.addEffect(MobEffectInstance(PazEffects.FROZEN, 260, 0))
-                val direction = entity.position().subtract(position()).normalize()
-                entity.applyImpulse(direction.x, direction.y+0.2f, direction.z, 1.0f)
-            }
-        }
     }
 
     override fun canSurviveOn(block: BlockState): Boolean {

@@ -10,27 +10,80 @@ import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.ProblemReporter.ScopedCollector
+import net.minecraft.util.random.WeightedList
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.damagesource.DamageType
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ItemUtils
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.item.component.TypedEntityData
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.TagValueInput
 import net.minecraft.world.level.storage.TagValueOutput
+import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import kotlin.math.sqrt
 
 
 object PlantUtils {
+}
+
+fun Entity.blastCenter(): Vec3 = Vec3(x, y + bbHeight * 0.5, z)
+
+fun Plant.hurtInBlast(level: ServerLevel, target: LivingEntity, damage: Float, direction: Vec3, factor: Float, damageType: ResourceKey<DamageType>) {
+    val source = damageSources().source(damageType, this, if (PazConfig.PLAYER_CREDIT_FOR_PLANT_KILLS) rootOwner else this)
+    if (target.hurtServer(level, source, damage)) target.applyImpulse(direction.x, direction.y + 0.2, direction.z, pow = factor)
+}
+
+fun Plant.detonateBlast(
+    radius: Float,
+    damage: Float,
+    damageType: ResourceKey<DamageType> = PazDamageTypes.PLANT_EXPLODE,
+    destroyBlocks: Boolean = false,
+    falloff: (distance: Double, reach: Double) -> Double = { distance, reach -> (1.0 - distance / reach).coerceIn(0.0, 1.0) },
+    onHit: (ServerLevel, LivingEntity, Float, Vec3, Float) -> Unit = { level, target, amount, direction, factor ->
+        hurtInBlast(level, target, amount, direction, factor, damageType)
+    },
+) {
+    val level = level() as? ServerLevel ?: return
+    val center = blastCenter()
+    val reach = radius * sqrt(scale).toFloat() * affinity.scaleAt(PlantAffinity.Stat.STRENGTH, tier).toFloat()
+    val targets = level.getEntitiesOfClass(LivingEntity::class.java, AABB.ofSize(center, reach * 2.0, reach * 2.0, reach * 2.0)) {
+        it.isAlive && it != this && it != owner && !it.hasSameRootOwner(this)
+    }
+    for (target in targets) {
+        val hit = target.boundingBox.center
+        val distance = hit.distanceTo(center)
+        if (distance > reach) continue
+        val factor = falloff(distance, reach.toDouble()).toFloat()
+        if (factor <= 0f) continue
+        onHit(level, target, damage * factor, hit.subtract(center).normalize(), factor)
+    }
+    if (destroyBlocks) level.explode(
+        this,
+        null,
+        ExplosivePlant.DESTRUCTIVE_EXPLOSION_CALCULATOR,
+        x, y, z,
+        reach * 0.5f,
+        false,
+        Level.ExplosionInteraction.MOB,
+        ParticleTypes.SMOKE,
+        ParticleTypes.EXPLOSION,
+        WeightedList.of(),
+        SoundEvents.ITEM_BREAK
+    )
 }
 
 // PLANT ITEM INTERACTIONS

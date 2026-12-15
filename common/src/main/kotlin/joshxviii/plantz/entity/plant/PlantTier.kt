@@ -21,12 +21,13 @@ enum class PlantTier(val value: Int, val color: Int) : StringRepresentable {
     TIER_2(1, 0x55FFFF),
     TIER_3(2, 0xFF55FF),
     TIER_4(3, 0xE66700),
-    TIER_5(4, 0xFFD449);
+    TIER_5(4, 0xFFd440);
     fun seedPacketTexture() = pazResource("item/seed_packet/${this.getSerializedName()}")
 
     val isMax: Boolean get() = this == entries.last()
     val displayName: Component get() = Component.translatable("plantz.tier.${getSerializedName()}").withColor(color)
-    val title: Component get() = Component.translatable("chat.square_brackets", Component.translatable("plantz.tier.${getSerializedName()}").withColor(color)).withStyle(ChatFormatting.DARK_GRAY)
+    val shortName: Component get() = Component.translatable("plantz.tier.${getSerializedName()}.short").withColor(color)
+    //val title: Component get() = Component.translatable("chat.square_brackets", displayName).withStyle(ChatFormatting.GRAY)
 
     fun next(): PlantTier = entries[(ordinal + 1).coerceAtMost(entries.lastIndex)]
     fun previous(): PlantTier = entries[(ordinal - 1).coerceAtLeast(0)]
