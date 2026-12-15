@@ -128,6 +128,9 @@
   "commands.plantz.raid.wave_start.failed": "Unable to find a valid spawn position for the wave",
   "commands.plantz.raid.wave_start.unknown_wave_type": "Unknown wave type: %s",
   "commands.plantz.raid.wave_start.unknown_boss_type": "Unknown boss type: %s",
+  "commands.plantz.tierup.success": "Set the held seed packet to %s",
+  "commands.plantz.tierup.not_seed_packet": "Must be holding a seed packet",
+  "commands.plantz.tierup.already_max": "Already at the highest Tier",
 
   "event.plantz.zombie_raid": "Zombie Raid",
   "event.plantz.zombie_raid.start": "The Zombies are coming...",

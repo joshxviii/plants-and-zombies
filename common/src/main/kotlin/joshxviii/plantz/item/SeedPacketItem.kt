@@ -290,6 +290,13 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             lines.add(1, tier.displayName)
         }
 
+        fun setTier(itemStack: ItemStack, tier: PlantTier) {
+            val data = itemStack.get(DataComponents.ENTITY_DATA) ?: return
+            val tag = data.copyTagWithoutId()
+            tag.putInt("tier", tier.ordinal)
+            itemStack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(data.type(), tag))
+        }
+
         fun typeFromStack(itemStack: ItemStack): EntityType<*>? {
             val type = itemStack.get(DataComponents.ENTITY_DATA)?.type()?: return null
             return type

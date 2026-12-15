@@ -9,9 +9,12 @@ architectury {
 	minecraft = project.minecraft_version
 }
 
+def devBuildRequested = gradle.startParameter.taskNames.any { it == 'devBuild' || it.endsWith(':devBuild') }
+def projectVersion = devBuildRequested ? "${rootProject.mod_version}-dev.${getNextDevBuildNumber()}" : rootProject.mod_version
+
 allprojects {
 	group = rootProject.maven_group
-	version = rootProject.mod_version
+	version = projectVersion
 }
 
 subprojects {
@@ -65,11 +68,7 @@ tasks.register("devBuild") {
 	description = "Builds a development jar (e.g. plants-and-zombies-fabric-1.5-dev.42.jar)"
 
 	doFirst {
-		def buildNum = getNextDevBuildNumber()
-		def devVersion = "${project.mod_version}-dev.${buildNum}"
-
-		allprojects { it.version = devVersion }
-		println ">>> Building DEV version: ${devVersion}"
+		println ">>> Building DEV version: ${project.version}"
 	}
 
 	finalizedBy(subprojects.collect { "${it.path}:build" })

@@ -10,7 +10,8 @@
 
 # Changelog 1.5.3
 ### Changes / Additions
-
+- Added the Almanac
+  - Crafted with 8 Sun and a Book.
 - Added "Plant Affinities"
   - Affinities are sets of values a plant has that determine how it's attributes change with each Tier.
   - Here is a list of each affinity and what it controls:
@@ -40,6 +41,10 @@
 | **League**| cherrybomb, doomshroom, explode_o_nut, chomper, marigold | II–IV |
 - Added Zomburger
 ### Technical Changes / Fixes
+- Added New Command:
+  - `/pz tierup [<amount>]`
+    - Increases the Tier of a held Seed Packet by one.
+    - Has an optional field, `[<amount>]` which will set the Tier value (1 - 5).
 - Added `plant_affinity` data directory.
   - The path for editing Plant Affinities is: `data/<namespace>/plant_affinity/<entity_name>.json`
   - Example Format:

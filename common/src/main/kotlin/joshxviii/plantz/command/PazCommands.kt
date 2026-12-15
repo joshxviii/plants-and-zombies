@@ -9,6 +9,8 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType
 import joshxviii.plantz.PazPoiTypes.PLANTZ_FLAG
 import joshxviii.plantz.effect.ZombieOmenMobEffect
+import joshxviii.plantz.entity.plant.PlantTier
+import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.raid.BossType
 import joshxviii.plantz.raid.WaveType
 import joshxviii.plantz.raid.ZombieRaid
@@ -38,6 +40,8 @@ object PazCommands {
     private val WAVE_FAILED = SimpleCommandExceptionType(Component.translatable("commands.plantz.raid.wave_start.failed"))
     private val UNKNOWN_WAVE_TYPE = DynamicCommandExceptionType { Component.translatable("commands.plantz.raid.wave_start.unknown_wave_type", it) }
     private val UNKNOWN_BOSS_TYPE = DynamicCommandExceptionType { Component.translatable("commands.plantz.raid.wave_start.unknown_boss_type", it) }
+    private val NOT_SEED_PACKET = SimpleCommandExceptionType(Component.translatable("commands.plantz.tierup.not_seed_packet"))
+    private val ALREADY_MAX_TIER = SimpleCommandExceptionType(Component.translatable("commands.plantz.tierup.already_max"))
 
     fun initialize() {
         PazPlatform.onRegisterCommands(::register)
@@ -47,6 +51,15 @@ object PazCommands {
         val root: LiteralArgumentBuilder<CommandSourceStack> = Commands.literal("pz")
             .then(Commands.literal("help").executes(::help))
             .then(Commands.literal("options").executes(::options))
+            .then(
+                Commands.literal("tierup")
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .executes { tierUp(it, null) }
+                    .then(
+                        Commands.argument("amount", IntegerArgumentType.integer(1, PlantTier.entries.size))
+                            .executes { tierUp(it, IntegerArgumentType.getInteger(it, "amount")) }
+                    )
+            )
             .then(
                 Commands.literal("raid")
                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -92,6 +105,21 @@ object PazCommands {
     private fun options(ctx: CommandContext<CommandSourceStack>): Int {
         PazPlatform.sendToPlayer(ctx.source.playerOrException, OpenOptionsScreenPayload)
         return 1
+    }
+
+    private fun tierUp(ctx: CommandContext<CommandSourceStack>, amount: Int?): Int {
+        val stack = ctx.source.playerOrException.mainHandItem
+        if (stack.item !is SeedPacketItem || SeedPacketItem.typeFromStack(stack) == null) throw NOT_SEED_PACKET.create()
+
+        val current = PlantTier.tierOf(stack)
+        val target = when {
+            amount != null -> PlantTier.fromOrdinal(amount - 1)
+            current.isMax -> throw ALREADY_MAX_TIER.create()
+            else -> current.next()
+        }
+        SeedPacketItem.setTier(stack, target)
+        ctx.source.sendSuccess({ Component.translatable("commands.plantz.tierup.success", target.displayName) }, true)
+        return target.ordinal + 1
     }
 
     private fun startRaid(ctx: CommandContext<CommandSourceStack>, waveCount: Int): Int {

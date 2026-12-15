@@ -7,18 +7,32 @@ name: build
 on:
   pull_request:
     paths:
-      - 'src/main/resources/fabric.mod.json'
-      - 'src/main/java/**'
-      - 'src/main/kotlin/**'
-      - 'src/client/java/**'
-      - 'src/client/kotlin/**'
+      - 'common/src/**'
+      - 'fabric/src/**'
+      - 'neoforge/src/**'
+      - 'common/build.gradle'
+      - 'fabric/build.gradle'
+      - 'neoforge/build.gradle'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
   push:
     paths:
-      - 'src/main/resources/fabric.mod.json'
-      - 'src/main/java/**'
-      - 'src/main/kotlin/**'
-      - 'src/client/java/**'
-      - 'src/client/kotlin/**'
+      - 'common/src/**'
+      - 'fabric/src/**'
+      - 'neoforge/src/**'
+      - 'common/build.gradle'
+      - 'fabric/build.gradle'
+      - 'neoforge/build.gradle'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
   workflow_dispatch:
 
 jobs:
@@ -42,4 +56,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Artifacts
-          path: build/libs/
+          if-no-files-found: error
+          path: |
+            fabric/build/libs/*.jar
+            neoforge/build/libs/*.jar
+            !fabric/build/libs/*-dev.jar
+            !fabric/build/libs/*-sources.jar
+            !neoforge/build/libs/*-dev.jar
+            !neoforge/build/libs/*-sources.jar

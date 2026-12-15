@@ -398,6 +398,7 @@ object PazEntities {
         width = 0.85f,
         height = 0.5f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0,
             actionSpeed = 0.0,
             maxHealth = PazConfig.PUMPKIN_ARMOR_AMOUNT.toDouble(),
         )
