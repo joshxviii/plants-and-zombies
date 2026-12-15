@@ -17,7 +17,7 @@ class PeaFire(
 ) {
     override fun afterHitEntityEffect(target: LivingEntity) {
         super.afterHitEntityEffect(target)
-        target.igniteForSeconds(3.5f);
+        target.igniteForSeconds((3.5 * specialtyScale).toFloat())
     }
 
     override fun onHit(hitResult: HitResult) {

@@ -27,7 +27,7 @@ class FrozenMelon(
 
     override fun afterHitEntityEffect(target: LivingEntity) {
         super.afterHitEntityEffect(target)
-        target.addEffect(MobEffectInstance(PazEffects.CHILLED, 150, 0))
+        target.addEffect(MobEffectInstance(PazEffects.CHILLED, specialtyDuration(150), specialtyAmplifier(1)))
     }
 
     override fun onHit(hitResult: HitResult) {

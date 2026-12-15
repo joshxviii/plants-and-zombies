@@ -4,9 +4,7 @@ import joshxviii.plantz.PazSounds
 import joshxviii.plantz.entity.Sun
 import joshxviii.plantz.entity.plant.Plant
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.PathfinderMob
-import net.minecraft.world.level.block.entity.BeaconBlockEntity.playSound
 import java.util.function.Predicate
 
 class GenerateSunGoal(
@@ -39,7 +37,7 @@ class GenerateSunGoal(
 
     override fun doAction() : Boolean {
         val serverLevel = usingEntity.level() as? ServerLevel ?: return false
-        val scaledAmount = (sunAmount * ((usingEntity as? Plant)?.specialityScale ?: 1.0)).toInt().coerceAtLeast(1)
+        val scaledAmount = (sunAmount * ((usingEntity as? Plant)?.specialtyScale ?: 1.0)).toInt().coerceAtLeast(1)
         Sun.award(serverLevel, usingEntity.position(), if (usingEntity.isBaby) (scaledAmount/2).coerceAtLeast(1) else scaledAmount)
         usingEntity.playSound(PazSounds.PLANT_GENERATE_SUN, 0.3f, 1.0f)
         return true

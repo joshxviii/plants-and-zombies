@@ -157,7 +157,7 @@ class TangleKelp(type: EntityType<out Plant>, level: Level) : Plant(type, level)
             if (success) {
                 tangleKelp.playSound(SoundEvents.CREAKING_ACTIVATE, 1f, 1f)
                 tangleKelp.tangleTime = TANGLE_TIME + tangleKelp.random.nextInt(-10,20)
-                tangleKelp.target?.addEffect(MobEffectInstance(PazEffects.TANGLED, 80, 0), tangleKelp)
+                tangleKelp.target?.addEffect(MobEffectInstance(PazEffects.TANGLED, tangleKelp.specialtyDuration(80), 0), tangleKelp)
             }
             return success
         }

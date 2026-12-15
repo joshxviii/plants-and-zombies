@@ -34,7 +34,7 @@ class HypnoShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level
                 verticalSpreadScale = 0.6,
                 height = 0.6f
             )
-            attacker.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, 800, 0))
+            attacker.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, specialtyDuration(800), 0))
             val owner = owner
             if (owner is ServerPlayer) PazCriteria.DISCO_HYPNO.trigger(owner, attacker.`is`(PazEntities.DISCO_ZOMBIE))
             playSound(PazSounds.HYPNOTIZED)
@@ -55,8 +55,7 @@ class HypnoShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level
         cloud.setPotionDurationScale(0.25f)
         cloud.setCustomParticle(PazServerParticles.HYPNO_SPORE)
         cloud.radiusPerTick = -cloud.radius / cloud.duration.toFloat()
-        val duration = specialityScale.toInt() * 800
-        cloud.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, duration, 0))
+        cloud.addEffect(MobEffectInstance(PazEffects.HYPNOTIZE, specialtyDuration(800), 0))
         level().addFreshEntity(cloud)
     }
 }

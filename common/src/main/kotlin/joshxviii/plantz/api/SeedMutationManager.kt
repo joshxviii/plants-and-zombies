@@ -71,7 +71,7 @@ object SeedMutationManager {
     }
 
     fun rollCount(plant: Plant, random: RandomSource): Int {
-        val multiplier = (1.0 + plant.affinity[PlantAffinity.Stat.SPECIALITY] * (plant.tier.ordinal + 1)).coerceAtLeast(0.0)
+        val multiplier = (1.0 + plant.affinity[PlantAffinity.Stat.SPECIALTY] * (plant.tier.ordinal + 1)).coerceAtLeast(0.0)
         val whole = multiplier.toInt()
         return whole + if (random.nextDouble() < multiplier - whole) 1 else 0
     }

@@ -75,8 +75,8 @@ object PazEntities {
         EntityType.Builder.of(::Sunflower, MobCategory.CREATURE),
         height = 1.1f,
         attributes = Plant.Companion.PlantAttributes(
-            actionSpeed = 45.0,
-            attackDamage = 0.0
+            attackDamage = 0.0,
+            actionSpeed = 45.0
         )
     )
     @JvmField val MARIGOLD: EntityType<Marigold> = registerPlant(
@@ -102,6 +102,7 @@ object PazEntities {
         width = 1.0f,
         height = 1.125f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 1.25,
             actionSpeed = 0.0,
             maxHealth = 50.0,
             armor = 8.0,
@@ -263,6 +264,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 3.5,
             actionSpeed = 0.8,
+            armor = 2.0,
             attackKnockback = 0.45,
             attackRange = 2.5,
             followRange = 4.0,
@@ -330,6 +332,7 @@ object PazEntities {
         height = 1.3f,
         eyeHeight = 0.6f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0,
             actionSpeed = 0.0,
             maxHealth = 4.0,
             followRange = 20.0
@@ -374,6 +377,7 @@ object PazEntities {
         width = 0.4f,
         height = 0.5f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0,
             maxHealth = 4.0,
             followRange = 1.0
         )
@@ -384,6 +388,7 @@ object PazEntities {
         height = 1.0f,
         eyeHeight = 0.6f,
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 0.0,
             maxHealth = 6.0,
             followRange = 1.0
         )

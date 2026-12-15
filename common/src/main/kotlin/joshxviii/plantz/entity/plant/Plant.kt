@@ -79,7 +79,6 @@ import org.slf4j.LoggerFactory
 import java.util.*
 import kotlin.jvm.optionals.getOrElse
 import kotlin.jvm.optionals.getOrNull
-import kotlin.text.lowercase
 
 /**
  * Base class for all the other plant entities.
@@ -248,8 +247,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     fun actionTicks(periods: Double, variation: Int = 0, multiplier: Double = 1.0): Int =
         Mth.floor((periods * 20.0 / baseActionSpeed + variation) * multiplier / actionSpeedScale + TICK_EPSILON)
 
-    val specialityScale: Double
-        get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALITY, tier)
+    val specialtyScale: Double
+        get() = affinity.scaleAt(PlantAffinity.Stat.SPECIALTY, tier)
+
+    fun specialtyDuration(ticks: Int): Int = Mth.floor(ticks * specialtyScale + 0.5).coerceAtLeast(1)
+
+    fun specialtyAmplifier(base: Int): Int = (base + Mth.floor(specialtyScale - 1.0 + 1.0e-6)).coerceIn(0, 255)
 
     fun tierUp(): Boolean {
         if (tier.isMax) return false

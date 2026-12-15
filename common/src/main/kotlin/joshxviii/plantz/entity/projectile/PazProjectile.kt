@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.core.component.DataComponents
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -28,8 +27,6 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.entity.projectile.ProjectileDeflection
 import net.minecraft.world.entity.projectile.ProjectileUtil
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.ExplosionDamageCalculator
 import net.minecraft.world.level.Level
@@ -68,6 +65,15 @@ abstract class PazProjectile(
     var scale : Float
         get() = this.entityData.get(SCALE)
         set(value) { this.entityData.set(SCALE, value) }
+
+    protected val specialtyScale: Double
+        get() = (entityOwner as? Plant)?.specialtyScale ?: 1.0
+
+    protected fun specialtyDuration(ticks: Int): Int =
+        (entityOwner as? Plant)?.specialtyDuration(ticks) ?: ticks
+
+    protected fun specialtyAmplifier(base: Int): Int =
+        (entityOwner as? Plant)?.specialtyAmplifier(base) ?: base
 
     init {
         if (entityOwner != null) {

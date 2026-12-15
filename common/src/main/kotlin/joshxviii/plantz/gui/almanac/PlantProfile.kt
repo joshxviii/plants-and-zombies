@@ -31,8 +31,8 @@ import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.abs
-import kotlin.math.ln
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sign
 
@@ -48,9 +48,8 @@ object PlantProfile {
 
     private const val ICON_SIZE = 10
     private val ICON_SUN = pazResource("textures/gui/almanac/info_icon_sun.png")
-    private val ICON_HEALTH = pazResource("textures/gui/almanac/info_icon_health.png")
     private val STAT_ICONS = PlantAffinity.Stat.entries.associateWith {
-        if (it == PlantAffinity.Stat.HEALTH) ICON_HEALTH else pazResource("textures/gui/almanac/info_icon_${it.key}.png")
+        pazResource("textures/gui/almanac/info_icon_${it.key}.png")
     }
     private const val AFFINITY_ROW_HEIGHT = 10
     private const val RAW_STAT_LEFT = -42
@@ -211,7 +210,8 @@ object PlantProfile {
 
     private fun percent(value: Double, signed: Boolean = false) = (if (signed) "+" else "") + String.format("%d%%", (value * 100).roundToInt())
 
-    private fun chartValue(value: Double): Double = sign(value) * ln(1.0 + abs(2*value))
+    // curve values for a visual drop-off on higher tiers
+    private fun chartValue(value: Double): Double = sign(value) * abs(value).pow(.7)
 
     private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, plant: Plant?, x: Int, y: Int, areaWidth: Int, mouseX: Int, mouseY: Int, clipTop: Int, clipBottom: Int) {
         val stats = PlantAffinity.Stat.entries
@@ -328,7 +328,7 @@ object PlantProfile {
             val currentSeconds = 1.0 / plant.actionSpeed
             return StatReading(seconds(currentSeconds), seconds(baseSeconds), tint(baseSeconds, currentSeconds), currentSeconds / baseSeconds - 1.0, goodIfUp = false)
         }
-        if (stat == PlantAffinity.Stat.SPECIALITY) {
+        if (stat == PlantAffinity.Stat.SPECIALTY) {
             if (affinity == 0.0) return dash
             val bonus = plant.affinity.bonusAt(stat, plant.tier)
             return StatReading(percent(bonus), percent(0.0), tint(bonus, 0.0), bonus)

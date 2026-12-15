@@ -2,10 +2,8 @@ package joshxviii.plantz.entity.plant
 
 import joshxviii.plantz.PazDamageTypes
 import joshxviii.plantz.PazEffects
-import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazServerParticles
 import joshxviii.plantz.PazTags
-import joshxviii.plantz.ai.PlantState
 import joshxviii.plantz.ai.goal.BeamAttackGoal
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -45,7 +43,7 @@ class FumeShroom(type: EntityType<out Plant>, level: Level) : Plant(type, level)
             damageType = PazDamageTypes.PLANT_FUME,
             actionDelay = 12,
             afterHitEntityEffect = {
-                it.addEffect(MobEffectInstance(PazEffects.TOXIC, 100, 1))
+                it.addEffect(MobEffectInstance(PazEffects.TOXIC, specialtyDuration(100), 1))
         }))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant

@@ -27,7 +27,7 @@ class Butter(
     override fun getDefaultGravity(): Double = 0.03
 
     override fun afterHitEntityEffect(target: LivingEntity) {
-        target.addEffect(MobEffectInstance(PazEffects.BUTTERED, 100, 0))
+        target.addEffect(MobEffectInstance(PazEffects.BUTTERED, specialtyDuration(100), 0))
     }
 
     override fun tick() {

@@ -7,7 +7,6 @@ import joshxviii.plantz.PazServerParticles
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.Level
-import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
@@ -32,7 +31,7 @@ class PeaElectric(
 
     override fun afterHitEntityEffect(target: LivingEntity) {
         super.afterHitEntityEffect(target)
-        target.addEffect(MobEffectInstance(PazEffects.ELECTRIFIED, 50, 0))
+        target.addEffect(MobEffectInstance(PazEffects.ELECTRIFIED, specialtyDuration(50), specialtyAmplifier(0)))
     }
 
     override fun onHit(hitResult: HitResult) {

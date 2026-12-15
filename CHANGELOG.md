@@ -50,7 +50,7 @@
   "health": 0.5,
   "movement_speed": -0.01,
   "action_speed": -0.04,
-  "speciality": 0.5
+  "specialty": 0.5
 }
 ```
 - Removed reinforcement chance from Brainz Flag

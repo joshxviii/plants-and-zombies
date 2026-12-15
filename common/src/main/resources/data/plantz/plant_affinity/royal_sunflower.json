@@ -4,5 +4,5 @@
   "health": 0.75,
   "movement_speed": 0.2,
   "action_speed": 0.25,
-  "speciality": 2.0
+  "specialty": 2.0
 }
