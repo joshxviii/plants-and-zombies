@@ -46,6 +46,12 @@ object PazCriteria {
     @JvmField
     val WIN_HARDEST_RAID = registerCriteria("win_hardest_raid", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
 
+    @JvmField
+    val ALMANAC_FULL = registerCriteria("almanac_full", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
+
+    @JvmField
+    val ALMANAC_MAX_TIER = registerCriteria("almanac_max_tier", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
+
     fun <T, E : SimpleCriterionCondition<T>> registerCriteria(
         name: String,
         trigger: SimpleCriterionTrigger<T, E>

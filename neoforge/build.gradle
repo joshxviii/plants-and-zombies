@@ -8,6 +8,11 @@ architectury {
 }
 
 loom {
+	def modFolders = sourceSets.main.output.files.collect { "plantz%%${it.absolutePath}" }.join(File.pathSeparator)
+	runs.configureEach {
+		property 'fml.modFolders', modFolders
+	}
+
 	mods {
 		plantz {
 			sourceSet sourceSets.main

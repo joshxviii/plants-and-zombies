@@ -127,6 +127,7 @@ class AlmanacMenu(
     val page: Int get() = pageData.get()
     val selected: Int get() = selectedData.get()
     val pageCount: Int get() = pageCount(tab, plantCount)
+    val discoveredCount: Int get() = (0 until plantCount).count { !collection.getItem(it).isEmpty }
 
     private var loading = true
     val collection = object : SimpleContainer(plantCount) {
@@ -164,6 +165,7 @@ class AlmanacMenu(
             collection.setItem(index, savedPackets.getOrNull(index)?.copy() ?: ItemStack.EMPTY)
         }
         loading = false
+        checkCompletion()
 
         addStandardInventorySlots(inventory, INVENTORY_X, INVENTORY_Y)
         for (slotIndex in plantCount until slots.size) {
@@ -197,6 +199,16 @@ class AlmanacMenu(
         val server = (inventory.player as? ServerPlayer)?.level()?.server ?: return
         val stacks = (0 until plantCount).map { collection.getItem(it).copy() }.dropLastWhile { it.isEmpty }
         server.getAlmanacManager().setSeedPackets(ownerId, stacks)
+        checkCompletion()
+    }
+
+    private fun checkCompletion() {
+        val player = serverPlayer ?: return
+        if (readOnly || discoveredCount < plantCount) return
+        PazCriteria.ALMANAC_FULL.trigger(player, true)
+        if ((0 until plantCount).all { PlantTier.tierOf(collection.getItem(it)).isMax }) {
+            PazCriteria.ALMANAC_MAX_TIER.trigger(player, true)
+        }
     }
 
     private fun tryInsert(stack: ItemStack, source: Slot): Boolean {

@@ -161,7 +161,7 @@ object PazItems {
                 BlocksAttacks(
                     0.25f,
                     1.0f,
-                    listOf(DamageReduction(90.0f, Optional.empty<HolderSet<DamageType>>(), 0.0f, 0.9f)),
+                    listOf(DamageReduction(90.0f, Optional.empty<HolderSet<DamageType>>(), 0.0f, 0.5f)),
                     ItemDamageFunction.DEFAULT,
                     Optional.of<HolderSet<DamageType>>(it.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
                     Optional.of(PazSounds.PROJECTILE_HIT_PAPER),

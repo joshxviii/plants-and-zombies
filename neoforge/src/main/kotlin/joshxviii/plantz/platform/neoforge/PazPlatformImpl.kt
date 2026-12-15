@@ -140,7 +140,9 @@ object PazPlatformImpl {
 
     @JvmStatic
     fun <T : Any> registerSyncedAttachment(id: Identifier, default: () -> T, codec: StreamCodec<in RegistryFriendlyByteBuf, T>): PazSyncedAttachment<T> {
-        val type = AttachmentType.builder(Supplier<T> { default() }).sync(codec).build()
+        val type = AttachmentType.builder(Supplier<T> { default() })
+            .sync({ _, player -> java.util.Objects.nonNull(player.connection) }, codec)
+            .build()
         Registry.register(NeoForgeRegistries.ATTACHMENT_TYPES, id, type)
         return object : PazSyncedAttachment<T> {
             override fun get(entity: Entity): T = entity.getData(type)

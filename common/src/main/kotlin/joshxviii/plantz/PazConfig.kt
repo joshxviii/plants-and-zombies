@@ -77,6 +77,7 @@ data class ServerConfig(
         "plantz:pumpkin"                to 6,
         "plantz:squash"                 to 4
     ),
+    var brainDropChance: Double = 0.03,
     var graveStoneActivationRange: Double = 24.0,
     var enableExperimentalFeatures: Boolean = false
 )
@@ -84,7 +85,7 @@ data class ClientConfig(
     var showDebugInfo: Boolean = false,
     var splitItemTabs: Boolean = true,
     var showRaidUi: Boolean = true,
-    var showSunInfo: Boolean = false,
+    var showSunInfo: Boolean = true,
     var raidMusicChannel: String = "MUSIC"
 )
 
@@ -179,6 +180,9 @@ object PazConfig {
 
     val PLANT_COOLDOWN_ENABLED: Boolean
         get() = server.plantCooldownEnabled
+
+    val BRAIN_DROP_CHANCE: Double
+        get() = server.brainDropChance
 
     val GRAVESTONE_ACTIVATION_RANGE: Double
         get() = server.graveStoneActivationRange

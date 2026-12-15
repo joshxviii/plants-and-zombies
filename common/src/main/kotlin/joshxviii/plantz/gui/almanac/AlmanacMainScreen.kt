@@ -246,6 +246,7 @@ class AlmanacMainScreen(
             val y = topPos + slot.y - 2
             blit(graphics, if (slot.index == menu.selected) PLANT_SLOT_SELECTED else PLANT_SLOT, x, y, PLANT_SLOT_SIZE, PLANT_SLOT_SIZE)
         }
+        PlantProfile.extractDiscovered(graphics, leftPos, topPos, BACKGROUND_WIDTH, menu.discoveredCount, menu.plantCount)
         menu.selectedType()?.let {
             PlantProfile.extractProfile(graphics, it, menu.selectedItem(), leftPos, topPos, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, menu.detailedView, mouseX, mouseY)
         }

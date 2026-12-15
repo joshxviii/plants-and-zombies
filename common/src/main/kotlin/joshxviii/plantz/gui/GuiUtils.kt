@@ -1,6 +1,7 @@
 package joshxviii.plantz.gui
 
 import joshxviii.plantz.pazResource
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -16,6 +17,10 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.ARGB
 import net.minecraft.util.FormattedCharSequence
+
+fun Component.bold(): Component {
+    return copy().withStyle(ChatFormatting.BOLD)
+}
 
 fun GuiGraphicsExtractor.outlineText(font: Font, text: String, x: Int = 0, y: Int = 0, color: Int = 0xFFFFFF, outlineColor: Int = ARGB.multiply(color, 0x545454)) {
     val c = Component.literal(text)
