@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:almanac"
+    },
+    "title": {
+      "translate": "advancements.plantz.craft_almanac"
+    },
+    "description": {
+      "translate": "advancements.plantz.craft_almanac.description"
+    }
+  },
+  "parent": "plantz:root",
+  "criteria": {
+    "craft_almanac": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "plantz:almanac"
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

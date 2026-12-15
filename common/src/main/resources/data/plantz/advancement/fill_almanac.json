@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:seed_packet",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:sunflower\",tier:1}"
+      }
+    },
+    "title": {
+      "translate": "advancements.plantz.fill_almanac"
+    },
+    "description": {
+      "translate": "advancements.plantz.fill_almanac.description"
+    },
+    "frame": "goal"
+  },
+  "parent": "plantz:craft_almanac",
+  "criteria": {
+    "almanac_full": {
+      "trigger": "plantz:almanac_full"
+    }
+  },
+  "sends_telemetry_event": false
+}

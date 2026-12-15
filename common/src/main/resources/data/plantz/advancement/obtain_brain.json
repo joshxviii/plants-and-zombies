@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:brain"
+    },
+    "title": {
+      "translate": "advancements.plantz.obtain_brain"
+    },
+    "description": {
+      "translate": "advancements.plantz.obtain_brain.description"
+    }
+  },
+  "parent": "plantz:root",
+  "criteria": {
+    "has_brain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "plantz:brain" }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

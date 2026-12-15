@@ -10,7 +10,7 @@
       "translate": "advancements.plantz.cone_head.description"
     }
   },
-  "parent": "plantz:root",
+  "parent": "plantz:obtain_brain",
   "criteria": {
     "wearing_cone": {
       "trigger": "minecraft:inventory_changed",

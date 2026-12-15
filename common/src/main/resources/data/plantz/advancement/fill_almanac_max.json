@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:seed_packet",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:winter_melon\",tier:4}"
+      }
+    },
+    "title": {
+      "translate": "advancements.plantz.fill_almanac_max"
+    },
+    "description": {
+      "translate": "advancements.plantz.fill_almanac_max.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "parent": "plantz:fill_almanac",
+  "criteria": {
+    "almanac_max_tier": {
+      "trigger": "plantz:almanac_max_tier"
+    }
+  },
+  "sends_telemetry_event": false
+}
