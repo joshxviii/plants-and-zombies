@@ -138,6 +138,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         val ATTACHED_PLAYER: EntityDataAccessor<Optional<EntityReference<LivingEntity>>> = SynchedEntityData.defineId(Plant::class.java, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE)
         val COOLDOWN: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
         val COFFEE_BUFF: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
+        const val PUMPKIN_KEY = "plantz:Pumpkin"
         val PUMPKIN_ARMOR: EntityDataAccessor<Float> = SynchedEntityData.defineId<Float>(Plant::class.java, EntityDataSerializers.FLOAT)
         val RECEIVED_SUN: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
         val RECEIVED_WATER: EntityDataAccessor<Int> = SynchedEntityData.defineId<Int>(Plant::class.java, EntityDataSerializers.INT)
@@ -300,10 +301,12 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         get() = this.entityData.get(COFFEE_BUFF)
         private set(value) = this.entityData.set(COFFEE_BUFF, value.coerceAtLeast(0))
 
-    var pumpkinArmor: Float
-        get() = this.entityData.get(PUMPKIN_ARMOR)
-        private set(value) = this.entityData.set(PUMPKIN_ARMOR, value.coerceAtLeast(0f))
-    private var pumpkinEntityData: TypedEntityData<EntityType<*>>? = null
+    private var pumpkin: PumpkinArmor? = null
+        set(value) {
+            field = value
+            entityData.set(PUMPKIN_ARMOR, value?.health ?: 0f)
+        }
+    val pumpkinArmor: Float get() = entityData.get(PUMPKIN_ARMOR)
 
     private var attachedPlayerReference: EntityReference<LivingEntity>?
         get() = this.entityData.get(ATTACHED_PLAYER).getOrNull()
@@ -424,11 +427,18 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         output.putInt("plantz:ReceivedWater", receivedWater)
         output.putInt("plantz:SeedGrowTime", seedGrowCooldown)
         output.putInt("plantz:CoffeeBuff", coffeeBuff)
-        output.putFloat("plantz:PumpkinArmor", pumpkinArmor)
-        pumpkinEntityData?.let { output.store("plantz:PumpkinEntity", TypedEntityData.codec(EntityType.CODEC), it) }
+        pumpkin?.let { output.store(PUMPKIN_KEY, PumpkinArmor.CODEC, it) }
         output.putInt("plantz:Cooldown", cooldown)
         output.putInt("plantz:State", state.ordinal)
         output.putBoolean("plantz:IsAsleep", isAsleep)
+    }
+
+    private fun readLegacyPumpkin(input: ValueInput): PumpkinArmor? {
+        val health = input.getFloatOr("plantz:PumpkinArmor", 0f)
+        if (health <= 0f) return null
+        val tier = input.read("plantz:PumpkinEntity", TypedEntityData.codec(EntityType.CODEC)).getOrNull()
+            ?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0
+        return PumpkinArmor.create(level(), PlantTier.fromOrdinal(tier), health)
     }
 
     override fun readAdditionalSaveData(input: ValueInput) {
@@ -440,8 +450,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         receivedWater = input.getInt("plantz:ReceivedWater").getOrElse { 0 }
         seedGrowCooldown = input.getInt("plantz:SeedGrowTime").getOrElse { 0 }
         coffeeBuff = input.getInt("plantz:CoffeeBuff").getOrElse { 0 }
-        pumpkinArmor = input.getFloatOr("plantz:PumpkinArmor", 0f)
-        pumpkinEntityData = input.read("plantz:PumpkinEntity", TypedEntityData.codec(EntityType.CODEC)).orElse(null)
+        pumpkin = input.read(PUMPKIN_KEY, PumpkinArmor.CODEC).getOrNull() ?: readLegacyPumpkin(input)
         cooldown = input.getInt("plantz:Cooldown").getOrElse { this.entityData.get(COOLDOWN) }.coerceAtLeast(0)
         state = PlantState.entries[input.getInt("plantz:State").getOrElse { 1 }].takeIf { it != PlantState.ACTION }?: PlantState.IDLE
         isAsleep = input.getBooleanOr("plantz:IsAsleep", false)
@@ -528,11 +537,11 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
     }
 
     override fun actuallyHurt(level: ServerLevel, source: DamageSource, dmg: Float) {
-        if(!canPumpkinProtect(source)) super.actuallyHurt(level, source, dmg)
+        val armor = pumpkin
+        if (armor == null || !canPumpkinProtect(source)) super.actuallyHurt(level, source, dmg)
         else {
-            pumpkinArmor -= dmg
-            if (pumpkinArmor <= 0) {
-                pumpkinEntityData = null
+            pumpkin = armor.damaged(armor.absorb(this, source, dmg))
+            if (pumpkin == null) {
                 playSound(SoundEvents.WOOD_BREAK, 0.5f, 1.0f)
                 addParticlesAroundSelf(
                     particle = BlockParticleOption(ParticleTypes.BLOCK, Blocks.PUMPKIN.defaultBlockState()),
@@ -770,54 +779,30 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         )
         funnyBounce()
     }
-    fun applyPumpkinArmor(
-        amount: Float = PazConfig.PUMPKIN_ARMOR_AMOUNT.toFloat(),
-        pumpkinData: TypedEntityData<EntityType<*>>? = null
-    ) {
-        pumpkinArmor = amount
-        pumpkinData?.let { pumpkinEntityData = it }
+    fun applyPumpkinArmor(armor: PumpkinArmor) {
+        pumpkin = armor
         playSound(SoundEvents.WOLF_ARMOR_REPAIR, 0.5f, 1f)
         funnyBounce()
     }
-    fun removePumpkinArmor() {
-        if (pumpkinArmor > 0) (level() as? ServerLevel)?.let{ level ->
-            val drop = SeedPacketItem.stackFor(PazEntities.PUMPKIN)
-            val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
-            level.addFreshEntity(itemEntity)
-        }
-        pumpkinArmor = 0f
-        pumpkinEntityData = null
-        playSound(SoundEvents.PUMPKIN_CARVE, 0.5f, 1f)
-    }
 
     fun restorePumpkinFromArmor(asItem: Boolean = false) {
-        val armor = pumpkinArmor
-        val pumpkinData = pumpkinEntityData ?: return
-        if (armor <= 0f) return
-        val level = level() as? ServerLevel?: return
-        if (asItem) {
-            val drop = SeedPacketItem.stackFor(pumpkinData.type()).also { pumpkinData.copyTagWithoutId().getString("CustomName").getOrNull()
-                ?.let { name -> it.set(DataComponents.CUSTOM_NAME, Component.literal(name)) } }
-            val itemEntity = ItemEntity(level, x, y + 0.5, z, drop)
-            level.addFreshEntity(itemEntity)
-            return
+        val armor = pumpkin ?: return
+        pumpkin = null
+        val level = level() as? ServerLevel ?: return
+        val restored = if (asItem) null else armor.toEntity(level)
+        if (restored != null) {
+            restored.snapTo(x, y, z, yRot, xRot)
+            restored.yHeadRot = yHeadRot
+            restored.yBodyRot = yBodyRot
+            copyOwnerTo(restored)
+            if (level.addFreshEntity(restored)) return
         }
-        val pumpkin = pumpkinData.type().create(level, EntitySpawnReason.LOAD) ?: return
-        pumpkinData.loadInto(pumpkin)
-        pumpkin.setPos(x, y, z)
-        if (pumpkin is Plant) {
-            pumpkin.getAttribute(Attributes.MAX_HEALTH)?.baseValue = maxOf(pumpkin.maxHealth, armor).toDouble()
-            pumpkin.state = PlantState.IDLE
-            pumpkin.health = armor
-            pumpkin.yRot = yRot
-            pumpkin.yHeadRot = yHeadRot
-            pumpkin.yBodyRot = yBodyRot
-            (this.owner as? Player)?.let { pumpkin.tame(it) }
-        }
-        if (level.addFreshEntity(pumpkin)) {
-            pumpkinArmor = 0f
-            pumpkinEntityData = null
-        } else pumpkin.discard()
+        level.addFreshEntity(ItemEntity(level, x, y + 0.5, z, armor.toSeedPacket()))
+    }
+
+    fun copyOwnerTo(other: Plant) {
+        other.ownerReference = ownerReference
+        other.setTame(isTame, true)
     }
 
     /**
@@ -1036,7 +1021,8 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
             }
             if (itemStack.`is`(Items.SHEARS)) {
                 if (hasPumpkinArmor()) {
-                    removePumpkinArmor()
+                    restorePumpkinFromArmor(asItem = true)
+                    playSound(SoundEvents.PUMPKIN_CARVE, 0.5f, 1f)
                     return InteractionResult.SUCCESS
                 }
             }

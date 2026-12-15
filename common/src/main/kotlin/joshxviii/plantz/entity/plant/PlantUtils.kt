@@ -227,6 +227,9 @@ fun Plant.processSeedPacketInteraction(player: Player, itemStack: ItemStack, han
         }
         PazEntities.PUMPKIN -> pumpkinSeedInteraction(itemStack, cantAfford, player)
         else -> PacketInteractionResult.NO_INTERACTION
+    }.let {
+        if (it == PacketInteractionResult.NO_INTERACTION && this is Pumpkin && !isGrowingSeeds) pumpkinSeedInteraction(itemStack, cantAfford, player)
+        else it
     }
 
     when (result) {
@@ -239,12 +242,6 @@ fun Plant.processSeedPacketInteraction(player: Player, itemStack: ItemStack, han
                 if (!itemStack.`is`(PazItems.SEED_PACKET)) SeedPacketItem.applyCooldown(itemStack, player)
             }
         }
-        PacketInteractionResult.NO_INTERACTION -> {
-            return when (this) {// placing plant into pumpkin
-                is Pumpkin -> if (isGrowingSeeds) PacketInteractionResult.NO_INTERACTION else pumpkinSeedInteraction(itemStack, cantAfford, player)
-                else -> PacketInteractionResult.NO_INTERACTION
-            }
-        }
         else -> {}
     }
     return result
@@ -254,37 +251,28 @@ fun Plant.pumpkinSeedInteraction(itemStack: ItemStack, cantAfford: Boolean, play
     if (this.hasPumpkinArmor()) return PacketInteractionResult.NO_INTERACTION
     if (this !is Pumpkin) {
         if (this.`is`(PazTags.EntityTypes.CANNOT_PUMPKIN)) return PacketInteractionResult.NO_INTERACTION
-        applyPumpkinArmor(pumpkinData = itemStack.get(DataComponents.ENTITY_DATA))
+        val level = level() as? ServerLevel ?: return PacketInteractionResult.SUCCESS
+        PumpkinArmor.fromSeedPacket(level, itemStack)?.let { applyPumpkinArmor(it) } ?: return PacketInteractionResult.FAIL
         return PacketInteractionResult.SUCCESS
     }
     val seedData = itemStack.get(DataComponents.ENTITY_DATA)?: return PacketInteractionResult.NO_INTERACTION
     val seedType = seedData.type()
     if (BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(seedType).`is`(PazTags.EntityTypes.CANNOT_PUMPKIN)) return PacketInteractionResult.NO_INTERACTION
     if (cantAfford) return PacketInteractionResult.CANT_AFFORD
-    (level() as? ServerLevel)?.let { level ->
-        seedType.create(
-            level, EntityType.createDefaultStackConfig(level, itemStack, null), blockPosition(), EntitySpawnReason.SPAWN_ITEM_USE, true, true
-        )?.let {
-            val pumpkinData = this.saveAsCompoundTag()
-
-            //TODO pumpkin gets received sun / water
-            val filteredData = pumpkinData.copy().apply {
-                remove("Health")
-                remove("CustomName")
-                remove("plantz:State")
-                remove("plantz:Cooldown")
-                remove("plantz:ReceivedSun")
-                remove("plantz:ReceivedWater")
-            }
-            val mergedData = TypedEntityData.of(seedType, seedData.copyTagWithoutId().merge(filteredData))
-            mergedData.loadInto(it)
-            if (it is Plant) it.applyPumpkinArmor(
-                amount = pumpkinData.getFloatOr("Health", PazConfig.PUMPKIN_ARMOR_AMOUNT.toFloat()),
-                pumpkinData = TypedEntityData.of(this.type, pumpkinData))
-            if (level.addFreshEntity(it)) discard()
-        }
-        return PacketInteractionResult.SUCCESS
-    }
+    val level = level() as? ServerLevel ?: return PacketInteractionResult.SUCCESS
+    val armor = PumpkinArmor.fromEntity(level, this) ?: return PacketInteractionResult.FAIL
+    val plant = seedType.create(
+        level, EntityType.createDefaultStackConfig(level, itemStack, null), blockPosition(), EntitySpawnReason.SPAWN_ITEM_USE, true, true
+    ) as? Plant ?: return PacketInteractionResult.FAIL
+    seedData.loadInto(plant)
+    plant.applyAffinity(healToFull = true)
+    plant.snapTo(x, y, z, yRot, xRot)
+    plant.yHeadRot = yHeadRot
+    plant.yBodyRot = yBodyRot
+    copyOwnerTo(plant)
+    plant.applyPumpkinArmor(armor)
+    if (!level.addFreshEntity(plant)) return PacketInteractionResult.FAIL
+    discard()
     return PacketInteractionResult.SUCCESS
 }
 
@@ -295,7 +283,7 @@ fun Entity.saveAsCompoundTag(discards: List<String> = listOf("Pos")): CompoundTa
         saveWithoutId(output)
         if (this is Plant) plantSaveData(output)
         discards.forEach { output.discard(it) }
-        output.discard("plantz:PumpkinArmor")
+        output.discard(Plant.PUMPKIN_KEY)
         output.discard("plantz:IsAsleep")
         output.discard("Motion")
         output.discard("leash")

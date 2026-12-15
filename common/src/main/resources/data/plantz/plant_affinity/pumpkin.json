@@ -1,7 +1,7 @@
 {
   "strength": 0,
-  "defense": 1.25,
-  "health": 1.0,
+  "defense": 1.5,
+  "health": 0.75,
   "movement_speed": 0,
   "action_speed": 0,
   "specialty": 0

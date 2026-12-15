@@ -163,23 +163,29 @@ object PazEntities {
         "repeater",
         EntityType.Builder.of(::Repeater, MobCategory.CREATURE),
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 1.25,
             actionSpeed = 0.8
         )
     )
     @JvmField val ICE_PEA_SHOOTER: EntityType<IcePeaShooter> = registerPlant(
         "ice_peashooter",
         EntityType.Builder.of(::IcePeaShooter, MobCategory.CREATURE),
-        attributes = Plant.Companion.PlantAttributes()
+        attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 1.25,
+        )
     )
     @JvmField val FIRE_PEA_SHOOTER: EntityType<FirePeaShooter> = registerPlant(
         "fire_peashooter",
         EntityType.Builder.of(::FirePeaShooter, MobCategory.CREATURE).fireImmune(),
-        attributes = Plant.Companion.PlantAttributes()
+        attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 1.25,
+        )
     )
     @JvmField val ELECTRIC_PEA_SHOOTER: EntityType<ElectricPeaShooter> = registerPlant(
         "electric_peashooter",
         EntityType.Builder.of(::ElectricPeaShooter, MobCategory.CREATURE),
         attributes = Plant.Companion.PlantAttributes(
+            attackDamage = 1.25,
             actionSpeed = 1.1
         )
     )
@@ -400,7 +406,7 @@ object PazEntities {
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 0.0,
             actionSpeed = 0.0,
-            maxHealth = PazConfig.PUMPKIN_ARMOR_AMOUNT.toDouble(),
+            maxHealth = 35.0,
         )
     )
     @JvmField val SQUASH: EntityType<Squash> = registerPlant(
