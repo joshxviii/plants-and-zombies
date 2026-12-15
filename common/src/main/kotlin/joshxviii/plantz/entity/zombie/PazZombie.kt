@@ -171,7 +171,7 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
         fun brainDropChance(zombie: LivingEntity, level: ServerLevel, source: DamageSource) {
             if (!level.gameRules.get(GameRules.MOB_DROPS)) return
             if (!zombie.`is`(EntityTypeTags.ZOMBIES) || zombie.`is`(PazTags.EntityTypes.CANNOT_DROP_BRAINS)) return
-            if (level.getRandom().nextFloat() < BRAIN_DROP_CHANCE && source.entity?.`is`(PazTags.EntityTypes.DROP_ZOMBIE_LOOT_WHEN_KILLED_BY) == true
+            if (level.getRandom().nextFloat() < PazConfig.BRAIN_DROP_CHANCE.toFloat() && source.entity?.`is`(PazTags.EntityTypes.DROP_ZOMBIE_LOOT_WHEN_KILLED_BY) == true
             ) zombie.spawnAtLocation(level, PazItems.BRAIN)
         }
 
@@ -184,7 +184,6 @@ abstract class PazZombie(type: EntityType<out PazZombie>, level: Level) : Zombie
             PazEntities.ALL_STAR            to 1,
         )
 
-        private const val BRAIN_DROP_CHANCE = 0.03f
         const val ZOMBIE_SPEED = 0.23
         const val MAX_EQUIPPABLE_BALLOONS = 4
         val LEADER_MODIFIER_ID: Identifier = Identifier.withDefaultNamespace("leader_zombie_bonus")

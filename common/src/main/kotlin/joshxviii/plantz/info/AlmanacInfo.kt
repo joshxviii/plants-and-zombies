@@ -8,12 +8,15 @@ import joshxviii.plantz.block.entity.FlagBlockEntity
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
+import joshxviii.plantz.entity.zombie.PazZombie
+import joshxviii.plantz.gui.bold
 import joshxviii.plantz.item.RewardLetterItem
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.raid.CompletedWave
 import joshxviii.plantz.raid.WaveType
 import joshxviii.plantz.raid.ZombieRaid
+import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -186,7 +189,6 @@ object AlmanacInfo {
                 section("rewards") {
                     heading("rewards")
                     bullet(seed(PazEntities.SUNFLOWER), "reward_seed")
-                    bullet(item(Items.WATER_BUCKET), "reward_again")
                     bullet(seed(PazEntities.MARIGOLD), "reward_marigold")
                 }
                 section("mutations", unlock = "grow_plant_seeds", title = "mutations") {
@@ -197,7 +199,8 @@ object AlmanacInfo {
                     heading("zen_tiers")
                     text("zen_tiers_intro")
                     icons(tierSeed(PlantTier.TIER_3), tierSeed(PlantTier.TIER_2), tierSeed(PlantTier.TIER_1))
-                    text("zen_tiers_example")
+                    text("zen_tiers_example_1", PlantTier.TIER_3.shortName.bold(), PlantTier.TIER_2.shortName.bold(), PlantTier.TIER_1.shortName.bold())
+                    text("zen_tiers_example_2", PlantTier.TIER_2.shortName.bold(), PlantTier.TIER_1.shortName.bold(), PlantTier.TIER_1.shortName.bold())
                     tip("zen_tiers_mutations")
                 }
             },
@@ -222,16 +225,18 @@ object AlmanacInfo {
                     text("read_how")
                 }
             },
-            entry("zombies", "zombies", { item(Items.ZOMBIE_HEAD) }) {
+            entry("zombies", "zombies", { texture("tab_icon_zombie", 14, 13) }) {
                 section("spawn") {
                     heading("spawn")
                     bullet(item(Items.ZOMBIE_HEAD), "dark")
                     bullet(item(PazBlocks.GRAVESTONE), "gravestone")
                 }
-                section("loot") {
+                section("loot", unlock = "obtain_brain", title = "loot") {
                     heading("loot")
-                    bullet(item(PazItems.BRAIN), "brains")
+                    bullet(item(PazItems.BRAIN), "brains", PazConfig.BRAIN_DROP_CHANCE)
                     bullet(seed(PazEntities.SUNFLOWER), "seeds")
+                    text("special_items")
+                    icons(item(PazItems.DUCKY_TUBE), item(PazItems.FOOTBALL_HELMET), item(PazItems.DYE_BLASTER))
                 }
             },
             entry("raids", "zombies", { item(PazBlocks.PLANTZ_FLAG_BLOCK) }) {

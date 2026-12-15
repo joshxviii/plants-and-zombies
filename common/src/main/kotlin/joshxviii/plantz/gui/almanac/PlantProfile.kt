@@ -31,13 +31,16 @@ import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.abs
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.math.sign
 
 object PlantProfile {
     private const val INFO_CENTER_X = 150
     private const val INFO_WIDTH = 80
     private const val NAME_Y = 14
+    private const val DISCOVERED_Y = 2
     private const val MODEL_TOP = 28
     private const val MODEL_BOTTOM = 88
     private const val DESCRIPTION_TOP = 105
@@ -56,7 +59,7 @@ object PlantProfile {
     private const val AFFINITY_BAD = 0xFFB3261E.toInt()
 
     private const val AFFINITY_CHART_RADIUS = 28
-    private const val AFFINITY_CHART_MIN = -1.0
+    private const val AFFINITY_CHART_MIN = -0.8
     private const val AFFINITY_CHART_MAX = 3.0
     private const val AFFINITY_HEADER_HEIGHT = 0
     private val AFFINITY_BASE_FILL = 0x66808080
@@ -68,7 +71,7 @@ object PlantProfile {
         min = AFFINITY_CHART_MIN,
         max = AFFINITY_CHART_MAX,
         gridColor = 0xFFCCB998.toInt(),
-        baseline = -1.0,
+        baseline = AFFINITY_CHART_MIN,
     )
 
     private const val MODEL_BOX_WIDTH = 40
@@ -93,6 +96,10 @@ object PlantProfile {
     private const val NAME_LABEL_WIDTH = NAMEPLATE_WIDTH - 6
     private val NAME_LABEL = NameLabel(NameLabel.Plate(NAMEPLATE, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT))
     private val DETAIL_NAME_LABEL = NameLabel()
+
+    private const val DISCOVERED_WIDTH = 60
+    private val DISCOVERED_PLATE = pazResource("textures/gui/almanac/discovered_box_name.png")
+    private val DISCOVERED_LABEL = NameLabel(NameLabel.Plate(DISCOVERED_PLATE, DISCOVERED_WIDTH, NAMEPLATE_HEIGHT))
 
     val mc = Minecraft.getInstance()
     val font = mc.font
@@ -119,6 +126,11 @@ object PlantProfile {
 
     init {
         idleAnimationState.startIfStopped(0)
+    }
+
+    fun extractDiscovered(graphics: GuiGraphicsExtractor, x: Int, y: Int, width: Int, discovered: Int, total: Int) {
+        val centerX = x + (width/2) + 48
+        DISCOVERED_LABEL.extract(graphics, font, Component.translatable("gui.plantz.almanac.seed_packets.discovered", discovered, total), null, centerX - DISCOVERED_WIDTH / 2, y + DISCOVERED_Y, DISCOVERED_WIDTH)
     }
 
     fun extractProfile(graphics: GuiGraphicsExtractor, type: EntityType<*>, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, detailedView: Boolean, mouseX: Int, mouseY: Int) {
@@ -199,21 +211,21 @@ object PlantProfile {
 
     private fun percent(value: Double, signed: Boolean = false) = (if (signed) "+" else "") + String.format("%d%%", (value * 100).roundToInt())
 
-    private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, plant: Plant?, x: Int, y: Int, areaWidth: Int, mouseX: Int, mouseY: Int, clipTop: Int, clipBottom: Int) {
-//        val header = Component.translatable("gui.plantz.almanac.affinity").withStyle(ChatFormatting.BOLD)
-//        graphics.text(font, header, x, y + 1, TEXT_COLOR, false)
+    private fun chartValue(value: Double): Double = sign(value) * ln(1.0 + abs(2*value))
 
+    private fun renderAffinity(graphics: GuiGraphicsExtractor, affinity: PlantAffinity, tier: PlantTier, plant: Plant?, x: Int, y: Int, areaWidth: Int, mouseX: Int, mouseY: Int, clipTop: Int, clipBottom: Int) {
         val stats = PlantAffinity.Stat.entries
         val series = buildList {
-            if (tier.value > 0) add(SpiderChart.Series(stats.map { affinity.bonusAt(it, tier) }, AFFINITY_TIER_FILL, AFFINITY_GOOD))
-            else add(SpiderChart.Series(stats.map { affinity[it] }, AFFINITY_BASE_FILL, AFFINITY_BASE_LINE))
+            val values = stats.map { chartValue(affinity[it] * (tier.value + 1)) }
+            if (tier.value > 0) add(SpiderChart.Series(values, AFFINITY_TIER_FILL, AFFINITY_GOOD))
+            else add(SpiderChart.Series(values, AFFINITY_BASE_FILL, AFFINITY_BASE_LINE))
         }
         val chartX = x + (areaWidth - AFFINITY_CHART.width) / 2
         val hoverY = if (mouseY in clipTop until clipBottom) mouseY else Int.MIN_VALUE
         val hovered = AFFINITY_CHART.extract(graphics, chartX, y + AFFINITY_HEADER_HEIGHT, series, mouseX, hoverY)
         if (plant != null && hovered >= 0) {
             val stat = stats[hovered]
-            statTooltip(graphics, stat, reading(stat, plant), mouseX, mouseY)
+            statTooltip(graphics, stat, reading(stat, plant), plant, mouseX, mouseY)
         }
     }
 
@@ -340,17 +352,19 @@ object PlantProfile {
         return StatReading(number(attributeValue, decimals), number(attributeBase, decimals), tint(attributeValue, attributeBase), attributeValue / attributeBase - 1.0)
     }
 
-    private fun statTooltip(graphics: GuiGraphicsExtractor, stat: PlantAffinity.Stat, reading: StatReading, mouseX: Int, mouseY: Int) {
+    private fun statTooltip(graphics: GuiGraphicsExtractor, stat: PlantAffinity.Stat, reading: StatReading, plant: Plant, mouseX: Int, mouseY: Int) {
         val lines = mutableListOf<Component>(
             Component.translatable("gui.plantz.almanac.stat.${stat.key}"),
             Component.translatable("gui.plantz.almanac.stat.base", reading.base).withStyle(ChatFormatting.GRAY),
         )
+        val affinity = Component.translatable("gui.plantz.almanac.stat.affinity", percent(plant.affinity[stat])).withStyle(ChatFormatting.GRAY)
         val change = reading.change
         if (change != null && abs(change) > 1e-6) {
             val good = (change > 0) == reading.goodIfUp
-            val text = percent(change, (change > 0))
-            lines.add(Component.literal(text).withStyle(if (good) ChatFormatting.GREEN else ChatFormatting.RED))
+            val text = " (${percent(change, change > 0)})"
+            affinity.append(Component.literal(text).withStyle(if (good) ChatFormatting.GREEN else ChatFormatting.RED))
         }
+        lines.add(affinity)
         graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY)
     }
 
@@ -362,7 +376,7 @@ object PlantProfile {
             graphics.blit(RenderPipelines.GUI_TEXTURED, STAT_ICONS.getValue(stat), x, rowY - 1, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE)
             graphics.text(font, reading.value, x + ICON_SIZE + 3, rowY, reading.color, false)
             if (mouseX in x until x + ICON_SIZE + 3 + font.width(reading.value) && mouseY in (rowY - 1) until (rowY - 1 + ICON_SIZE)) {
-                statTooltip(graphics, stat, reading, mouseX, mouseY)
+                statTooltip(graphics, stat, reading, plant, mouseX, mouseY)
             }
         }
     }

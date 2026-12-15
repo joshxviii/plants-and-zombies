@@ -39,6 +39,9 @@ enum class PlantTier(val value: Int, val color: Int) : StringRepresentable {
             stack.item is SeedPacketItem &&
                 (stack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0) > 0
 
+        fun tierOf(stack: ItemStack): PlantTier =
+            fromOrdinal(stack.get(DataComponents.ENTITY_DATA)?.copyTagWithoutId()?.getInt("tier")?.orElse(0) ?: 0)
+
         fun getDefault(): PlantTier = TIER_1
         fun fromOrdinal(ordinal: Int): PlantTier = entries.getOrElse(ordinal) { getDefault() }
 
