@@ -33,11 +33,11 @@
 | **Bucket Brigade**| potatomine, wallnut, peashooter | I |
 | **Halftime**| wallnut, bonkchoy, squash, explode_o_nut                            | I-II |
 | **Disco**| sunshroom, hypnoshroom, electric_peashooter, lightning_reed        | II |
-| **Winter**| ice_peashooter, iceshroom, winter_melon                            | I-II |
+| **Winter**| ice_peashooter, iceshroom, winter_melon                            | II |
 | **Zomboween**| pumpkin, scaredyshroom, grave_buster, fumeshroom                   | II–III |
 | **Pirate**| seashroom, tanglekelp, cactus, cherrybomb                          | II-III |
-| **Army**| repeater, fire_peashooter, cabbagepult, melonpult, electric_peashooter | III–IV |
-| **League**| cherrybomb, doomshroom, explode_o_nut, chomper | III–IV |
+| **Army**| repeater, fire_peashooter, cabbagepult, melonpult, electric_peashooter | II–IV |
+| **League**| cherrybomb, doomshroom, explode_o_nut, chomper, marigold | II–IV |
 - Added Zomburger
 ### Technical Changes / Fixes
 - Added `plant_affinity` data directory.

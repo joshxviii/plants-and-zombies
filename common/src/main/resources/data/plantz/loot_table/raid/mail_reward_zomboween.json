@@ -2,7 +2,11 @@
   "type": "minecraft:generic",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 1.0

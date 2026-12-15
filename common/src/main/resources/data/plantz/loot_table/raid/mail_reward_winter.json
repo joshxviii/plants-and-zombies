@@ -28,7 +28,11 @@
       ]
     },
     {
-      "rolls": 1,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 1.0
@@ -47,11 +51,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:ice_peashooter",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -71,11 +71,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:iceshroom",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",
@@ -95,11 +91,7 @@
             {
               "type": "plantz:set_seed_packet",
               "entity": "plantz:winter_melon",
-              "tier": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+              "tier": 1
             },
             {
               "type": "minecraft:set_count",

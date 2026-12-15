@@ -53,7 +53,11 @@
       ]
     },
     {
-      "rolls": 1,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 1.0
@@ -69,7 +73,7 @@
               "entity": "plantz:repeater",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -93,7 +97,7 @@
               "entity": "plantz:fire_peashooter",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -117,7 +121,7 @@
               "entity": "plantz:cabbagepult",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -141,7 +145,7 @@
               "entity": "plantz:melonpult",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -165,7 +169,7 @@
               "entity": "plantz:electric_peashooter",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },

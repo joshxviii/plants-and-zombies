@@ -90,7 +90,11 @@
       ]
     },
     {
-      "rolls": 1,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 1.0
@@ -111,7 +115,7 @@
               "entity": "plantz:seashroom",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -135,7 +139,7 @@
               "entity": "plantz:tanglekelp",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -159,7 +163,7 @@
               "entity": "plantz:cactus",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },
@@ -183,7 +187,7 @@
               "entity": "plantz:cherrybomb",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 2,
+                "min": 1,
                 "max": 3
               }
             },

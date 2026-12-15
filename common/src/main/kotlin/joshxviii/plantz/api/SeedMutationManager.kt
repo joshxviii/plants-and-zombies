@@ -4,9 +4,11 @@ import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazRegistries
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
+import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.item.SeedPacketItem
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
@@ -14,6 +16,7 @@ import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.core.registries.codec.RegistryCodecs
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
@@ -44,9 +47,8 @@ object SeedMutationManager {
     }
 
     fun resolve(entity: Entity): List<ItemStack> {
-        val default = listOf(SeedPacketItem.stackFor(entity.type))
-        val level = entity.level() as? ServerLevel ?: return default
-        val data = get(level, entity.type) ?: return default
+        val level = entity.level() as? ServerLevel ?: return listOf(defaultResult(entity))
+        val data = get(level, entity.type) ?: return listOf(defaultResult(entity))
         val pos = entity.blockPosition()
         val random = entity.random
 
@@ -56,7 +58,16 @@ object SeedMutationManager {
                 return (0 until rolls).flatMap { rollResult(rule.result, entity, level, random) }
             }
         }
-        return default
+        return listOf(defaultResult(entity))
+    }
+
+    private fun defaultResult(entity: Entity): ItemStack {
+        val plant = entity as? Plant
+        if (plant == null || !plant.getBlockBelow().`is`(PazBlocks.ZEN_PLANT_POT)) return SeedPacketItem.stackFor(entity.type)
+        val lowerTiers = PlantTier.entries.take(plant.tier.ordinal)
+        if (lowerTiers.isEmpty()) return SeedPacketItem.stackFor(entity.type)
+        val tier = lowerTiers[entity.random.nextInt(lowerTiers.size)]
+        return SeedPacketItem.stackFor(entity.type, CompoundTag().apply { putInt("tier", tier.ordinal) })
     }
 
     fun rollCount(plant: Plant, random: RandomSource): Int {

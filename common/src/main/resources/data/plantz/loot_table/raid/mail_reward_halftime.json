@@ -54,8 +54,8 @@
               "entity": "plantz:wallnut",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 0,
+                "max": 1
               }
             },
             {
@@ -78,16 +78,16 @@
               "entity": "plantz:bonkchoy",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 0,
+                "max": 1
               }
             },
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 0,
+                "max": 1
               }
             }
           ]
@@ -102,8 +102,8 @@
               "entity": "plantz:squash",
               "tier": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 0,
+                "max": 1
               }
             },
             {

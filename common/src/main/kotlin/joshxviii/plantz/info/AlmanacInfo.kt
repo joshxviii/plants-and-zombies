@@ -161,16 +161,18 @@ object AlmanacInfo {
                     text("steps_intro")
                     step(1, item(PazBlocks.ZEN_PLANT_POT), "step_1")
                     step(2, item(Items.WATER_BUCKET), "step_2")
-                    step(3, item(Items.CLOCK), "step_3")
-                    step(4, item(PazItems.SUN), "step_4")
-                    step(5, seed(PazEntities.SUNFLOWER), "step_5")
+                    step(3, item(PazItems.SUN), "step_3")
+                    step(4, seed(PazEntities.SUNFLOWER), "step_4")
                     tip("busy")
                 }
                 section("water") {
                     heading("water")
                     text("water_intro")
-                    bullet(item(Items.WATER_BUCKET), "water_deep")
-                    bullet(waterBottle(), "water_light")
+                    text("water_light")
+                    bullet(waterBottle(), "water_light_example")
+                    text("water_strong")
+                    bullet(item(Items.WATER_BUCKET), "water_strong_example")
+                    gap()
                     bullet(item(PazItems.WATERING_CAN), "water_can")
                 }
                 section("pot") {
@@ -190,6 +192,13 @@ object AlmanacInfo {
                 section("mutations", unlock = "grow_plant_seeds", title = "mutations") {
                     heading("mutations")
                     text("mutations_intro")
+                }
+                section("zen_tiers", unlock = "level_up", title = "zen_tiers") {
+                    heading("zen_tiers")
+                    text("zen_tiers_intro")
+                    icons(tierSeed(PlantTier.TIER_3), tierSeed(PlantTier.TIER_2), tierSeed(PlantTier.TIER_1))
+                    text("zen_tiers_example")
+                    tip("zen_tiers_mutations")
                 }
             },
             entry("tiers", "plants", { seed(PazEntities.WINTER_MELON, PlantTier.TIER_3) }, unlock = "level_up") {
