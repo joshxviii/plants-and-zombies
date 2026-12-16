@@ -1,7 +1,7 @@
 package joshxviii.plantz
 
 import joshxviii.plantz.model.GnomeArmorModel
-import joshxviii.plantz.renderer.entity.GnomeRenderState
+import joshxviii.plantz.client.renderer.entity.GnomeRenderState
 import net.minecraft.client.model.geom.EntityModelSet
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.ModelPart

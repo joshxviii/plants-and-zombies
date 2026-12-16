@@ -1,6 +1,6 @@
 package joshxviii.plantz.model;
 
-import joshxviii.plantz.renderer.entity.BalloonRenderState;
+import joshxviii.plantz.client.renderer.entity.BalloonRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

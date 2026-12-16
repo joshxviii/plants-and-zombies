@@ -5,7 +5,7 @@
 
 package joshxviii.plantz.model.zombies;
 
-import joshxviii.plantz.renderer.entity.zombie.ZombatRenderState;
+import joshxviii.plantz.client.renderer.entity.zombie.ZombatRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.animation.definitions.BatAnimation;
 import net.minecraft.client.model.EntityModel;

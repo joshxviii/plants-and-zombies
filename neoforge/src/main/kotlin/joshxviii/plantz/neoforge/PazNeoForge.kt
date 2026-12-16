@@ -1,6 +1,6 @@
 package joshxviii.plantz.neoforge
 
-import joshxviii.plantz.PazClient
+import joshxviii.plantz.client.PazClient
 import joshxviii.plantz.PazMain
 import joshxviii.plantz.effect.PazMobEffect
 import joshxviii.plantz.pazResource

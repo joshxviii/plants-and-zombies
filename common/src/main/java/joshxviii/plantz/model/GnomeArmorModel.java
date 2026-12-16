@@ -1,6 +1,6 @@
 package joshxviii.plantz.model;
 
-import joshxviii.plantz.renderer.entity.GnomeRenderState;
+import joshxviii.plantz.client.renderer.entity.GnomeRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

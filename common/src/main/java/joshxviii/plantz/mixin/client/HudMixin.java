@@ -1,12 +1,11 @@
 package joshxviii.plantz.mixin.client;
 
 import joshxviii.plantz.PazEffects;
-import joshxviii.plantz.PazModels;
+import joshxviii.plantz.client.PazModels;
 import joshxviii.plantz.effect.PaintedMobEffect;
-import joshxviii.plantz.gui.SunInfoHud;
+import joshxviii.plantz.client.gui.SunInfoHud;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.player.LocalPlayer;

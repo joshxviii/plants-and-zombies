@@ -9,7 +9,7 @@ import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.entity.zombie.PazZombie
-import joshxviii.plantz.gui.bold
+import joshxviii.plantz.client.gui.bold
 import joshxviii.plantz.item.RewardLetterItem
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource

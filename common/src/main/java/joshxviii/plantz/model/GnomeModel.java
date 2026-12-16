@@ -4,7 +4,7 @@ package joshxviii.plantz.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import joshxviii.plantz.animation.GnomeAnimation;
 import joshxviii.plantz.block.GardenGnomePose;
-import joshxviii.plantz.renderer.entity.GnomeRenderState;
+import joshxviii.plantz.client.renderer.entity.GnomeRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;

@@ -1,6 +1,6 @@
 package joshxviii.plantz.fabric
 
-import joshxviii.plantz.PazClient
+import joshxviii.plantz.client.PazClient
 import net.fabricmc.api.ClientModInitializer
 
 object PazFabricClient : ClientModInitializer {

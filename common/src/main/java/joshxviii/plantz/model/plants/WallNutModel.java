@@ -1,8 +1,8 @@
 package joshxviii.plantz.model.plants;
 
 import joshxviii.plantz.animation.plants.WallNutAnimation;
-import joshxviii.plantz.renderer.RenderingUtilsKt;
-import joshxviii.plantz.renderer.entity.plant.PlantRenderState;
+import joshxviii.plantz.client.renderer.RenderingUtilsKt;
+import joshxviii.plantz.client.renderer.entity.plant.PlantRenderState;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

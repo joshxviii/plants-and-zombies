@@ -3,7 +3,7 @@ package joshxviii.plantz.model.plants;
 import joshxviii.plantz.animation.plants.HypnoShroomAnimation;
 import joshxviii.plantz.animation.plants.IceShroomAnimation;
 import joshxviii.plantz.entity.plant.IceShroom;
-import joshxviii.plantz.renderer.entity.plant.PlantRenderState;
+import joshxviii.plantz.client.renderer.entity.plant.PlantRenderState;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

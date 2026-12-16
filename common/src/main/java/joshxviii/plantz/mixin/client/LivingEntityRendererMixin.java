@@ -1,10 +1,10 @@
 package joshxviii.plantz.mixin.client;
 
+import joshxviii.plantz.client.renderer.*;
 import joshxviii.plantz.platform.PazClientPlatform;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import joshxviii.plantz.item.RollerSkatesItem;
-import joshxviii.plantz.renderer.*;
 import joshxviii.plantz.mixin.LivingEntityAccessor;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static joshxviii.plantz.PazModels.*;
+import static joshxviii.plantz.client.PazModels.*;
 
 @Mixin(LivingEntityRenderer.class)
 abstract public class LivingEntityRendererMixin<T extends LivingEntity, S extends LivingEntityRenderState, M extends EntityModel<? super S>> implements RenderLayerParent<S, M> {

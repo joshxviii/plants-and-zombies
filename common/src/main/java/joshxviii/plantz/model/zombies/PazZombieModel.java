@@ -2,8 +2,8 @@ package joshxviii.plantz.model.zombies;
 
 import joshxviii.plantz.ai.ZombieState;
 import joshxviii.plantz.animation.zombies.PazZombieAnimations;
-import joshxviii.plantz.renderer.RenderingUtilsKt;
-import joshxviii.plantz.renderer.entity.zombie.PazZombieRenderState;
+import joshxviii.plantz.client.renderer.RenderingUtilsKt;
+import joshxviii.plantz.client.renderer.entity.zombie.PazZombieRenderState;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.geom.ModelLayerLocation;

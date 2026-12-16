@@ -1,6 +1,6 @@
 package joshxviii.plantz.model;
 
-import joshxviii.plantz.renderer.FlagRenderState;
+import joshxviii.plantz.client.renderer.FlagRenderState;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

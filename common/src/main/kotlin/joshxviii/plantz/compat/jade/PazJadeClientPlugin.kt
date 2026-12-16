@@ -4,7 +4,7 @@ import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.block.SunBatteryBlock
 import joshxviii.plantz.entity.plant.Plant
-import joshxviii.plantz.gui.ZombieRaidOverlay
+import joshxviii.plantz.client.gui.ZombieRaidOverlay
 import joshxviii.plantz.pazResource
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft

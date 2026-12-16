@@ -1,6 +1,6 @@
 package joshxviii.plantz.neoforge
 
-import joshxviii.plantz.PazClient
+import joshxviii.plantz.client.PazClient
 import joshxviii.plantz.gui.PazOptionsScreen
 import net.neoforged.fml.ModContainer
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory

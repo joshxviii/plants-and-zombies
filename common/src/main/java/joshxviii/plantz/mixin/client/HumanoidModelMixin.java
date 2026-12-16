@@ -3,12 +3,11 @@ package joshxviii.plantz.mixin.client;
 import joshxviii.plantz.platform.PazClientPlatform;
 import joshxviii.plantz.PazComponents;
 import joshxviii.plantz.animation.HumanoidModelAnimation;
-import joshxviii.plantz.renderer.RenderingUtilsKt;
+import joshxviii.plantz.client.renderer.RenderingUtilsKt;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Function;
 
-import static joshxviii.plantz.PazModels.*;
+import static joshxviii.plantz.client.PazModels.*;
 
 /**
  * @author Josh

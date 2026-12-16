@@ -1,6 +1,6 @@
 package joshxviii.plantz.particles
 
-import joshxviii.plantz.PazParticles
+import joshxviii.plantz.client.PazParticles
 import joshxviii.plantz.TrailParticleOptions
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.Particle

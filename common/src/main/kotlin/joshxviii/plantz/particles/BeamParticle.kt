@@ -1,6 +1,6 @@
 package joshxviii.plantz.particles
 import joshxviii.plantz.BeamParticleOptions
-import joshxviii.plantz.PazParticles
+import joshxviii.plantz.client.PazParticles
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.Particle
 import net.minecraft.client.particle.ParticleProvider
