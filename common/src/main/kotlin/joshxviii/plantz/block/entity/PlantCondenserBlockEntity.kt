@@ -23,7 +23,7 @@ class PlantCondenserBlockEntity(
 ) : BlockEntity(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY, worldPosition, blockState), PazMenuProvider<PlantCondenserData> {
 
     companion object {
-        const val DEFAULT_OUTER_SLOTS = 5
+        const val DEFAULT_OUTER_SLOTS = 6
         const val SUN_PER_TIER = 32
         const val CENTER_SLOT = 0
         const val SYNC_AVAILABLE_SUN = 0

@@ -45,14 +45,14 @@ class PlantCondenserMenu(
     companion object {
         const val BUTTON_CONDENSE = 0
         const val IMAGE_WIDTH = 256
-        const val IMAGE_HEIGHT = 200
+        const val IMAGE_HEIGHT = 212
         const val RING_CENTER_X = 60
         const val RING_CENTER_Y = 58
         const val MIN_RING_RADIUS = 30
         const val MAX_RING_RADIUS = 44
-        const val INVENTORY_TOP = 118
+        const val INVENTORY_TOP = 120
         const val SLOT_SPACING = 20.0
-        const val INVENTORY_LEFT = 8
+        const val INVENTORY_LEFT = 47
 
         fun entityTypeOf(stack: ItemStack): EntityType<*>? =
             if (stack.item is SeedPacketItem) stack.get(DataComponents.ENTITY_DATA)?.type() else null
@@ -64,11 +64,15 @@ class PlantCondenserMenu(
             return entityTypeOf(stack) == type && PlantTier.tierOf(stack) == PlantTier.tierOf(center)
         }
 
+        fun ringX(count: Int, index: Int): Int = RING_CENTER_X + (ringRadius(count) * cos(ringAngle(count, index))).roundToInt() - 8
+        fun ringY(count: Int, index: Int): Int = RING_CENTER_Y + (ringRadius(count) * sin(ringAngle(count, index))).roundToInt() - 8
+        private fun ringAngle(count: Int, index: Int): Double = -PI / 2 + index * 2 * PI / count
+
         fun ringRadius(outerSlots: Int): Int = ceil(outerSlots * SLOT_SPACING / (2 * PI)).toInt().coerceIn(MIN_RING_RADIUS, MAX_RING_RADIUS)
     }
 
     val outerSlots: Int = data.outerSlots
-    val ringRadius: Int = ringRadius(outerSlots)
+    private val layoutCounts: List<Int> = (0 until PlantTier.entries.size - 1).map { (outerSlots - it).coerceAtLeast(1) }.distinct()
 
     val centerSlot: Slot
     val surroundingSlots: List<Slot>
@@ -81,15 +85,14 @@ class PlantCondenserMenu(
             override fun mayPickup(player: Player): Boolean = (1..outerSlots).none { !condenser.getItem(it).isEmpty }
             override fun getMaxStackSize(): Int = 1
         })
-        surroundingSlots = (0 until outerSlots).map { i ->
-            val angle = -PI / 2 + i * 2 * PI / outerSlots
-            val x = RING_CENTER_X + (ringRadius * cos(angle)).roundToInt() - 8
-            val y = RING_CENTER_Y + (ringRadius * sin(angle)).roundToInt() - 8
-            addSlot(object : Slot(condenser, 1 + i, x, y) {
-                override fun mayPlace(itemStack: ItemStack): Boolean = matchesCenter(centerStack, itemStack)
-                override fun isActive(): Boolean = !centerStack.isEmpty
-                override fun getMaxStackSize(): Int = 1
-            })
+        surroundingSlots = layoutCounts.flatMap { count ->
+            (0 until count).map { i ->
+                addSlot(object : Slot(condenser, 1 + i, ringX(count, i), ringY(count, i)) {
+                    override fun mayPlace(itemStack: ItemStack): Boolean = isActive() && matchesCenter(centerStack, itemStack)
+                    override fun isActive(): Boolean = !centerStack.isEmpty && requiredSlots == count
+                    override fun getMaxStackSize(): Int = 1
+                })
+            }
         }
         firstPlayerSlot = slots.size
         addStandardInventorySlots(inventory, INVENTORY_LEFT, INVENTORY_TOP)
@@ -101,12 +104,13 @@ class PlantCondenserMenu(
     val sunCost: Int get() = PlantCondenserBlockEntity.sunCost(tier)
     val availableSun: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_AVAILABLE_SUN)
     val batteryCount: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_BATTERY_COUNT)
-    val missingPackets: Int get() = surroundingSlots.count { it.item.isEmpty }
+    val requiredSlots: Int get() = if (centerStack.isEmpty) outerSlots else (outerSlots - tier.value).coerceAtLeast(1)
+    val missingPackets: Int get() = surroundingSlots.count { it.isActive && it.item.isEmpty }
 
     val status: Status
         get() = when {
             batteryCount == 0 -> Status.NO_BATTERY
-            centerStack.isEmpty -> Status.NEEDS_PACKET
+            centerStack.isEmpty || tier.isMax -> Status.NEEDS_PACKET
             availableSun < sunCost -> Status.NOT_ENOUGH_SUN
             missingPackets > 0 -> Status.NEEDS_MORE_PACKETS
             else -> Status.READY
