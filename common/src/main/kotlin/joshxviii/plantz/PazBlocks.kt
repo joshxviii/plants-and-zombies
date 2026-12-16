@@ -84,11 +84,26 @@ object PazBlocks {
         ::SunBatteryBlockEntity,
         SUN_BATTERY_BLOCK
     )
+    @JvmField val PLANT_CONDENSER_BLOCK: Block = registerBlock(
+        "plant_condenser",
+        BlockBehaviour.Properties.of()
+            .sound(SoundType.COPPER_BULB)
+            .strength(0.8F)
+            .noOcclusion()
+            .pushReaction(PushReaction.IMMOVEABLE)
+            .lightLevel(PlantCondenserBlock.LIGHT_EMISSION),
+        ::PlantCondenserBlock
+    )
+    val PLANT_CONDENSER_BLOCK_ENTITY: BlockEntityType<PlantCondenserBlockEntity> = registerBlockEntity(
+        "plant_condenser",
+        ::PlantCondenserBlockEntity,
+        PLANT_CONDENSER_BLOCK
+    )
     @JvmField val TIME_MACHINE: Block = registerBlock(
         "time_machine",
         BlockBehaviour.Properties.of()
             .sound(SoundType.COPPER_GRATE)
-            .strength(0.7F)
+            .strength(0.8F)
             .noOcclusion()
             .pushReaction(PushReaction.IMMOVEABLE)
             .lightLevel(TimeMachineBlock.LIGHT_EMISSION),

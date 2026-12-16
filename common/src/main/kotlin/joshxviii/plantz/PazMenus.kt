@@ -5,6 +5,7 @@ import joshxviii.plantz.inventory.AlmanacMenu
 import joshxviii.plantz.inventory.LetterMenu
 import joshxviii.plantz.inventory.MailCollectionBoxMenu
 import joshxviii.plantz.inventory.MailboxMenu
+import joshxviii.plantz.inventory.PlantCondenserMenu
 import joshxviii.plantz.inventory.TimeMachineMenu
 import joshxviii.plantz.platform.PazPlatform
 import net.minecraft.core.BlockPos
@@ -46,12 +47,18 @@ object PazMenus {
         TimeMachineData.STREAM_CODEC
     )
 
+    @JvmField val PLANT_CONDENSER_MENU: MenuType<PlantCondenserMenu> = PazPlatform.createMenuType(
+        { containerId, inventory, data -> PlantCondenserMenu(containerId, inventory, data) },
+        PlantCondenserData.STREAM_CODEC
+    )
+
     fun initialize() {
         Registry.register(BuiltInRegistries.MENU, pazResource("letter"), LETTER_MENU)
         Registry.register(BuiltInRegistries.MENU, pazResource("almanac"), ALMANAC_MENU)
         Registry.register(BuiltInRegistries.MENU, pazResource("mailbox"), MAILBOX_MENU)
         Registry.register(BuiltInRegistries.MENU, pazResource("collection_box"), MAIL_COLLECTION_BOX_MENU)
         Registry.register(BuiltInRegistries.MENU, pazResource("time_machine"), TIME_MACHINE_MENU)
+        Registry.register(BuiltInRegistries.MENU, pazResource("plant_condenser"), PLANT_CONDENSER_MENU)
     }
 }
 
@@ -63,6 +70,20 @@ data class TimeMachineData(val blockPos: BlockPos) {
                 BlockPos.STREAM_CODEC,
                 TimeMachineData::blockPos
             ) { blockPos: BlockPos -> TimeMachineData(blockPos) }
+    }
+}
+
+@JvmRecord
+data class PlantCondenserData(val blockPos: BlockPos, val outerSlots: Int) {
+    companion object {
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, PlantCondenserData> =
+            StreamCodec.composite(
+                BlockPos.STREAM_CODEC,
+                PlantCondenserData::blockPos,
+                ByteBufCodecs.VAR_INT,
+                PlantCondenserData::outerSlots,
+                ::PlantCondenserData
+            )
     }
 }
 

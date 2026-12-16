@@ -176,6 +176,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.LAWN_FLAMINGO)
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(PazItems.BRAINZIUM)
+            output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
         }
 

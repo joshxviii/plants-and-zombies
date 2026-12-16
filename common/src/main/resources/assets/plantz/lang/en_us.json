@@ -33,7 +33,7 @@
   "advancements.plantz.read_newspaper.description": "Acquire and read the daily newspaper",
   "advancements.plantz.root": "Plants & Zombies",
   "advancements.plantz.root.description": "Get some sun!",
-  "advancements.plantz.obtain_gardening_glove": "Green Thumb",
+  "advancements.plantz.obtain_gardening_glove": "Handle With Care",
   "advancements.plantz.obtain_gardening_glove.description": "Obtain a Gardening Glove",
   "advancements.plantz.level_up": "Leveling Up",
   "advancements.plantz.level_up.description": "Obtain a Seed Packet higher than Tier I",
@@ -203,6 +203,7 @@
   "item.plantz.sun_bottle": "Bottle of Sun",
   "item.plantz.sun_battery": "Solar Battery",
   "item.plantz.time_machine": "Time Machine",
+  "item.plantz.plant_condenser": "Plant Condenser",
   "item.plantz.watering_can": "Watering Can",
   "item.plantz.gardening_glove": "Gardening Glove",
   "item.plantz.gardening_glove.entity": "Holding: %s",
@@ -348,6 +349,7 @@
   "music.plantz.raid.zomboss": "Patrika - [Zomboss]",
 
   "block.plantz.time_machine": "Time Machine",
+  "block.plantz.plant_condenser": "Plant Condenser",
   "block.plantz.blue_garden_gnome": "Blue Garden Gnome",
   "block.plantz.green_garden_gnome": "Green Garden Gnome",
   "block.plantz.red_garden_gnome": "Red Garden Gnome",
@@ -491,6 +493,9 @@
 
   "container.plantz.time_machine.wip": "???",
   "container.plantz.time_machine.display": "NEXT STOP: %s",
+
+  "gui.plantz.condenser.stat_change": "%s > %s",
+  "gui.plantz.condenser.stat_max": "%s (Max Tier)",
 
   "gui.plantz.almanac": "Almanac",
   "gui.plantz.almanac.not_owner": "This almanac belongs to someone else",
