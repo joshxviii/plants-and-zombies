@@ -4,6 +4,7 @@ import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazComponents
 import joshxviii.plantz.PazCriteria
 import joshxviii.plantz.PazItems
+import joshxviii.plantz.block.SolarTubeBlock
 import joshxviii.plantz.block.entity.MailboxBlockEntity
 import joshxviii.plantz.block.entity.SunBatteryBlockEntity
 import joshxviii.plantz.block.entity.TimeMachineBlockEntity
@@ -29,7 +30,8 @@ class SunBatteryItem(properties: Properties) : BlockItem(PazBlocks.SUN_BATTERY_B
 
     override fun useOn(context: UseOnContext): InteractionResult {
         val player = context.player
-        if (player?.isShiftKeyDown==true) return super.useOn(context)
+        val clickedBlock = context.level.getBlockState(context.clickedPos).block
+        if (player?.isShiftKeyDown==true || clickedBlock is SolarTubeBlock) return super.useOn(context)
         return InteractionResult.PASS
     }
 

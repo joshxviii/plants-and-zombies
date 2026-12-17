@@ -5,6 +5,7 @@
     "#plantz:brainz_alloy_blocks",
     "#plantz:mailbox",
     "#plantz:garden_gnome_blocks",
-    "plantz:plant_condenser"
+    "plantz:plant_condenser",
+    "plantz:solar_tube"
   ]
 }

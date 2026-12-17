@@ -30,15 +30,37 @@ import net.minecraft.world.ticks.ContainerSingleItem.BlockContainerSingleItem
 import net.minecraft.core.Direction
 import net.minecraft.world.Containers
 import joshxviii.plantz.PazItems
+import joshxviii.plantz.api.SolarPowered
 import joshxviii.plantz.api.getTimeMachineManager
+import net.minecraft.world.inventory.ContainerData
 import kotlin.jvm.optionals.getOrDefault
 
 class TimeMachineBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState
-) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData> {
+) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData>, SolarPowered {
     var tickCount: Int = 0
     var activeTime: Int = 0
+    var remainingTicks: Int = 0
+        private set
+    var storedSun: Int = 0
+        private set
+    var batteryConnected: Boolean = false
+        private set
+
+    override val solarLevel: Level? get() = level
+    override val solarPos: BlockPos get() = blockPos
+
+    private val syncedData = object : ContainerData {
+        override fun get(index: Int): Int = when (index) {
+            TimeMachineMenu.SYNC_REMAINING_TICKS -> remainingTicks
+            TimeMachineMenu.SYNC_STORED_SUN -> storedSun.coerceAtMost(Short.MAX_VALUE.toInt())
+            TimeMachineMenu.SYNC_CONNECTED -> if (batteryConnected) 1 else 0
+            else -> 0
+        }
+        override fun set(index: Int, value: Int) {}
+        override fun getCount(): Int = TimeMachineMenu.SYNC_SIZE
+    }
 
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, blockEntity: TimeMachineBlockEntity) {
@@ -51,7 +73,7 @@ class TimeMachineBlockEntity(
 
     override fun getScreenOpeningData(player: ServerPlayer): TimeMachineData = TimeMachineData(blockPos)
     override fun getDisplayName(): Component  = Component.translatable("block.plantz.time_machine")
-    override fun createMenu(containerId: Int, inventory: Inventory, player: Player): AbstractContainerMenu = TimeMachineMenu(containerId, inventory, blockPos)
+    override fun createMenu(containerId: Int, inventory: Inventory, player: Player): AbstractContainerMenu = TimeMachineMenu(containerId, inventory, blockPos, syncedData)
 
     override fun setChanged() {
         super.setChanged()
@@ -63,8 +85,16 @@ class TimeMachineBlockEntity(
         serverLevel.getTimeMachineManager().remove(this)
     }
 
-    internal fun applySharedState(newState: TimeMachineState, charge: Int, facing: Direction) {
+    fun tryActivate(player: Player): Boolean {
+        val level = level as? ServerLevel ?: return false
+        return level.getTimeMachineManager().activate(this, player.hasInfiniteMaterials())
+    }
+
+    internal fun applySharedState(newState: TimeMachineState, charge: Int, facing: Direction, remaining: Int, sun: Int, connected: Boolean) {
         val level = level as? ServerLevel ?: return
+        remainingTicks = remaining
+        storedSun = sun
+        batteryConnected = connected
         val oldState = blockState.getValue(STATE)
         val newBlockState = blockState.setValue(STATE, newState)
             .setValue(TimeMachineBlock.LEVEL, charge).setValue(FACING, facing)

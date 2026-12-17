@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dispenser",
+    "plantz:time_machine",
+    "plantz:plant_condenser"
+  ]
+}

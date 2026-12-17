@@ -1,6 +1,8 @@
 package joshxviii.plantz.client.gui
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.PazItems
+import joshxviii.plantz.api.TimeMachineManager
 import joshxviii.plantz.block.TimeMachineBlock
 import joshxviii.plantz.block.TimeMachineState
 import joshxviii.plantz.client.gui.Fonts.withFont
@@ -30,7 +32,19 @@ class TimeMachineScreen(
 
     companion object {
         val BACKGROUND: Identifier = pazResource("textures/gui/time_machine/background.png")
-        val SUN_BATTERY_SLOT: Identifier = pazResource("textures/gui/time_machine/sun_battery_slot.png")
+        val BUTTON: Identifier = pazResource("textures/gui/time_machine/activate_button.png")
+        val BUTTON_HOVER: Identifier = pazResource("textures/gui/time_machine/activate_button_hover.png")
+        val BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/activate_button_disabled.png")
+
+        private const val BUTTON_X = 36
+        private const val BUTTON_Y = 34
+        private const val BUTTON_SIZE = 20
+        private const val COST_X = 62
+        private const val COST_Y = 36
+        private const val TIMER_X = 152
+        private const val TIMER_Y = 50
+        private const val TEXT_COLOR = 0xFFFFFFFF.toInt()
+        private const val WARNING_COLOR = 0xFFFF5555.toInt()
     }
 
     override fun init() {
@@ -39,6 +53,14 @@ class TimeMachineScreen(
         val yo = (height - imageHeight) / 2
         this.leftPos = xo
         this.topPos = yo
+        addRenderableWidget(
+            PazButton(
+                xo + BUTTON_X, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
+                { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_ACTIVATE) },
+                BUTTON, BUTTON, BUTTON_DISABLED,
+                { menu.canActivate }
+            )
+        )
     }
 
     override fun extractLabels(graphics: GuiGraphicsExtractor, xm: Int, ym: Int) {}
@@ -60,6 +82,23 @@ class TimeMachineScreen(
             y = yo + 20,
             displayWidth = 68
         )
+
+        extractCost(graphics, xo + COST_X, yo + COST_Y)
+        if (menu.isActive) {
+            val timer = Component.literal(formatTime(menu.remainingTicks))
+            graphics.text(font, timer, xo + TIMER_X - font.width(timer) / 2, yo + TIMER_Y, TEXT_COLOR, true)
+        }
+    }
+
+    private fun extractCost(graphics: GuiGraphicsExtractor, left: Int, y: Int) {
+        val blocked = !menu.isActive && !menu.canActivate
+        graphics.item(PazItems.SUN.defaultInstance, left, y)
+        graphics.text(font, TimeMachineManager.ACTIVATION_SUN_COST.toString(), left + 18, y + 5, if (blocked) WARNING_COLOR else TEXT_COLOR, true)
+    }
+
+    private fun formatTime(ticks: Int): String {
+        val totalSeconds = (ticks + 19) / 20
+        return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
     }
 
     fun hasPower(): Boolean {

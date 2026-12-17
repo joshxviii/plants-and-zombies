@@ -1,7 +1,7 @@
 package joshxviii.plantz.item
 
 import joshxviii.plantz.*
-import joshxviii.plantz.block.entity.SunBatteryBlockEntity
+import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.entity.PlantPotMinecart
 import joshxviii.plantz.entity.plant.GraveBuster
 import joshxviii.plantz.entity.plant.MarigoldColor
@@ -221,7 +221,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             val entityType = entityData.type()
 
             val sunCost = itemStack.get(PazComponents.SUN_COST)?.getSunCost(entityType) ?: 0
-            val battery = SunBatteryBlockEntity.findAttachedSunBattery(level, dispenserPos, sunCost)?: return false
+            val battery = SolarPower.findBattery(level, dispenserPos, sunCost)?: return false
 
             val spawnPos = if (level.getBlockState(pos).getCollisionShape(level, pos).isEmpty) pos else pos
 
