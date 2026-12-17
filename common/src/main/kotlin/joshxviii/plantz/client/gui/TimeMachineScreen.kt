@@ -84,12 +84,11 @@ class TimeMachineScreen(
         val xo = leftPos
         val yo = topPos
 
-
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, xo, yo, 0f, 0f, imageWidth, imageHeight, 256, 256)
 
         if (menu.isActive) {
             val timer = Component.literal(formatTime(menu.remainingTicks)).withoutShadow().withStyle(ChatFormatting.RED).withFont(Fonts.DOT_DISPLAY)
-            graphics.outlineText(font, timer, xo + DISPLAY_X, yo + DISPLAY_Y, ARGB.opaque(0xFFFFFF), 0)
+            graphics.text(font, timer, xo + DISPLAY_X, yo + DISPLAY_Y, ARGB.opaque(0xFFFFFF))
         }
 
         if (!menu.isActive) extractCost(graphics, xo + COST_X, yo + COST_Y)
@@ -103,7 +102,7 @@ class TimeMachineScreen(
 
     private fun formatTime(ticks: Int): String {
         val totalSeconds = (ticks + 19) / 20
-        return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
+        return "%02d:%02d".format(totalSeconds / 60, totalSeconds % 60)
     }
 
     fun hasPower(): Boolean {

@@ -80,6 +80,7 @@ class PlantCondenserMenu(
     private val firstPlayerSlot: Int
 
     init {
+        access.execute { level, pos -> (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.startOpen() }
         centerSlot = addSlot(object : Slot(condenser, PlantCondenserBlockEntity.CENTER_SLOT, RING_CENTER_X - 8, RING_CENTER_Y - 8) {
             override fun mayPlace(itemStack: ItemStack): Boolean = isCondensable(itemStack)
             override fun mayPickup(player: Player): Boolean = (1..outerSlots).none { !condenser.getItem(it).isEmpty }
@@ -159,7 +160,10 @@ class PlantCondenserMenu(
 
     override fun removed(player: Player) {
         super.removed(player)
-        access.execute { _, _ -> clearContainer(player, condenser) }
+        access.execute { level, pos ->
+            clearContainer(player, condenser)
+            (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.stopOpen()
+        }
     }
 
     override fun stillValid(player: Player): Boolean = stillValid(access, player, PazBlocks.PLANT_CONDENSER_BLOCK)

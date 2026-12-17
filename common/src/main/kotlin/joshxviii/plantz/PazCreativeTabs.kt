@@ -111,8 +111,6 @@ object PazCreativeTabs {
         output.accept(PazItems.SUN)
         output.accept(PazItems.BRAIN)
         output.accept(PazItems.SUN_BOTTLE)
-        output.accept(PazItems.SUN_BATTERY)
-        output.accept(PazBlocks.SOLAR_TUBE)
         output.accept(PazItems.WATERING_CAN)
         output.accept(PazItems.GARDENING_GLOVE)
         output.accept(PazBlocks.PLANT_POT)
@@ -159,6 +157,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.MAIL_COLLECTION_BOX)
 
         // blocks
+        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.BRAINZIUM)
         output.accept(PazItems.BRAINZ_ALLOY)
         output.accept(PazBlocks.BRAINZ_ALLOY_BLOCK)
         output.accept(PazBlocks.BRAINZ_ALLOY_STAIRS)
@@ -175,8 +174,9 @@ object PazCreativeTabs {
         output.accept(PazBlocks.YELLOW_GARDEN_GNOME)
         output.accept(PazBlocks.GOLDEN_GARDEN_GNOME)
         output.accept(PazBlocks.LAWN_FLAMINGO)
+        output.accept(PazItems.SUN_BATTERY)
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
-            output.accept(PazItems.BRAINZIUM)
+            output.accept(PazBlocks.SOLAR_TUBE)
             output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
         }

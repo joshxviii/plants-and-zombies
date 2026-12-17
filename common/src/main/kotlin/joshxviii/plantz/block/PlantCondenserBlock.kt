@@ -12,6 +12,7 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.context.BlockPlaceContext
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.Level
@@ -30,6 +31,9 @@ import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.pathfinder.PathComputationType
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.shapes.CollisionContext
+import net.minecraft.world.phys.shapes.Shapes
+import net.minecraft.world.phys.shapes.VoxelShape
 import java.util.function.ToIntFunction
 
 class PlantCondenserBlock(properties: Properties) : BaseEntityBlock(properties), SimpleWaterloggedBlock {
@@ -37,6 +41,13 @@ class PlantCondenserBlock(properties: Properties) : BaseEntityBlock(properties),
         val FACING: EnumProperty<Direction> = HorizontalDirectionalBlock.FACING
         val WATERLOGGED: BooleanProperty = BlockStateProperties.WATERLOGGED
         val LIT: BooleanProperty = BlockStateProperties.LIT
+        val OPEN: BooleanProperty = BlockStateProperties.OPEN
+
+        private val SHAPE: VoxelShape = Shapes.or(
+            column(16.0, 0.0, 3.0),
+            column(16.0, 10.0, 3.0, 14.0),
+        )
+        var SHAPES: MutableMap<Direction, VoxelShape> = Shapes.rotateHorizontal(SHAPE)
 
         val LIGHT_EMISSION: ToIntFunction<BlockState> = { if (it.getValue(LIT)) 8 else 0 }
 
@@ -51,9 +62,13 @@ class PlantCondenserBlock(properties: Properties) : BaseEntityBlock(properties),
     }
 
     init {
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(LIT, false))
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(LIT, false).setValue(OPEN, false))
     }
 
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
+        val facing = state.getValue(FACING)
+        return SHAPES[facing] as VoxelShape
+    }
     override fun newBlockEntity(worldPosition: BlockPos, blockState: BlockState): BlockEntity = PlantCondenserBlockEntity(worldPosition, blockState)
 
     override fun useWithoutItem(
@@ -79,7 +94,7 @@ class PlantCondenserBlock(properties: Properties) : BaseEntityBlock(properties),
         state.setValue(FACING, rotation.rotate(state.getValue(FACING)))
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
-        builder.add(FACING, WATERLOGGED, LIT)
+        builder.add(FACING, WATERLOGGED, LIT, OPEN)
     }
 
     override fun getFluidState(state: BlockState): FluidState =

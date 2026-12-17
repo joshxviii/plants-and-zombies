@@ -1,6 +1,7 @@
 package joshxviii.plantz.block.entity
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.block.PlantCondenserBlock
 import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.PlantCondenserData
 import joshxviii.plantz.entity.plant.PlantTier
@@ -45,6 +46,26 @@ class PlantCondenserBlockEntity(
         }
         override fun set(index: Int, value: Int) {}
         override fun getCount(): Int = SYNC_SIZE
+    }
+
+    private var viewers = 0
+
+    fun startOpen() {
+        viewers++
+        updateOpen()
+    }
+
+    fun stopOpen() {
+        viewers = (viewers - 1).coerceAtLeast(0)
+        updateOpen()
+    }
+
+    private fun updateOpen() {
+        val level = level ?: return
+        val state = blockState
+        if (!state.`is`(PazBlocks.PLANT_CONDENSER_BLOCK)) return
+        val open = viewers > 0
+        if (state.getValue(PlantCondenserBlock.OPEN) != open) level.setBlock(blockPos, state.setValue(PlantCondenserBlock.OPEN, open), 3)
     }
 
     private fun openingData() = PlantCondenserData(blockPos, outerSlots)
