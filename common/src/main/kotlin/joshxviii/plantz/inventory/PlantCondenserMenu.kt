@@ -36,7 +36,7 @@ class PlantCondenserMenu(
     val data: PlantCondenserData,
     private val access: ContainerLevelAccess = ContainerLevelAccess.NULL,
     private val syncedData: ContainerData = SimpleContainerData(PlantCondenserBlockEntity.SYNC_SIZE),
-) : AbstractContainerMenu(PazMenus.PLANT_CONDENSER_MENU, containerId) {
+) : AbstractContainerMenu(PazMenus.PLANT_CONDENSER_MENU, containerId), SolarMenu {
 
     private val condenser: Container = SimpleContainer(1 + data.outerSlots)
 
@@ -103,7 +103,8 @@ class PlantCondenserMenu(
     val centerStack: ItemStack get() = condenser.getItem(PlantCondenserBlockEntity.CENTER_SLOT)
     val tier: PlantTier get() = PlantTier.tierOf(centerStack)
     val sunCost: Int get() = PlantCondenserBlockEntity.sunCost(tier)
-    val availableSun: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_AVAILABLE_SUN)
+    override val requiredSun: Int get() = sunCost
+    override val availableSun: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_AVAILABLE_SUN)
     val batteryCount: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_BATTERY_COUNT)
     val requiredSlots: Int get() = if (centerStack.isEmpty) outerSlots else (outerSlots - tier.value).coerceAtLeast(1)
     val missingPackets: Int get() = surroundingSlots.count { it.isActive && it.item.isEmpty }

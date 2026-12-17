@@ -10,6 +10,7 @@ import joshxviii.plantz.inventory.TimeMachineMenu
 import joshxviii.plantz.pazResource
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
@@ -41,12 +42,9 @@ class TimeMachineScreen(
         private const val BUTTON_X = 40
         private const val BUTTON_Y = 40
         private const val BUTTON_SIZE = 20
-        private const val COST_X = 42
-        private const val COST_Y = 75
         private const val DISPLAY_X = 119
         private const val DISPLAY_Y = 20
         private const val TEXT_COLOR = 0xFFFFFFFF.toInt()
-        private const val WARNING_COLOR = 0xFFFF5555.toInt()
     }
 
     override fun init() {
@@ -74,6 +72,7 @@ class TimeMachineScreen(
     }
 
     private fun updateButtons() {
+        activateButton?.setSolarTooltip(menu)
         activateButton?.visible = !menu.isActive
         deactivateButton?.visible = menu.isActive
     }
@@ -90,14 +89,6 @@ class TimeMachineScreen(
             val timer = Component.literal(formatTime(menu.remainingTicks)).withoutShadow().withStyle(ChatFormatting.RED).withFont(Fonts.DOT_DISPLAY)
             graphics.text(font, timer, xo + DISPLAY_X, yo + DISPLAY_Y, ARGB.opaque(0xFFFFFF))
         }
-
-        if (!menu.isActive) extractCost(graphics, xo + COST_X, yo + COST_Y)
-    }
-
-    private fun extractCost(graphics: GuiGraphicsExtractor, left: Int, y: Int) {
-        val blocked = !menu.isActive && !menu.canActivate
-        graphics.item(PazItems.SUN.defaultInstance, left, y)
-        graphics.text(font, TimeMachineManager.ACTIVATION_SUN_COST.toString(), left + 18, y + 5, if (blocked) WARNING_COLOR else TEXT_COLOR, true)
     }
 
     private fun formatTime(ticks: Int): String {

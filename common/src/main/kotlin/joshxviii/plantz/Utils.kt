@@ -179,6 +179,10 @@ fun AABB.clampSize(
     )
 }
 
+fun Entity.centerPosition(): Vec3 {
+    return position().add(0.0, bbHeight*0.5, 0.0)
+}
+
 fun Entity.getHeldBalloons(): List<Balloon> {
     return Leashable.leashableLeashedTo(this).filterIsInstance<Balloon>()
 }

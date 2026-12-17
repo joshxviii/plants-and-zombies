@@ -23,7 +23,11 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.Shapes
 import java.util.function.Consumer
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.sin
 
 class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
     private var age = 0
@@ -111,7 +115,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
     }
 
     fun unstuckIfPossible(maxDistance: Double) {
-        val center = position().add(0.0, bbHeight*0.5, 0.0)
+        val center = centerPosition()
         val allowedCenters = Shapes.create(AABB.ofSize(center, maxDistance, maxDistance, maxDistance))
         level()
             .findFreePosition(
@@ -183,7 +187,7 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
         val entity = followingEntity?.takeIf { it.isAlive }
         val targetPos: Vec3 = when {
             battery != null && (entity == null || battery.distanceToSqr(position()) < entity.distanceToSqr(position())) -> battery
-            entity != null -> entity.position()
+            entity != null -> entity.centerPosition()
             else -> return
         }
 
@@ -197,11 +201,32 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
                 .multiply(1.0, 1.5, 1.0)
                 .scale(power * power * 0.1)
         )
+        steerAroundCorners()
 
         if (targetPos === battery) {
             if (distanceToSqr(battery) < 0.5) touchedBattery(battery)
         } else if (entity != null && boundingBox.inflate(0.1).intersects(entity.boundingBox)) {
             touchedEntity(entity)
+        }
+    }
+
+    private fun steerAroundCorners() {
+        val horizontal = Vec3(deltaMovement.x, 0.0, deltaMovement.z)
+        val speed = horizontal.length()
+        if (speed < 1.0E-5) return
+        val probe = boundingBox.deflate(0.1)
+        if (level().noCollision(probe.move(horizontal))) return
+
+        val base = atan2(horizontal.z, horizontal.x)
+        for (step in 1..8) {
+            val offset = step * PI / 8
+            for (angle in doubleArrayOf(base + offset, base - offset)) {
+                val candidate = Vec3(cos(angle), 0.0, sin(angle)).scale(speed)
+                if (level().noCollision(probe.move(candidate))) {
+                    deltaMovement = Vec3(candidate.x, deltaMovement.y, candidate.z)
+                    return
+                }
+            }
         }
     }
 
@@ -249,13 +274,14 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
 
     fun getNearestBattery(range: Double = 4.5): Vec3? {
         val poiManager = (level() as? ServerLevel)?.poiManager ?: return null
-        val pos: BlockPos = poiManager.findClosest(
+        val origin = blockPosition()
+        val pos: BlockPos = poiManager.findAll(
             { it.`is`(SUN_BATTERY) },
-            blockPosition(),
+            { (level().getBlockEntity(it) as? SunBatteryBlockEntity)?.isFull() == false },
+            origin,
             range.toInt(),
             Occupancy.ANY
-        ).orElse(null) ?: return null
-        if ((level().getBlockEntity(pos) as? SunBatteryBlockEntity)?.isFull() == true) return null
+        ).min { a, b -> a.distSqr(origin).compareTo(b.distSqr(origin)) }.orElse(null) ?: return null
         return Vec3(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
     }
 
@@ -265,7 +291,6 @@ class Sun(type: EntityType<out Sun>, level: Level) : Entity(type, level) {
         playSound(SoundEvents.ITEM_PICKUP, 0.2F, pitch)
     }
 
-    override fun maxUpStep(): Float = 1f
     override fun getBlockPosBelowThatAffectsMyMovement(): BlockPos = getOnPos(0.999999f)
 
     private fun canAbsorb(amount: Int): Boolean = !isRemoved && value + amount <= MAX_VALUE

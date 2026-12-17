@@ -17,7 +17,7 @@ class TimeMachineMenu(
     val inventory: Inventory,
     val blockPos: BlockPos,
     private val syncedData: ContainerData = SimpleContainerData(SYNC_SIZE),
-) : AbstractContainerMenu(PazMenus.TIME_MACHINE_MENU, containerId) {
+) : AbstractContainerMenu(PazMenus.TIME_MACHINE_MENU, containerId), SolarMenu {
 
     companion object {
         const val BUTTON_ACTIVATE = 0
@@ -35,6 +35,8 @@ class TimeMachineMenu(
 
     val remainingTicks: Int get() = syncedData.get(SYNC_REMAINING_TICKS)
     val storedSun: Int get() = syncedData.get(SYNC_STORED_SUN)
+    override val requiredSun: Int get() = TimeMachineManager.ACTIVATION_SUN_COST
+    override val availableSun: Int get() = storedSun
     val isConnected: Boolean get() = syncedData.get(SYNC_CONNECTED) != 0
     val isActive: Boolean get() = remainingTicks > 0
 
