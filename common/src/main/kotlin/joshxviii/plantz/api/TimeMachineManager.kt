@@ -76,10 +76,7 @@ class TimeMachineManager private constructor(
             setDirty()
             TimeMachineLink(machine.blockPos, machine.blockState.getValue(TimeMachineBlock.FACING), mutableMapOf())
         }
-        if (level.dimension() !in link.powered) {
-            link.powered[level.dimension()] = level.hasNeighborSignal(machine.blockPos)
-            setDirty()
-        }
+        link.powered.getOrPut(level.dimension()) { false }
         return link
     }
 
