@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "plantz:block/solar_tube_core"
+      }
+    },
+    {
+      "when": {
+        "north": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet"
+      }
+    },
+    {
+      "when": {
+        "east": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "tube"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "outlet"
+      },
+      "apply": {
+        "model": "plantz:block/solar_tube_outlet",
+        "x": 90
+      }
+    }
+  ]
+}

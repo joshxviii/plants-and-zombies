@@ -104,7 +104,10 @@ class SunBatteryBlock(properties: Properties) : BaseEntityBlock(properties), Sim
         val fluid = level.getFluidState(pos)
         val sunLevel = context.itemInHand.get(PazComponents.STORED_SUN)?.getLevel() ?: 0
 
-        for (dir in context.nearestLookingDirections) {
+        val tubeDir = clicked.opposite.takeIf { level.getBlockState(pos.relative(it)).block is SolarTubeBlock }
+        val directions = if (tubeDir != null) listOf(tubeDir) + context.nearestLookingDirections.filter { it != tubeDir } else context.nearestLookingDirections.toList()
+
+        for (dir in directions) {
             val state = if (dir.axis === Direction.Axis.Y) {
                 defaultBlockState()
                     .setValue(FACE, if (dir == Direction.UP) AttachFace.CEILING else AttachFace.FLOOR)
@@ -169,7 +172,7 @@ class SunBatteryBlock(properties: Properties) : BaseEntityBlock(properties), Sim
 
     private fun canAttach(level: LevelReader, pos: BlockPos, supportDir: Direction): Boolean {
         val supportPos = pos.relative(supportDir)
-        return canSupportCenter(level, supportPos, supportDir.opposite)
+        return level.getBlockState(supportPos).block is SolarTubeBlock || canSupportCenter(level, supportPos, supportDir.opposite)
     }
 
     override fun hasAnalogOutputSignal(state: BlockState): Boolean = state.getValue(LEVEL) > 0

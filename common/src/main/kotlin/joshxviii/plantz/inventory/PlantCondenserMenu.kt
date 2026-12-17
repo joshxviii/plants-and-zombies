@@ -5,7 +5,7 @@ import joshxviii.plantz.PazMenus
 import joshxviii.plantz.PlantCondenserData
 import joshxviii.plantz.block.PlantCondenserBlock
 import joshxviii.plantz.block.entity.PlantCondenserBlockEntity
-import joshxviii.plantz.block.entity.SunBatteryBlockEntity
+import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.item.SeedPacketItem
 import net.minecraft.core.component.DataComponents
@@ -121,7 +121,7 @@ class PlantCondenserMenu(
         access.execute { level, pos ->
             if (level !is ServerLevel) return@execute
             val cost = sunCost
-            if (!player.hasInfiniteMaterials() && !SunBatteryBlockEntity.consumeSun(level, pos, cost)) return@execute
+            if (!SolarPower.consumeSun(level, pos, cost)) return@execute
             for (i in 1..outerSlots) condenser.setItem(i, ItemStack.EMPTY)
             condenser.setItem(PlantCondenserBlockEntity.CENTER_SLOT, upgraded(centerStack))
             condenser.setChanged()

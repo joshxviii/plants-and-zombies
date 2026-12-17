@@ -1,6 +1,7 @@
 package joshxviii.plantz.block.entity
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.PlantCondenserData
 import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.inventory.PlantCondenserMenu
@@ -37,8 +38,8 @@ class PlantCondenserBlockEntity(
         override fun get(index: Int): Int {
             val level = level ?: return 0
             return when (index) {
-                SYNC_AVAILABLE_SUN -> SunBatteryBlockEntity.getSun(level, blockPos).coerceAtMost(Short.MAX_VALUE.toInt())
-                SYNC_BATTERY_COUNT -> SunBatteryBlockEntity.findAttachedSunBatteries(level, blockPos).size
+                SYNC_AVAILABLE_SUN -> SolarPower.getSun(level, blockPos).coerceAtMost(Short.MAX_VALUE.toInt())
+                SYNC_BATTERY_COUNT -> SolarPower.findBatteries(level, blockPos).size
                 else -> 0
             }
         }

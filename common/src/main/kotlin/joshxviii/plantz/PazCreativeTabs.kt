@@ -112,6 +112,7 @@ object PazCreativeTabs {
         output.accept(PazItems.BRAIN)
         output.accept(PazItems.SUN_BOTTLE)
         output.accept(PazItems.SUN_BATTERY)
+        output.accept(PazBlocks.SOLAR_TUBE)
         output.accept(PazItems.WATERING_CAN)
         output.accept(PazItems.GARDENING_GLOVE)
         output.accept(PazBlocks.PLANT_POT)

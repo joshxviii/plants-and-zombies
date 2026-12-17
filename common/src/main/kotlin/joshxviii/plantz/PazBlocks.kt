@@ -84,6 +84,14 @@ object PazBlocks {
         ::SunBatteryBlockEntity,
         SUN_BATTERY_BLOCK
     )
+    @JvmField val SOLAR_TUBE: Block = registerBlock(
+        "solar_tube",
+        BlockBehaviour.Properties.of()
+            .sound(SoundType.COPPER)
+            .strength(0.4F)
+            .noOcclusion(),
+        ::SolarTubeBlock
+    )
     @JvmField val PLANT_CONDENSER_BLOCK: Block = registerBlock(
         "plant_condenser",
         BlockBehaviour.Properties.of()

@@ -5,6 +5,7 @@
     "#minecraft:lightning_rods",
     "#minecraft:bars",
     "#minecraft:rails",
-    "#minecraft:chains"
+    "#minecraft:chains",
+    "plantz:solar_tube"
   ]
 }
