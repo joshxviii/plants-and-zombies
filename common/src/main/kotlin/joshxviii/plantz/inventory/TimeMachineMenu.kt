@@ -21,6 +21,7 @@ class TimeMachineMenu(
 
     companion object {
         const val BUTTON_ACTIVATE = 0
+        const val BUTTON_DEACTIVATE = 1
         const val SYNC_REMAINING_TICKS = 0
         const val SYNC_STORED_SUN = 1
         const val SYNC_CONNECTED = 2
@@ -38,12 +39,15 @@ class TimeMachineMenu(
     val isActive: Boolean get() = remainingTicks > 0
 
     val canActivate: Boolean
-        get() = !isActive && (inventory.player.hasInfiniteMaterials() || (isConnected && storedSun >= TimeMachineManager.ACTIVATION_SUN_COST))
+        get() = !isActive && isConnected && storedSun >= TimeMachineManager.ACTIVATION_SUN_COST
 
     override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
-        if (buttonId != BUTTON_ACTIVATE) return false
         val machine = player.level().getBlockEntity(blockPos) as? TimeMachineBlockEntity ?: return false
-        return machine.tryActivate(player)
+        return when (buttonId) {
+            BUTTON_ACTIVATE -> machine.tryActivate()
+            BUTTON_DEACTIVATE -> machine.tryDeactivate()
+            else -> false
+        }
     }
 
     override fun quickMoveStack(player: Player, slotIndex: Int): ItemStack = ItemStack.EMPTY

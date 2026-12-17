@@ -85,10 +85,9 @@ class TimeMachineBlockEntity(
         serverLevel.getTimeMachineManager().remove(this)
     }
 
-    fun tryActivate(player: Player): Boolean {
-        val level = level as? ServerLevel ?: return false
-        return level.getTimeMachineManager().activate(this, player.hasInfiniteMaterials())
-    }
+    fun tryActivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.activate(this) ?: false
+
+    fun tryDeactivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.deactivate(this) ?: false
 
     internal fun applySharedState(newState: TimeMachineState, charge: Int, facing: Direction, remaining: Int, sun: Int, connected: Boolean) {
         val level = level as? ServerLevel ?: return

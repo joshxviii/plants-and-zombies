@@ -121,7 +121,7 @@ class PlantCondenserMenu(
         access.execute { level, pos ->
             if (level !is ServerLevel) return@execute
             val cost = sunCost
-            if (!player.hasInfiniteMaterials() && !SolarPower.consumeSun(level, pos, cost)) return@execute
+            if (!SolarPower.consumeSun(level, pos, cost)) return@execute
             for (i in 1..outerSlots) condenser.setItem(i, ItemStack.EMPTY)
             condenser.setItem(PlantCondenserBlockEntity.CENTER_SLOT, upgraded(centerStack))
             condenser.setChanged()

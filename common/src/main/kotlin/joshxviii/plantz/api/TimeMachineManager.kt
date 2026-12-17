@@ -82,22 +82,30 @@ class TimeMachineManager private constructor(
 
     fun changed() = setDirty()
 
-    fun activate(machine: TimeMachineBlockEntity, freeOfCharge: Boolean): Boolean {
+    fun activate(machine: TimeMachineBlockEntity): Boolean {
         val server = (machine.level as? ServerLevel)?.server ?: return false
         val link = register(machine)
         if (link.isActive) return false
         val loaded = loadedMachines(server, link)
-        if (!freeOfCharge) {
-            val source = loaded.firstOrNull {
-                !PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) &&
-                    SolarPower.getSun(it.level!!, link.pos) >= ACTIVATION_SUN_COST
-            } ?: return false
-            if (!SolarPower.consumeSun(source.level!!, link.pos, ACTIVATION_SUN_COST)) return false
-        }
+        val source = loaded.firstOrNull {
+            !PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) &&
+                SolarPower.getSun(it.level!!, link.pos) >= ACTIVATION_SUN_COST
+        } ?: return false
+        if (!SolarPower.consumeSun(source.level!!, link.pos, ACTIVATION_SUN_COST)) return false
         link.remainingTicks = ACTIVE_DURATION_TICKS
         setDirty()
         scan(loaded, link)
         loaded.forEach { applyState(it, link) }
+        return true
+    }
+
+    fun deactivate(machine: TimeMachineBlockEntity): Boolean {
+        val server = (machine.level as? ServerLevel)?.server ?: return false
+        val link = register(machine)
+        if (!link.isActive) return false
+        link.remainingTicks = 0
+        setDirty()
+        loadedMachines(server, link).forEach { applyState(it, link) }
         return true
     }
 
