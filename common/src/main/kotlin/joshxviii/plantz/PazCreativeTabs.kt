@@ -167,6 +167,12 @@ object PazCreativeTabs {
         output.accept(PazBlocks.BRAINZ_ALLOY_FENCE)
         output.accept(PazBlocks.BRAINZ_ALLOY_DOOR)
         output.accept(PazBlocks.BRAINZ_ALLOY_TRAPDOOR)
+        output.accept(PazItems.SUN_BATTERY)
+        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
+            output.accept(PazBlocks.SOLAR_TUBE)
+            output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
+            output.accept(PazBlocks.TIME_MACHINE)
+        }
         output.accept(PazBlocks.GRAVESTONE)
         output.accept(PazBlocks.BLUE_GARDEN_GNOME)
         output.accept(PazBlocks.GREEN_GARDEN_GNOME)
@@ -174,12 +180,6 @@ object PazCreativeTabs {
         output.accept(PazBlocks.YELLOW_GARDEN_GNOME)
         output.accept(PazBlocks.GOLDEN_GARDEN_GNOME)
         output.accept(PazBlocks.LAWN_FLAMINGO)
-        output.accept(PazItems.SUN_BATTERY)
-        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
-            output.accept(PazBlocks.SOLAR_TUBE)
-            output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
-            output.accept(PazBlocks.TIME_MACHINE)
-        }
 
         // gnome
         if (PazConfig.SPLIT_ITEM_TABS && PazConfig.EXPERIMENTAL_FEATURES_ENABLED) output.accept(PazItems.GNOME_SPAWN_EGG)

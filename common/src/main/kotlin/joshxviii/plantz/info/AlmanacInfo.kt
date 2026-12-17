@@ -114,11 +114,10 @@ object AlmanacInfo {
             entry("almanac", "basics", { item(PazItems.ALMANAC) }) {
                 section("guide") {
                     heading("seed_packets")
-                    bullet(texture("tab_icon_plant", 14, 13), "seed_packets.adding")
+                    bullet(texture("tab_icon_plant", 14, 13), "seed_packets.about")
                     bullet(texture("details_button", 12, 10), "seed_packets.details")
-                    heading("bestiary")
-                    bullet(texture("tab_icon_zombie", 14, 13), "bestiary.about")
                     heading("info")
+                    bullet(texture("tab_icon_info", 14, 13), "info.about")
                     bullet(texture("info_lock", 11, 10), "info.locked")
                 }
             },
@@ -242,7 +241,6 @@ object AlmanacInfo {
             entry("raids", "zombies", { item(PazBlocks.PLANTZ_FLAG_BLOCK) }) {
                 section("find") {
                     heading("find")
-                    text("find_intro")
                     bullet(item(PazBlocks.BRAINZ_FLAG_BLOCK), "find_where")
                     bullet(item(PazBlocks.PLANTZ_FLAG_BLOCK), "find_craft")
                     recipe(

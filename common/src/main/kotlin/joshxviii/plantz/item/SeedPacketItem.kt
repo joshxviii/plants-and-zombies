@@ -146,7 +146,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
                 face == Direction.UP
             )?: return InteractionResult.FAIL
             entityData.loadInto(entity)
-            (entity as? Plant)?.applyAffinity(healToFull = true)
+            (entity as? Plant)?.applyAffinity(healToFull = !entityData.copyTagWithoutId().contains("Health"))
 
             if (entity is Plant) {
 
@@ -235,7 +235,7 @@ class SeedPacketItem(properties: Properties) : Item(properties) {
             ) ?: return false
 
             entityData.loadInto(entity)
-            (entity as? Plant)?.applyAffinity(healToFull = true)
+            (entity as? Plant)?.applyAffinity(healToFull = !entityData.copyTagWithoutId().contains("Health"))
 
             val plantPotCart = level.getEntitiesOfClass(PlantPotMinecart::class.java, AABB(spawnPos), EntitySelector.NO_SPECTATORS).firstOrNull()
             if (plantPotCart != null) plantPotCart.addPlant(entity)

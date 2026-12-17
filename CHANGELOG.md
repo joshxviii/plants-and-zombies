@@ -7,11 +7,18 @@
 - Added Lawn Mower **(Creative only for now)**
   - Mows tall grass and mobs in its path.
   - Can be activated with redstone to auto mow for 8 seconds.
+- Added Solar Tube
+  - Solar Tubes connect together and provides sun to Solar Powered blocks like the Time Machine or Plant Condenser.
+  - Must be connected to a Solar Battery.
+- Added Plant Condenser
+  - Used to upgrade seep packets.
+  - Needs to be connected to a Solar Battery or Solar Tube Network.
 
 # Changelog 1.5.3
 ### Changes / Additions
 - Added the Almanac
   - Crafted with 8 Sun and a Book.
+  - Provides information about game mechanics, and used as a collection book for Seed Packets.
 - Added "Plant Affinities"
   - Affinities are sets of values a plant has that determine how it's attributes change with each Tier.
   - Here is a list of each affinity and what it controls:

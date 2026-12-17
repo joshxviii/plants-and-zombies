@@ -62,5 +62,4 @@ data class AlmanacDataComponent(
 enum class AlmanacTab(val icon: Identifier) {
     INFO(pazResource("textures/gui/almanac/tab_icon_info.png")),
     SEED_PACKETS(pazResource("textures/gui/almanac/tab_icon_plant.png")),
-    ZOMBIES(pazResource("textures/gui/almanac/tab_icon_zombie.png")),
 }

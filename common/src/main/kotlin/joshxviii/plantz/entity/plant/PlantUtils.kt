@@ -265,7 +265,7 @@ fun Plant.pumpkinSeedInteraction(itemStack: ItemStack, cantAfford: Boolean, play
         level, EntityType.createDefaultStackConfig(level, itemStack, null), blockPosition(), EntitySpawnReason.SPAWN_ITEM_USE, true, true
     ) as? Plant ?: return PacketInteractionResult.FAIL
     seedData.loadInto(plant)
-    plant.applyAffinity(healToFull = true)
+    plant.applyAffinity(healToFull = !seedData.copyTagWithoutId().contains("Health"))
     plant.snapTo(x, y, z, yRot, xRot)
     plant.yHeadRot = yHeadRot
     plant.yBodyRot = yBodyRot

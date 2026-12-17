@@ -109,7 +109,6 @@ object PazItems {
         "sun_battery", ::SunBatteryItem,
         properties = Item.Properties()
             .stacksTo(1)
-            .rarity(Rarity.RARE)
             .component(PazComponents.STORED_SUN, StoredSun())
     )
     @JvmField
