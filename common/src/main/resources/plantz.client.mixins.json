@@ -5,6 +5,7 @@
   "client": [
     "AvatarRendererMixin",
     "BossHealthOverlayMixin",
+    "EntityRendererMixin",
     "ExampleClientMixin",
     "HudMixin",
     "HumanoidModelMixin",

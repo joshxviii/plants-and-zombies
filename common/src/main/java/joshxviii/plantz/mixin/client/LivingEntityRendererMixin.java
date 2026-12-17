@@ -4,7 +4,6 @@ import joshxviii.plantz.client.renderer.*;
 import joshxviii.plantz.platform.PazClientPlatform;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
-import joshxviii.plantz.item.RollerSkatesItem;
 import joshxviii.plantz.mixin.LivingEntityAccessor;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,7 +25,6 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static joshxviii.plantz.client.PazModels.*;
@@ -51,22 +49,7 @@ abstract public class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
     @Inject(method = "extractRenderState*", at = @At("TAIL"))
     private void checkForHypnoEffect(@Coerce Entity entity, @Coerce EntityRenderState entityRenderState, float v, CallbackInfo ci) {
-        boolean hasHypno = ((LivingEntityAccessor) entity).plantz$getHypnoId();
-        PazClientPlatform.setRenderData(entityRenderState, HAS_HYPNO_KEY, hasHypno);
-        boolean hasChill = ((LivingEntityAccessor) entity).plantz$getChillId();
-        PazClientPlatform.setRenderData(entityRenderState, HAS_CHILL_KEY, hasChill);
         boolean hasFrozen = ((LivingEntityAccessor) entity).plantz$getFrozenId();
-        PazClientPlatform.setRenderData(entityRenderState, HAS_FROZEN_KEY, hasFrozen);
-        boolean hasButter = ((LivingEntityAccessor) entity).plantz$getButterId();
-        PazClientPlatform.setRenderData(entityRenderState, HAS_BUTTER_KEY, hasButter);
-        Map<Integer, Integer> paintColors = ((LivingEntityAccessor) entity).plantz$getPaintedColors();
-        PazClientPlatform.setRenderData(entityRenderState, PAINT_COLORS_KEY, paintColors);
-
-        if (entity instanceof LivingEntity living && entityRenderState instanceof LivingEntityRenderState livingState) {
-            PlantHeadAttachmentRenderLayer.extractWornPlant(living, livingState, v, this.getModel());
-            PazClientPlatform.setRenderData(entityRenderState, IS_SKATING, RollerSkatesItem.Companion.isSkating(living));
-            PazClientPlatform.setRenderData(entityRenderState, IS_RAIL_GRINDING, RollerSkatesItem.Companion.isRailGrinding(living));
-        }
 
         if (entityRenderState instanceof LivingEntityRenderState state) {
             if (hasFrozen && plantz$hasPreviousState) {
