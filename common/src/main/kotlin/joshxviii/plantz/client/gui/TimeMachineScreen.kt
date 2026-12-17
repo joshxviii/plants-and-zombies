@@ -38,11 +38,11 @@ class TimeMachineScreen(
         val BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/activate_button_disabled.png")
         val DEACTIVATE_BUTTON: Identifier = pazResource("textures/gui/time_machine/deactivate_button.png")
 
-        private const val BUTTON_X = 36
-        private const val BUTTON_Y = 34
+        private const val BUTTON_X = 40
+        private const val BUTTON_Y = 40
         private const val BUTTON_SIZE = 20
-        private const val COST_X = 62
-        private const val COST_Y = 36
+        private const val COST_X = 42
+        private const val COST_Y = 75
         private const val DISPLAY_X = 119
         private const val DISPLAY_Y = 20
         private const val TEXT_COLOR = 0xFFFFFFFF.toInt()
