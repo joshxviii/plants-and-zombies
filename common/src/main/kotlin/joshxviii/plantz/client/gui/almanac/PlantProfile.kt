@@ -6,7 +6,7 @@ import joshxviii.plantz.api.PlantAffinityManager
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
-import joshxviii.plantz.gui.NameLabel
+import joshxviii.plantz.client.gui.NameLabel
 import joshxviii.plantz.client.gui.SpiderChart
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
@@ -61,9 +61,9 @@ object PlantProfile {
     private const val AFFINITY_CHART_MIN = -0.8
     private const val AFFINITY_CHART_MAX = 3.0
     private const val AFFINITY_HEADER_HEIGHT = 0
-    private val AFFINITY_BASE_FILL = 0x66808080
-    private val AFFINITY_BASE_LINE = 0xFF6B6B6B.toInt()
-    private val AFFINITY_TIER_FILL = 0x662E7D32
+    private const val AFFINITY_BASE_FILL = 0x66808080
+    private const val AFFINITY_BASE_LINE = 0xFF6B6B6B.toInt()
+    private const val AFFINITY_TIER_FILL = 0x662E7D32
     private val AFFINITY_CHART = SpiderChart(
         axes = PlantAffinity.Stat.entries.map { SpiderChart.Axis(STAT_ICONS.getValue(it)) },
         radius = AFFINITY_CHART_RADIUS,
@@ -107,6 +107,9 @@ object PlantProfile {
     private const val NAMEPLATE_HEIGHT = 10
     private val NAMEPLATE = pazResource("textures/gui/almanac/info_box_name.png")
     private const val NAME_LABEL_WIDTH = NAMEPLATE_WIDTH - 6
+    private const val ARROW_WIDTH = 5
+    private const val ARROW_HEIGHT = 6
+    private val TIER_ARROW = pazResource("textures/gui/plant_condenser/arrow.png")
     private val NAME_LABEL = NameLabel(NameLabel.Plate(NAMEPLATE, NAMEPLATE_WIDTH, NAMEPLATE_HEIGHT))
     private val DETAIL_NAME_LABEL = NameLabel()
 
@@ -161,7 +164,7 @@ object PlantProfile {
             //graphics.blit(RenderPipelines.GUI_TEXTURED, MODEL_BOX, left + 2, y + 11, 0f, 0f, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT, MODEL_BOX_WIDTH, MODEL_BOX_HEIGHT)
             renderEntity(graphics, entity, itemStack, left, y + 10, left + MODEL_BOX_WIDTH, y + 12 + MODEL_BOX_HEIGHT, known, -90f)
             val nameLeft = left + MODEL_BOX_WIDTH
-            val tierTitle = (entity as? Plant)?.takeIf { known }?.tier?.shortName
+            val tierTitle = (entity as? Plant)?.takeIf { known }?.tier
             DETAIL_NAME_LABEL.extract(graphics, font, if (known) type.description else Component.literal("???"), tierTitle, nameLeft, y + NAME_Y, x + width - 9 - nameLeft)
             if (!known) blitUnknown(graphics, left + 22, y + 40, 0.45f)
             renderDetails(graphics, entity, itemStack, known, x+4, y, width, height, mouseX, mouseY)
@@ -246,10 +249,19 @@ object PlantProfile {
     fun extractTierPreview(graphics: GuiGraphicsExtractor, type: EntityType<*>, tier: PlantTier, x: Int, y: Int, width: Int, mouseX: Int, mouseY: Int) {
         val access = mc.level?.registryAccess() ?: return
         val affinity = PlantAffinityManager.get(access, type)
-        val title = type.description.copy().append(" ").append(
-            if (tier.isMax) tier.shortName else Component.empty().append(tier.shortName).append(Component.literal(" > ").withStyle(ChatFormatting.DARK_GRAY)).append(tier.next().shortName)
-        )
-        DETAIL_NAME_LABEL.extract(graphics, font, title, null, x, y, width)
+        val name = type.description
+        val nameWidth = font.width(name) + 3
+        val arrowWidth = ARROW_WIDTH + 4
+        val iconsWidth = NameLabel.TIER_ICON_WIDTH + if (tier.isMax) 0 else arrowWidth + NameLabel.TIER_ICON_WIDTH
+        val startX = x + (width - nameWidth - iconsWidth) / 2
+        DETAIL_NAME_LABEL.extract(graphics, font, name, null, startX, y, font.width(name))
+        var iconX = startX + nameWidth
+        NameLabel.tierIcon(graphics, tier, iconX, y)
+        if (!tier.isMax) {
+            iconX += NameLabel.TIER_ICON_WIDTH
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TIER_ARROW, iconX + 2, y + (NameLabel.TIER_ICON_HEIGHT - ARROW_HEIGHT) / 2, 0f, 0f, ARROW_WIDTH, ARROW_HEIGHT, ARROW_WIDTH, ARROW_HEIGHT)
+            NameLabel.tierIcon(graphics, tier.next(), iconX + arrowWidth, y)
+        }
 
         val stats = PlantAffinity.Stat.entries
         fun values(at: PlantTier) = stats.map { chartValue(affinity[it] * (at.value + 1)) }
@@ -289,7 +301,7 @@ object PlantProfile {
         val centerX = x + (width/2) + 48
         val known = itemStack != null && !itemStack.isEmpty
         val name = if (entity == null || !known) Component.literal("???") else type?.description ?: Component.empty()
-        NAME_LABEL.extract(graphics, font, name, if (known && entity is Plant) entity.tier.shortName else null, centerX - NAME_LABEL_WIDTH / 2, y + NAME_Y, NAME_LABEL_WIDTH)
+        NAME_LABEL.extract(graphics, font, name, if (known && entity is Plant) entity.tier else null, centerX - NAME_LABEL_WIDTH / 2, y + NAME_Y, NAME_LABEL_WIDTH)
 
         graphics.blit(RenderPipelines.GUI_TEXTURED, AFFINITY_BOX, centerX - (AFFINITY_BOX_WIDTH/2) - 1, y + DESCRIPTION_TOP - 2, 0f, 0f, AFFINITY_BOX_WIDTH, AFFINITY_BOX_HEIGHT, AFFINITY_BOX_WIDTH, AFFINITY_BOX_HEIGHT)
 

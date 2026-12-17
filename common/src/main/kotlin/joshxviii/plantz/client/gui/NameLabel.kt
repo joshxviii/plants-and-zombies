@@ -1,5 +1,7 @@
-package joshxviii.plantz.gui
+package joshxviii.plantz.client.gui
 
+import joshxviii.plantz.entity.plant.PlantTier
+import joshxviii.plantz.pazResource
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.RenderPipelines
@@ -12,7 +14,7 @@ class NameLabel(
 ) {
     class Plate(val texture: Identifier, val width: Int, val height: Int)
 
-    fun extract(graphics: GuiGraphicsExtractor, font: Font, name: Component, subtitle: Component?, x: Int, y: Int, areaWidth: Int) {
+    fun extract(graphics: GuiGraphicsExtractor, font: Font, name: Component, tier: PlantTier?, x: Int, y: Int, areaWidth: Int) {
         plate?.let {
             graphics.blit(RenderPipelines.GUI_TEXTURED, it.texture, x + (areaWidth - it.width) / 2, y - 1, 0f, 0f, it.width, it.height, it.width, it.height)
         }
@@ -24,12 +26,7 @@ class NameLabel(
         graphics.text(font, name.visualOrderText, textX, y, color, false)
         graphics.disableScissor()
 
-        if (subtitle != null) {
-            val subtitleY = y + SUBTITLE_OFFSET
-            graphics.enableScissor(x, subtitleY, x + areaWidth, subtitleY + font.lineHeight)
-            graphics.text(font, subtitle.visualOrderText, x, subtitleY, color, true)
-            graphics.disableScissor()
-        }
+        if (tier != null) tierIcon(graphics, tier, x, y + SUBTITLE_OFFSET)
     }
 
     private fun scrollOffset(overflow: Int): Int {
@@ -45,8 +42,16 @@ class NameLabel(
     }
 
     companion object {
+        const val TIER_ICON_WIDTH = 15
+        const val TIER_ICON_HEIGHT = 9
+        private val TIER_ICONS = PlantTier.entries.associateWith { pazResource("textures/gui/almanac/tier_${it.value + 1}.png") }
+
+        fun tierIcon(graphics: GuiGraphicsExtractor, tier: PlantTier, x: Int, y: Int) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TIER_ICONS.getValue(tier), x, y, 0f, 0f, TIER_ICON_WIDTH, TIER_ICON_HEIGHT, TIER_ICON_WIDTH, TIER_ICON_HEIGHT)
+        }
+
         private const val HOLD_MS = 1000.0
         private const val SCROLL_PX_PER_MS = 0.02
-        private const val SUBTITLE_OFFSET = 11
+        private const val SUBTITLE_OFFSET = 10
     }
 }

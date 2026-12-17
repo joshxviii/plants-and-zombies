@@ -106,7 +106,7 @@ class AlmanacMainScreen(
         )
         detailsButton = addRenderableWidget(
             PazButton(
-                leftPos + BACKGROUND_WIDTH - DETAILS_BUTTON_WIDTH - 9, topPos + 23,
+                leftPos + BACKGROUND_WIDTH - DETAILS_BUTTON_WIDTH - 9, topPos + 24,
                 DETAILS_BUTTON_WIDTH, DETAILS_BUTTON_HEIGHT,
                 { menu.detailedView = !menu.detailedView; PlantProfile.scroll = 0f }, DETAILS_BUTTON, DETAILS_BUTTON_HOVER
             )
