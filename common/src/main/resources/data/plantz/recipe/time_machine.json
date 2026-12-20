@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "@": [
+      "minecraft:tinted_glass"
+    ],
+    "#": [
+      "plantz:solar_tube"
+    ],
+    "+": [
+      "minecraft:clock"
+    ],
+    "*": [
+      "plantz:brainzium"
+    ],
+    "-": [
+      "minecraft:netherite_ignot"
+    ],
+    "=": [
+      "plantz:reinforced_brainz_alloy_block"
+    ]
+  },
+  "pattern": [
+    "#@#",
+    "*+*",
+    "=-="
+  ],
+  "result": {
+    "count": 1,
+    "id": "plantz:time_machine"
+  }
+}

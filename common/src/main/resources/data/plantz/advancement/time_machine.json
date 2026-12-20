@@ -12,7 +12,7 @@
     "frame": "challenge",
     "hidden": true
   },
-  "parent": "plantz:solar_power",
+  "parent": "plantz:plant_condenser",
   "criteria": {
     "has_time_machine": {
       "trigger": "minecraft:inventory_changed",

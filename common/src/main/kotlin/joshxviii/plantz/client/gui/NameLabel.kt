@@ -14,7 +14,7 @@ class NameLabel(
 ) {
     class Plate(val texture: Identifier, val width: Int, val height: Int)
 
-    fun extract(graphics: GuiGraphicsExtractor, font: Font, name: Component, tier: PlantTier?, x: Int, y: Int, areaWidth: Int) {
+    fun extract(graphics: GuiGraphicsExtractor, font: Font, name: Component, tier: PlantTier?, x: Int, y: Int, areaWidth: Int, mouseX: Int, mouseY: Int) {
         plate?.let {
             graphics.blit(RenderPipelines.GUI_TEXTURED, it.texture, x + (areaWidth - it.width) / 2, y - 1, 0f, 0f, it.width, it.height, it.width, it.height)
         }
@@ -26,7 +26,7 @@ class NameLabel(
         graphics.text(font, name.visualOrderText, textX, y, color, false)
         graphics.disableScissor()
 
-        if (tier != null) tierIcon(graphics, tier, x, y + SUBTITLE_OFFSET)
+        if (tier != null) tierIcon(graphics, font, tier, x, y + SUBTITLE_OFFSET, mouseX, mouseY)
     }
 
     private fun scrollOffset(overflow: Int): Int {
@@ -46,8 +46,10 @@ class NameLabel(
         const val TIER_ICON_HEIGHT = 9
         private val TIER_ICONS = PlantTier.entries.associateWith { pazResource("textures/gui/almanac/tier_${it.value + 1}.png") }
 
-        fun tierIcon(graphics: GuiGraphicsExtractor, tier: PlantTier, x: Int, y: Int) {
+        fun tierIcon(graphics: GuiGraphicsExtractor, font: Font, tier: PlantTier, x: Int, y: Int, mouseX: Int, mouseY: Int) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, TIER_ICONS.getValue(tier), x, y, 0f, 0f, TIER_ICON_WIDTH, TIER_ICON_HEIGHT, TIER_ICON_WIDTH, TIER_ICON_HEIGHT)
+            if (mouseX in x until x + TIER_ICON_WIDTH && mouseY in y until y + TIER_ICON_HEIGHT)
+                graphics.setComponentTooltipForNextFrame(font, listOf(tier.displayName), mouseX, mouseY)
         }
 
         private const val HOLD_MS = 1000.0

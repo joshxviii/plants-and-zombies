@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:plant_condenser"
+    },
+    "title": {
+      "translate": "advancements.plantz.use_plant_condenser"
+    },
+    "description": {
+      "translate": "advancements.plantz.use_plant_condenser.description"
+    }
+  },
+  "parent": "plantz:root",
+  "criteria": {
+    "use_plant_condenser": {
+
+    }
+  },
+  "sends_telemetry_event": false
+}

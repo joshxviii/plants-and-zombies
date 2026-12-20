@@ -146,7 +146,7 @@ object PlantProfile {
 
     fun extractDiscovered(graphics: GuiGraphicsExtractor, x: Int, y: Int, width: Int, discovered: Int, total: Int) {
         val centerX = x + (width/2) + 48
-        DISCOVERED_LABEL.extract(graphics, font, Component.translatable("gui.plantz.almanac.seed_packets.discovered", discovered, total), null, centerX - DISCOVERED_WIDTH / 2, y + DISCOVERED_Y, DISCOVERED_WIDTH)
+        DISCOVERED_LABEL.extract(graphics, font, Component.translatable("gui.plantz.almanac.seed_packets.discovered", discovered, total), null, centerX - DISCOVERED_WIDTH / 2, y + DISCOVERED_Y, DISCOVERED_WIDTH, -1, -1)
     }
 
     fun extractProfile(graphics: GuiGraphicsExtractor, type: EntityType<*>, itemStack: ItemStack?, x: Int, y: Int, width: Int, height: Int, detailedView: Boolean, mouseX: Int, mouseY: Int) {
@@ -165,7 +165,7 @@ object PlantProfile {
             renderEntity(graphics, entity, itemStack, left, y + 10, left + MODEL_BOX_WIDTH, y + 12 + MODEL_BOX_HEIGHT, known, -90f)
             val nameLeft = left + MODEL_BOX_WIDTH
             val tierTitle = (entity as? Plant)?.takeIf { known }?.tier
-            DETAIL_NAME_LABEL.extract(graphics, font, if (known) type.description else Component.literal("???"), tierTitle, nameLeft, y + NAME_Y, x + width - 9 - nameLeft)
+            DETAIL_NAME_LABEL.extract(graphics, font, if (known) type.description else Component.literal("???"), tierTitle, nameLeft, y + NAME_Y, x + width - 9 - nameLeft, mouseX, mouseY)
             if (!known) blitUnknown(graphics, left + 22, y + 40, 0.45f)
             renderDetails(graphics, entity, itemStack, known, x+4, y, width, height, mouseX, mouseY)
         }
@@ -254,13 +254,13 @@ object PlantProfile {
         val arrowWidth = ARROW_WIDTH + 4
         val iconsWidth = NameLabel.TIER_ICON_WIDTH + if (tier.isMax) 0 else arrowWidth + NameLabel.TIER_ICON_WIDTH
         val startX = x + (width - nameWidth - iconsWidth) / 2
-        DETAIL_NAME_LABEL.extract(graphics, font, name, null, startX, y, font.width(name))
+        DETAIL_NAME_LABEL.extract(graphics, font, name, null, startX, y, font.width(name), mouseX, mouseY)
         var iconX = startX + nameWidth
-        NameLabel.tierIcon(graphics, tier, iconX, y)
+        NameLabel.tierIcon(graphics, font, tier, iconX, y, mouseX, mouseY)
         if (!tier.isMax) {
             iconX += NameLabel.TIER_ICON_WIDTH
             graphics.blit(RenderPipelines.GUI_TEXTURED, TIER_ARROW, iconX + 2, y + (NameLabel.TIER_ICON_HEIGHT - ARROW_HEIGHT) / 2, 0f, 0f, ARROW_WIDTH, ARROW_HEIGHT, ARROW_WIDTH, ARROW_HEIGHT)
-            NameLabel.tierIcon(graphics, tier.next(), iconX + arrowWidth, y)
+            NameLabel.tierIcon(graphics, font, tier.next(), iconX + arrowWidth, y, mouseX, mouseY)
         }
 
         val stats = PlantAffinity.Stat.entries
@@ -301,7 +301,7 @@ object PlantProfile {
         val centerX = x + (width/2) + 48
         val known = itemStack != null && !itemStack.isEmpty
         val name = if (entity == null || !known) Component.literal("???") else type?.description ?: Component.empty()
-        NAME_LABEL.extract(graphics, font, name, if (known && entity is Plant) entity.tier else null, centerX - NAME_LABEL_WIDTH / 2, y + NAME_Y, NAME_LABEL_WIDTH)
+        NAME_LABEL.extract(graphics, font, name, if (known && entity is Plant) entity.tier else null, centerX - NAME_LABEL_WIDTH / 2, y + NAME_Y, NAME_LABEL_WIDTH, mouseX, mouseY)
 
         graphics.blit(RenderPipelines.GUI_TEXTURED, AFFINITY_BOX, centerX - (AFFINITY_BOX_WIDTH/2) - 1, y + DESCRIPTION_TOP - 2, 0f, 0f, AFFINITY_BOX_WIDTH, AFFINITY_BOX_HEIGHT, AFFINITY_BOX_WIDTH, AFFINITY_BOX_HEIGHT)
 

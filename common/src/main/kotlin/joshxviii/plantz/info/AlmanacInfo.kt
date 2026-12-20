@@ -13,6 +13,7 @@ import joshxviii.plantz.client.gui.bold
 import joshxviii.plantz.item.RewardLetterItem
 import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
+import joshxviii.plantz.percentFormat
 import joshxviii.plantz.raid.CompletedWave
 import joshxviii.plantz.raid.WaveType
 import joshxviii.plantz.raid.ZombieRaid
@@ -232,7 +233,7 @@ object AlmanacInfo {
                 }
                 section("loot", unlock = "obtain_brain", title = "loot") {
                     heading("loot")
-                    bullet(item(PazItems.BRAIN), "brains", PazConfig.BRAIN_DROP_CHANCE)
+                    bullet(item(PazItems.BRAIN), "brains", PazConfig.BRAIN_DROP_CHANCE.percentFormat())
                     bullet(seed(PazEntities.SUNFLOWER), "seeds")
                     text("special_items")
                     icons(item(PazItems.DUCKY_TUBE), item(PazItems.FOOTBALL_HELMET), item(PazItems.DYE_BLASTER))

@@ -278,6 +278,7 @@ fun clampYRot(yaw: Float, flip: Boolean = false): Float = Direction.fromYRot(yaw
 
 fun String.capitalize() = replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 
+fun Double.percentFormat(): String = "%.0f%%".format(this * 100)
 fun Float.percentFormat(): String = "%.0f%%".format(this * 100)
 
 fun Int.tickTimeFormat(): String = "%02d:%02d".format(

@@ -168,7 +168,7 @@ object PazCreativeTabs {
         output.accept(PazBlocks.BRAINZ_ALLOY_DOOR)
         output.accept(PazBlocks.BRAINZ_ALLOY_TRAPDOOR)
         output.accept(PazItems.SUN_BATTERY)
-        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
+        if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED || true) {
             output.accept(PazBlocks.SOLAR_TUBE)
             output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
