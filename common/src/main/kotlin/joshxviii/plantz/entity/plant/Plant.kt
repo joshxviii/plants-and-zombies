@@ -79,6 +79,7 @@ import org.slf4j.LoggerFactory
 import java.util.*
 import kotlin.jvm.optionals.getOrElse
 import kotlin.jvm.optionals.getOrNull
+import kotlin.math.ceil
 
 /**
  * Base class for all the other plant entities.
@@ -522,8 +523,7 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
         if (source.`is`(PazTags.DamageTypes.IGNORED_BY_PLANTS)) return false
         if (source.directEntity != owner) source.entity?.let { if (hasSameOwner(it)) return false }
         if ( attachedEntity.let { it!=null && source.entity?.`is`(it)==true } ) return false
-        val potProtection: Boolean = hasPlantPotProtection() && source.entity is Enemy
-        val newDamage = damage * if (potProtection) PazConfig.PLANT_POT_DAMAGE_REDUCTION.toFloat() else 1f
+        val newDamage = ceil(damage * if (hasPlantPotProtection()) PazConfig.PLANT_POT_DAMAGE_REDUCTION.toFloat() else 1f)
         if (newDamage <= 0) return false
         return super.hurtServer(
             level,

@@ -3,6 +3,7 @@
   "values": [
     "minecraft:dispenser",
     "plantz:time_machine",
-    "plantz:plant_condenser"
+    "plantz:plant_condenser",
+    "plantz:solar_converter"
   ]
 }
