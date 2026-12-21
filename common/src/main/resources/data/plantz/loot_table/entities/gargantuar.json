@@ -6,18 +6,18 @@
       "bonus_rolls": 0,
       "entries": [
         {
+          "name": "plantz:brain",
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
-                "max": 5
+                "max": 6
               }
             }
-          ],
-          "name": "plantz:brain"
+          ]
         }
       ]
     }

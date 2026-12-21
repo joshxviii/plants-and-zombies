@@ -54,7 +54,7 @@ processResources {
 }
 
 jar {
-	archiveClassifier = 'dev'
+	enabled = false
 }
 
 shadowJar {

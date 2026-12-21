@@ -8,11 +8,9 @@
     },
     "description": {
       "translate": "advancements.plantz.obtain_gardening_glove.description"
-    },
-    "show_toast": false,
-    "announce_to_chat": false
+    }
   },
-  "parent": "",
+  "parent": "plantz:grow_plant_seeds",
   "criteria": {
     "has_glove": {
       "trigger": "minecraft:inventory_changed",

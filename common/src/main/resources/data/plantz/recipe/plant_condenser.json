@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "@": [
+      "minecraft:glass"
+    ],
+    "#": [
+      "plantz:brainz_alloy"
+    ],
+    "*": [
+      "plantz:solar_tube"
+    ],
+    "-": [
+      "minecraft:iron_ingot"
+    ],
+    "=": [
+      "plantz:reinforced_brainz_alloy_block"
+    ],
+    "+": [
+      "plantz:brainzium"
+    ]
+  },
+  "pattern": [
+    "#@#",
+    "*=*",
+    "-+-"
+  ],
+  "result": {
+    "count": 1,
+    "id": "plantz:plant_condenser"
+  }
+}

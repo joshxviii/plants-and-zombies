@@ -52,6 +52,9 @@ object PazCriteria {
     @JvmField
     val ALMANAC_MAX_TIER = registerCriteria("almanac_max_tier", SimpleCriterionTrigger(SimpleCheckCriteria.CODEC))
 
+    @JvmField
+    val USE_PLANT_CONDENSER = registerCriteria("use_plant_condenser", SimpleCriterionTrigger(TierCriteria.CODEC))
+
     fun <T, E : SimpleCriterionCondition<T>> registerCriteria(
         name: String,
         trigger: SimpleCriterionTrigger<T, E>

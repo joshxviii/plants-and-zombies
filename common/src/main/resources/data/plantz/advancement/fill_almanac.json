@@ -3,7 +3,7 @@
     "icon": {
       "id": "plantz:seed_packet",
       "components": {
-        "minecraft:entity_data": "{id:\"plantz:sunflower\",tier:1}"
+        "minecraft:entity_data": "{id:\"plantz:sunflower\"}"
       }
     },
     "title": {

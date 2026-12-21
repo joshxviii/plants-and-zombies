@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "plantz:sun_battery"
+    },
+    "title": {
+      "translate": "advancements.plantz.obtain_sun_battery"
+    },
+    "description": {
+      "translate": "advancements.plantz.obtain_sun_battery.description"
+    }
+  },
+  "parent": "plantz:obtain_brainz_alloy",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "plantz:sun_battery"
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

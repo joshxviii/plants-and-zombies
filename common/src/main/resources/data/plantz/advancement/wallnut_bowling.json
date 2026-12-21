@@ -1,7 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "plantz:gardening_glove"
+      "id": "plantz:gardening_glove",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:wallnut\"}"
+      }
     },
     "title": {
       "translate": "advancements.plantz.wallnut_bowling"
@@ -10,7 +13,7 @@
       "translate": "advancements.plantz.wallnut_bowling.description"
     }
   },
-  "parent": "plantz:plant_pot_minecart",
+  "parent": "plantz:obtain_gardening_glove",
   "criteria": {
     "bowl": {
       "conditions": {
