@@ -1,6 +1,7 @@
 package joshxviii.plantz.inventory
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.PazCriteria
 import joshxviii.plantz.PazMenus
 import joshxviii.plantz.PlantCondenserData
 import joshxviii.plantz.block.PlantCondenserBlock
@@ -10,6 +11,7 @@ import joshxviii.plantz.entity.plant.PlantTier
 import joshxviii.plantz.item.SeedPacketItem
 import net.minecraft.core.component.DataComponents
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
@@ -125,7 +127,9 @@ class PlantCondenserMenu(
             val cost = sunCost
             if (!SolarPower.consumeSun(level, pos, cost)) return@execute
             for (i in 1..outerSlots) condenser.setItem(i, ItemStack.EMPTY)
-            condenser.setItem(PlantCondenserBlockEntity.CENTER_SLOT, upgraded(centerStack))
+            val result = upgraded(centerStack)
+            condenser.setItem(PlantCondenserBlockEntity.CENTER_SLOT, result)
+            (player as? ServerPlayer)?.let { PazCriteria.USE_PLANT_CONDENSER.trigger(it, PlantTier.tierOf(result)) }
             condenser.setChanged()
             PlantCondenserBlock.pulse(level, pos)
             level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.6f, 1.6f)

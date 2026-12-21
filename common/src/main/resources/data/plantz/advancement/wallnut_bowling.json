@@ -1,7 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "plantz:gardening_glove"
+      "id": "plantz:gardening_glove",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:wallnut\"}"
+      }
     },
     "title": {
       "translate": "advancements.plantz.wallnut_bowling"

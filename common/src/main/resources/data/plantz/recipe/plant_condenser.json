@@ -16,15 +16,18 @@
     ],
     "=": [
       "plantz:reinforced_brainz_alloy_block"
+    ],
+    "+": [
+      "plantz:brainzium"
     ]
   },
   "pattern": [
     "#@#",
     "*=*",
-    "---"
+    "-+-"
   ],
   "result": {
     "count": 1,
-    "id": "plantz:time_machine"
+    "id": "plantz:plant_condenser"
   }
 }

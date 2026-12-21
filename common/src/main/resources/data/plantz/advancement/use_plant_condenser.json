@@ -1,7 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "plantz:plant_condenser"
+      "id": "plantz:seed_packet",
+      "components": {
+        "minecraft:entity_data": "{id:\"plantz:wallnut\",tier:2}"
+      }
     },
     "title": {
       "translate": "advancements.plantz.use_plant_condenser"
@@ -10,10 +13,13 @@
       "translate": "advancements.plantz.use_plant_condenser.description"
     }
   },
-  "parent": "plantz:root",
+  "parent": "plantz:obtain_plant_condenser",
   "criteria": {
     "use_plant_condenser": {
-
+      "trigger": "plantz:use_plant_condenser",
+      "conditions": {
+        "tier": "tier_2"
+      }
     }
   },
   "sends_telemetry_event": false

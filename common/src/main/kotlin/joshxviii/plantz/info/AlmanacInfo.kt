@@ -4,7 +4,10 @@ import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazEntities
 import joshxviii.plantz.PazItems
+import joshxviii.plantz.api.TimeMachineManager
+import joshxviii.plantz.block.SolarTubeBlock
 import joshxviii.plantz.block.entity.FlagBlockEntity
+import joshxviii.plantz.block.entity.PlantCondenserBlockEntity
 import joshxviii.plantz.entity.plant.Plant
 import joshxviii.plantz.entity.plant.PlantAffinity
 import joshxviii.plantz.entity.plant.PlantTier
@@ -89,7 +92,7 @@ class InfoScope(private val entryId: String) {
         blocks += InfoBlock.Bullet(icon, Component.literal("$number. ").append(label(key, *args)))
     }
     fun tip(key: String, vararg args: Any) { blocks += InfoBlock.Tip(label(key, *args)) }
-    fun recipe(output: ItemStack, vararg inputs: ItemStack) { blocks += InfoBlock.Recipe(inputs.toList(), output) }
+    fun recipe(id: String) { RecipeReader.read(id).let { blocks += InfoBlock.Recipe(it.inputs, it.output) } }
     fun icons(vararg icons: InfoIcon) { blocks += InfoBlock.Icons(icons.toList()) }
     fun rows(vararg rows: InfoBlock.Row) { blocks += InfoBlock.Rows(rows.toList()) }
     fun flow(from: InfoIcon, to: InfoIcon, note: String, condition: String? = null) {
@@ -155,7 +158,7 @@ object AlmanacInfo {
                 section("pot") {
                     heading("pot")
                     bullet(item(PazBlocks.PLANT_POT), "pot_how", percent(PazConfig.server.plantPotDamageReduction))
-                    recipe(stack(PazBlocks.PLANT_POT), stack(Items.BRICK, 3), stack(Items.DIRT), stack(PazItems.SUN))
+                    recipe("plant_pot")
                 }
             },
             entry("growing", "plants", { item(PazBlocks.ZEN_PLANT_POT) }) {
@@ -180,10 +183,7 @@ object AlmanacInfo {
                 }
                 section("pot") {
                     heading("pot")
-                    recipe(
-                        stack(PazBlocks.ZEN_PLANT_POT),
-                        stack(PazBlocks.PLANT_POT), stack(Items.BAMBOO_SLAB), stack(Items.BAMBOO, 2),
-                    )
+                    recipe("zen_plant_pot")
                     text("pot_bonus", percent(PazConfig.server.zenPotTimeReduction))
                 }
                 section("rewards") {
@@ -244,10 +244,7 @@ object AlmanacInfo {
                     heading("find")
                     bullet(item(PazBlocks.BRAINZ_FLAG_BLOCK), "find_where")
                     bullet(item(PazBlocks.PLANTZ_FLAG_BLOCK), "find_craft")
-                    recipe(
-                        stack(PazBlocks.PLANTZ_FLAG_BLOCK),
-                        stack(PazBlocks.BRAINZ_FLAG_BLOCK), stack(PazItems.SUN, 8),
-                    )
+                    recipe("plantz_flag")
                 }
                 section("start", unlock = "craft_plant_flag", title = "start") {
                     heading("start")
@@ -312,10 +309,7 @@ object AlmanacInfo {
             entry("mail", "items", { item(PazBlocks.MAILBOX) }) {
                 section("send") {
                     heading("send")
-                    recipe(
-                        stack(PazBlocks.MAILBOX),
-                        stack(Items.IRON_INGOT, 4), stack(Items.IRON_TRAPDOOR), stack(PazItems.NEWSPAPER),
-                    )
+                    recipe("mailbox/mailbox")
                     bullet(item(PazBlocks.MAILBOX), "address")
                     bullet(item(Items.COMPASS), "range")
                 }
@@ -328,19 +322,12 @@ object AlmanacInfo {
             entry("tech", "items", { item(PazItems.BRAINZ_ALLOY) }, unlock = "brainz_alloy") {
                 section("alloy") {
                     heading("alloy")
-                    recipe(
-                        stack(PazItems.BRAINZ_ALLOY, 2),
-                        stack(PazItems.BRAIN), stack(Items.GOLD_INGOT), stack(Items.COPPER_INGOT), stack(Items.IRON_INGOT),
-                    )
+                    recipe("brainz_alloy")
                     text("alloy_use")
                 }
                 section("battery") {
                     heading("battery")
-                    recipe(
-                        stack(PazItems.SUN_BATTERY),
-                        stack(PazItems.BRAINZ_ALLOY, 4), stack(Items.DAYLIGHT_DETECTOR),
-                        stack(Items.GLASS, 2), stack(PazBlocks.REINFORCED_BRAINZ_ALLOY_BLOCK),
-                    )
+                    recipe("sun_battery")
                     text("battery_use")
                 }
             },
@@ -378,9 +365,6 @@ object AlmanacInfo {
 
     private fun entry(id: String, group: String, icon: () -> InfoIcon, unlock: String? = null, build: EntryBuilder.() -> Unit): InfoEntry =
         InfoEntry(id, group, unlock?.let(::pazResource), icon, EntryBuilder(id).apply(build).sections)
-
-    private fun stack(item: Item, count: Int = 1) = ItemStack(item, count)
-    private fun stack(block: Block, count: Int = 1) = ItemStack(block.asItem(), count)
 
     private fun item(item: Item) = InfoIcon.OfItem(ItemStack(item))
     private fun item(block: Block) = InfoIcon.OfItem(ItemStack(block.asItem()))
