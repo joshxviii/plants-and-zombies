@@ -18,7 +18,7 @@
     "use_plant_condenser": {
       "trigger": "plantz:use_plant_condenser",
       "conditions": {
-        "tier": "tier_2"
+        "tier": "tier_3"
       }
     }
   },

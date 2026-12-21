@@ -10,7 +10,7 @@
       "translate": "advancements.plantz.obtain_gardening_glove.description"
     }
   },
-  "parent": "plantz:root",
+  "parent": "plantz:grow_plant_seeds",
   "criteria": {
     "has_glove": {
       "trigger": "minecraft:inventory_changed",

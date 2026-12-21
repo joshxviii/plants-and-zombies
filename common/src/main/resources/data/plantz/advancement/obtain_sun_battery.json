@@ -10,7 +10,7 @@
       "translate": "advancements.plantz.obtain_sun_battery.description"
     }
   },
-  "parent": "plantz:brainz_alloy",
+  "parent": "plantz:obtain_brainz_alloy",
   "criteria": {
     "has_item": {
       "trigger": "minecraft:inventory_changed",

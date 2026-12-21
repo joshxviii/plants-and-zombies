@@ -319,16 +319,37 @@ object AlmanacInfo {
                     bullet(item(Items.REDSTONE), "box_redstone")
                 }
             },
-            entry("tech", "items", { item(PazItems.BRAINZ_ALLOY) }, unlock = "brainz_alloy") {
+            entry("tech", "items", { item(PazBlocks.PLANT_CONDENSER_BLOCK) }, unlock = "obtain_brainz_alloy") {
                 section("alloy") {
                     heading("alloy")
                     recipe("brainz_alloy")
                     text("alloy_use")
                 }
-                section("battery") {
+                section("battery", unlock = "obtain_sun_battery", title = "battery") {
                     heading("battery")
                     recipe("sun_battery")
                     text("battery_use")
+                }
+                if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
+                    section("tube", unlock = "obtain_sun_battery", title = "tube") {
+                        heading("tube")
+                        recipe("solar_tube")
+                        text("tube_how")
+                        text("tube_range", SolarTubeBlock.MAX_NETWORK_SIZE)
+                    }
+                    section("condenser", unlock = "obtain_plant_condenser", title = "condenser") {
+                        heading("condenser")
+                        recipe("plant_condenser")
+                        text("condenser_how")
+                        bullet(item(PazItems.SUN_BATTERY), "condenser_power", PlantCondenserBlockEntity.SUN_PER_TIER)
+                        tip("condenser_tiers")
+                    }
+                    section("time_machine", unlock = "time_machine", title = "time_machine") {
+                        heading("time_machine")
+                        recipe("time_machine")
+                        text("time_machine_how", TimeMachineManager.ACTIVATION_SUN_COST)
+                        text("time_machine_portal", minutes(TimeMachineManager.ACTIVE_DURATION_TICKS))
+                    }
                 }
             },
         ).also { check(it.size <= MAX_ENTRIES && gatesOf(it).size <= MAX_GATES) }
