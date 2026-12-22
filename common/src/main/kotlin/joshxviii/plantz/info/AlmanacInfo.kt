@@ -337,6 +337,13 @@ object AlmanacInfo {
                         text("tube_how")
                         text("tube_range", SolarTubeBlock.MAX_NETWORK_SIZE)
                     }
+                    section("converter", unlock = "obtain_sun_battery", title = "converter") {
+                        heading("converter")
+                        recipe("solar_converter")
+                        text("converter_how")
+                        text("converter_power")
+                        tip("converter_hopper")
+                    }
                     section("condenser", unlock = "obtain_plant_condenser", title = "condenser") {
                         heading("condenser")
                         recipe("plant_condenser")

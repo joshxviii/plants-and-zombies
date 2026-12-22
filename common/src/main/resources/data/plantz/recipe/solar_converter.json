@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": [
+      "minecraft:redstone"
+    ],
+    "*": [
+      "plantz:solar_tube"
+    ],
+    "=": [
+      "plantz:reinforced_brainz_alloy_block"
+    ]
+  },
+  "pattern": [
+    " # ",
+    "*=*",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "plantz:solar_converter"
+  }
+}
