@@ -29,10 +29,10 @@ class PlantCondenserScreen(
         val BUTTON: Identifier = pazResource("textures/gui/plant_condenser/condense_button.png")
         val BUTTON_DISABLED: Identifier = pazResource("textures/gui/plant_condenser/condense_button_disabled.png")
 
-        private const val INFO_LEFT = 123
+        private const val INFO_LEFT = 129
         private const val INFO_TOP = 9
         private const val INFO_WIDTH = 124
-        private const val BUTTON_X = 50
+        private const val BUTTON_X = 47
         private const val BUTTON_Y = 97
         private const val BUTTON_SIZE = 20
         private const val TEXT_COLOR = 0xFF404040.toInt()
@@ -66,7 +66,7 @@ class PlantCondenserScreen(
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, xo, yo, 0f, 0f, imageWidth, imageHeight, 256, 256)
 
         val count = menu.requiredSlots
-        val unlocked = !menu.centerStack.isEmpty
+        val unlocked = !menu.referenceStack.isEmpty
         if (unlocked && !menu.tier.isMax) for (i in 0 until count) {
             val x = xo + PlantCondenserMenu.ringX(count, i) - 1
             val y = yo + PlantCondenserMenu.ringY(count, i) - 1
@@ -74,7 +74,7 @@ class PlantCondenserScreen(
             graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_OVERLAY, x, y, 0f, 0f, 18, 18, 18, 18, ARGB.opaque(menu.tier.color))
         }
 
-        val type = PlantCondenserMenu.entityTypeOf(menu.centerStack)
+        val type = PlantCondenserMenu.entityTypeOf(menu.referenceStack)
         if (type != null) {
             PlantProfile.extractTierPreview(graphics, type, menu.tier, xo + INFO_LEFT + 4, yo + INFO_TOP + 3, INFO_WIDTH - 8, xm, ym)
         }
