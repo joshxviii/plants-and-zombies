@@ -53,7 +53,7 @@ class TimeMachineManager private constructor(
         const val PORTAL_ROOM_SIZE = 2.5f
         const val ADD_TIME_SUN_COST = 100
         const val ADD_TIME_TICKS = 60 * 20
-        const val MAX_ACTIVE_TICKS = 40 * 60 * 20
+        const val MAX_ACTIVE_TICKS = 60 * 60 * 20
         const val SCAN_INTERVAL = 5
     }
 
@@ -65,11 +65,15 @@ class TimeMachineManager private constructor(
         val members: MutableSet<ResourceKey<Level>>,
         var remainingTicks: Int = 0,
     ) {
-        var connected: Boolean = false
-        var storedSun: Int = 0
-        var sunLevel: Int = 0
+        val dimensions: MutableMap<ResourceKey<Level>, DimensionSun> = mutableMapOf()
         val isActive: Boolean get() = remainingTicks > 0
     }
+
+    internal class DimensionSun(
+        val connected: Boolean = false,
+        val storedSun: Int = 0,
+        val sunLevel: Int = 0,
+    )
 
     internal fun register(machine: TimeMachineBlockEntity): TimeMachineLink {
         val level = machine.level as ServerLevel
@@ -88,7 +92,7 @@ class TimeMachineManager private constructor(
         val link = register(machine)
         val loaded = loadedMachines(server, link)
         if (link.remainingTicks >= MAX_ACTIVE_TICKS) return false
-        if (!consumeSunAcross(loaded, link.pos, ADD_TIME_SUN_COST)) return false
+        if (!SolarPower.consumeSun(machine.level!!, link.pos, ADD_TIME_SUN_COST)) return false
         link.remainingTicks = minOf(link.remainingTicks + ADD_TIME_TICKS, MAX_ACTIVE_TICKS)
         setDirty()
         scan(loaded, link)
@@ -121,25 +125,16 @@ class TimeMachineManager private constructor(
     }
 
     private fun scan(loaded: List<TimeMachineBlockEntity>, link: TimeMachineLink) {
-        if (loaded.isEmpty()) return
-        val batteries = loaded.flatMap { SolarPower.findBatteries(it.level!!, link.pos) }
-        link.connected = batteries.isNotEmpty()
-        link.storedSun = batteries.sumOf { it.getStoredSun() }
-        link.sunLevel = batteries.maxOfOrNull { it.getSunLevel() } ?: 0
-    }
-
-    private fun consumeSunAcross(loaded: List<TimeMachineBlockEntity>, pos: BlockPos, amount: Int): Boolean {
-        val total = loaded.sumOf { SolarPower.getSun(it.level!!, pos) }
-        if (total < amount) return false
-        var remaining = amount
-        for (machine in loaded.sortedBy { PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) }) {
-            val level = machine.level!!
-            val take = minOf(remaining, SolarPower.getSun(level, pos))
-            if (take > 0) SolarPower.consumeSun(level, pos, take)
-            remaining -= take
-            if (remaining <= 0) break
+        link.dimensions.clear()
+        for (machine in loaded) {
+            val level = machine.level as ServerLevel
+            val batteries = SolarPower.findBatteries(level, link.pos)
+            link.dimensions[level.dimension()] = DimensionSun(
+                connected = batteries.isNotEmpty(),
+                storedSun = batteries.sumOf { it.getStoredSun() },
+                sunLevel = batteries.maxOfOrNull { it.getSunLevel() } ?: 0,
+            )
         }
-        return true
     }
 
     private fun loadedMachines(server: MinecraftServer, link: TimeMachineLink): List<TimeMachineBlockEntity> =
@@ -153,7 +148,8 @@ class TimeMachineManager private constructor(
 
     private fun applyState(machine: TimeMachineBlockEntity, link: TimeMachineLink) {
         val state = if (link.isActive) TimeMachineState.ACTIVE else TimeMachineState.INACTIVE
-        machine.applySharedState(state, link.sunLevel, link.facing, link.remainingTicks, link.storedSun, link.connected)
+        val info = link.dimensions[(machine.level as ServerLevel).dimension()] ?: DimensionSun()
+        machine.applySharedState(state, info.sunLevel, link.facing, link.remainingTicks, info.storedSun, info.connected)
     }
 
     fun createDestination(source: TimeMachineBlockEntity, destination: ServerLevel): Boolean {
