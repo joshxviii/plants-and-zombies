@@ -502,8 +502,12 @@
   "container.plantz.mailbox_full": "This mailbox is full!",
   "container.plantz.mailbox_success": "Sent!",
 
+  "gui.plantz.stored_sun": "%s / %s Sun",
+
   "container.plantz.time_machine.wip": "???",
   "container.plantz.time_machine.display": "NEXT STOP: %s",
+  "gui.plantz.time_machine.add_time": "+1 Minute",
+  "gui.plantz.time_machine.deactivate": "Deactivate Portal",
 
   "gui.plantz.condenser.stat_change": "%s > %s",
   "gui.plantz.condenser.stat_max": "%s (Max Tier)",
@@ -676,8 +680,8 @@
   "almanac.plantz.info.tech.condenser_power": "Needs a Solar Battery connected, either directly or through Solar Tubes. It costs %s Sun per Tier.",
   "almanac.plantz.info.tech.condenser_tiers": "Each Tier requires one less Seed Packet.",
   "almanac.plantz.info.tech.time_machine": "Time Machine",
-  "almanac.plantz.info.tech.time_machine_how": "Connect a Time Machine with Solar Batteries or Solar Tubes from the bottom or back. Activating it costs %s Sun.",
-  "almanac.plantz.info.tech.time_machine_portal": "Once active, it opens a Portal for %s minutes.",
+  "almanac.plantz.info.tech.time_machine_how": "Connect a Time Machine with Solar Batteries or Solar Tubes from the bottom or back. Each minute of Portal time costs %s Sun.",
+  "almanac.plantz.info.tech.time_machine_portal": "Once active, the Portal stays open until its timer runs out. Added time stacks onto the remaining time.",
   "almanac.plantz.info.glove.title": "Gardening Glove",
   "almanac.plantz.info.glove.summary": "Handle plants with care",
   "almanac.plantz.info.glove.get": "Getting One",

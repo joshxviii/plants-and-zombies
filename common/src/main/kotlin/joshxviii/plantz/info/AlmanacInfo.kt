@@ -354,8 +354,8 @@ object AlmanacInfo {
                     section("time_machine", unlock = "time_machine", title = "time_machine") {
                         heading("time_machine")
                         recipe("time_machine")
-                        text("time_machine_how", TimeMachineManager.ACTIVATION_SUN_COST)
-                        text("time_machine_portal", minutes(TimeMachineManager.ACTIVE_DURATION_TICKS))
+                        text("time_machine_how", TimeMachineManager.ADD_TIME_SUN_COST)
+                        text("time_machine_portal")
                     }
                 }
             },

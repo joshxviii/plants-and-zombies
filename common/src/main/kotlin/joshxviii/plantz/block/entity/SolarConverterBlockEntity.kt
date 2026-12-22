@@ -30,8 +30,8 @@ class SolarConverterBlockEntity(
 
         fun tick(level: Level, pos: BlockPos, state: BlockState, converter: SolarConverterBlockEntity) {
             if (Math.floorMod(level.gameTime + pos.asLong(), TRANSFER_INTERVAL) != 0L) return
-            if (state.getValue(SolarConverterBlock.POWERED)) converter.storeIntoBattery(level, pos)
-            else converter.drainFromBattery(level, pos)
+            if (state.getValue(SolarConverterBlock.POWERED)) converter.drainFromBattery(level, pos)
+            else converter.storeIntoBattery(level, pos)
         }
     }
 

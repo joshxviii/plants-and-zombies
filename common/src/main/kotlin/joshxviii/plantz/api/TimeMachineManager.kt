@@ -51,8 +51,9 @@ class TimeMachineManager private constructor(
         val TYPE = SavedDataType(pazResource("time_machines"), ::TimeMachineManager, CODEC, DataFixTypes.LEVEL)
 
         const val PORTAL_ROOM_SIZE = 2.5f
-        const val ACTIVATION_SUN_COST = 512
-        const val ACTIVE_DURATION_TICKS = 10 * 60 * 20
+        const val ADD_TIME_SUN_COST = 100
+        const val ADD_TIME_TICKS = 60 * 20
+        const val MAX_ACTIVE_TICKS = 40 * 60 * 20
         const val SCAN_INTERVAL = 5
     }
 
@@ -82,17 +83,13 @@ class TimeMachineManager private constructor(
 
     fun changed() = setDirty()
 
-    fun activate(machine: TimeMachineBlockEntity): Boolean {
+    fun addTime(machine: TimeMachineBlockEntity): Boolean {
         val server = (machine.level as? ServerLevel)?.server ?: return false
         val link = register(machine)
-        if (link.isActive) return false
         val loaded = loadedMachines(server, link)
-        val source = loaded.firstOrNull {
-            !PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) &&
-                SolarPower.getSun(it.level!!, link.pos) >= ACTIVATION_SUN_COST
-        } ?: return false
-        if (!SolarPower.consumeSun(source.level!!, link.pos, ACTIVATION_SUN_COST)) return false
-        link.remainingTicks = ACTIVE_DURATION_TICKS
+        if (link.remainingTicks >= MAX_ACTIVE_TICKS) return false
+        if (!consumeSunAcross(loaded, link.pos, ADD_TIME_SUN_COST)) return false
+        link.remainingTicks = minOf(link.remainingTicks + ADD_TIME_TICKS, MAX_ACTIVE_TICKS)
         setDirty()
         scan(loaded, link)
         loaded.forEach { applyState(it, link) }
@@ -124,12 +121,25 @@ class TimeMachineManager private constructor(
     }
 
     private fun scan(loaded: List<TimeMachineBlockEntity>, link: TimeMachineLink) {
-        val sources = loaded.filter { !PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) }
-        if (sources.isEmpty()) return
-        val batteries = sources.map { SolarPower.findBatteries(it.level!!, link.pos) }
-        link.connected = batteries.any { it.isNotEmpty() }
-        link.storedSun = batteries.maxOfOrNull { list -> list.sumOf { it.getStoredSun() } } ?: 0
-        link.sunLevel = batteries.flatten().maxOfOrNull { it.getSunLevel() } ?: 0
+        if (loaded.isEmpty()) return
+        val batteries = loaded.flatMap { SolarPower.findBatteries(it.level!!, link.pos) }
+        link.connected = batteries.isNotEmpty()
+        link.storedSun = batteries.sumOf { it.getStoredSun() }
+        link.sunLevel = batteries.maxOfOrNull { it.getSunLevel() } ?: 0
+    }
+
+    private fun consumeSunAcross(loaded: List<TimeMachineBlockEntity>, pos: BlockPos, amount: Int): Boolean {
+        val total = loaded.sumOf { SolarPower.getSun(it.level!!, pos) }
+        if (total < amount) return false
+        var remaining = amount
+        for (machine in loaded.sortedBy { PazWorldGen.isTimeDimension((it.level as ServerLevel).dimension()) }) {
+            val level = machine.level!!
+            val take = minOf(remaining, SolarPower.getSun(level, pos))
+            if (take > 0) SolarPower.consumeSun(level, pos, take)
+            remaining -= take
+            if (remaining <= 0) break
+        }
+        return true
     }
 
     private fun loadedMachines(server: MinecraftServer, link: TimeMachineLink): List<TimeMachineBlockEntity> =

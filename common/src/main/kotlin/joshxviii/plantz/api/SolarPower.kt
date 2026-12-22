@@ -1,6 +1,7 @@
 package joshxviii.plantz.api
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.block.SolarConverterBlock
 import joshxviii.plantz.block.SolarTubeBlock
 import joshxviii.plantz.block.SunBatteryBlock
 import joshxviii.plantz.block.entity.SunBatteryBlockEntity
@@ -26,6 +27,8 @@ object SolarPower {
             if (neighbourState.`is`(PazBlocks.SUN_BATTERY_BLOCK)) {
                 attachedBattery(level, neighbourPos, pos)?.let { found[neighbourPos] = it }
             } else if (neighbourState.block is SolarTubeBlock && neighbourState.getValue(SolarTubeBlock.connectionProperty(dir.opposite)).isConnected) {
+                SolarTubeBlock.collectBatteries(level, neighbourPos, found)
+            } else if (neighbourState.block is SolarConverterBlock && SolarTubeBlock.getConnection(level, neighbourPos, dir.opposite, level.getBlockState(pos)).isConnected) {
                 SolarTubeBlock.collectBatteries(level, neighbourPos, found)
             }
         }
