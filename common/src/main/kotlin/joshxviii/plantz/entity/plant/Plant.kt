@@ -444,8 +444,10 @@ abstract class Plant(type: EntityType<out Plant>, level: Level) : TamableAnimal(
 
     override fun readAdditionalSaveData(input: ValueInput) {
         super.readAdditionalSaveData(input)
+        val savedHealth = input.getFloatOr("Health", -1f)
         entityData.set(PLANT_TIER, PlantTier.fromOrdinal(input.getInt("tier").getOrElse { 0 }))
         applyAffinity()
+        if (savedHealth >= 0f) health = savedHealth.coerceAtMost(maxHealth)
         classicMode = input.getBooleanOr("classic_mode", false)
         receivedSun = input.getInt("plantz:ReceivedSun").getOrElse { 0 }
         receivedWater = input.getInt("plantz:ReceivedWater").getOrElse { 0 }
