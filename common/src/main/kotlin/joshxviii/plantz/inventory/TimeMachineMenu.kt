@@ -20,9 +20,9 @@ class TimeMachineMenu(
 ) : AbstractContainerMenu(PazMenus.TIME_MACHINE_MENU, containerId), SolarMenu {
 
     companion object {
-        const val BUTTON_ACTIVATE = 0
+        const val BUTTON_ADD_TIME = 0
         const val BUTTON_DEACTIVATE = 1
-        const val SYNC_REMAINING_TICKS = 0
+        const val SYNC_REMAINING_SECONDS = 0
         const val SYNC_STORED_SUN = 1
         const val SYNC_CONNECTED = 2
         const val SYNC_SIZE = 3
@@ -33,20 +33,20 @@ class TimeMachineMenu(
         addDataSlots(syncedData)
     }
 
-    val remainingTicks: Int get() = syncedData.get(SYNC_REMAINING_TICKS)
+    val remainingTicks: Int get() = syncedData.get(SYNC_REMAINING_SECONDS) * 20
     val storedSun: Int get() = syncedData.get(SYNC_STORED_SUN)
-    override val requiredSun: Int get() = TimeMachineManager.ACTIVATION_SUN_COST
+    override val requiredSun: Int get() = TimeMachineManager.ADD_TIME_SUN_COST
     override val availableSun: Int get() = storedSun
     val isConnected: Boolean get() = syncedData.get(SYNC_CONNECTED) != 0
     val isActive: Boolean get() = remainingTicks > 0
 
-    val canActivate: Boolean
-        get() = !isActive && isConnected && storedSun >= TimeMachineManager.ACTIVATION_SUN_COST
+    val canAddTime: Boolean
+        get() = isConnected && storedSun >= TimeMachineManager.ADD_TIME_SUN_COST && remainingTicks < TimeMachineManager.MAX_ACTIVE_TICKS
 
     override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
         val machine = player.level().getBlockEntity(blockPos) as? TimeMachineBlockEntity ?: return false
         return when (buttonId) {
-            BUTTON_ACTIVATE -> machine.tryActivate()
+            BUTTON_ADD_TIME -> machine.tryAddTime()
             BUTTON_DEACTIVATE -> machine.tryDeactivate()
             else -> false
         }

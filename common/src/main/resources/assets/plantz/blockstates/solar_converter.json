@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "plantz:block/solar_converter_off"
+    },
+    "powered=true": {
+      "model": "plantz:block/solar_converter_on"
+    }
+  }
+}

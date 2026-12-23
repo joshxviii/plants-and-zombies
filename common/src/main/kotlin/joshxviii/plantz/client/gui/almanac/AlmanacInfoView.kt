@@ -187,7 +187,7 @@ class AlmanacInfoView(private val menu: AlmanacMenu) {
     private fun piecesOf(block: InfoBlock): List<Piece> = when (block) {
         is InfoBlock.Heading -> listOf(HeadingPiece(block.text))
         is InfoBlock.Paragraph -> listOf(ParagraphPiece(block.text))
-        is InfoBlock.Bullet -> listOf(BulletPiece(block.icon, block.text))
+        is InfoBlock.Bullet -> listOf(BulletPiece(block.icon, block.text, block.prefix))
         is InfoBlock.Tip -> listOf(TipPiece(block.text))
         is InfoBlock.Recipe -> listOf(RecipePiece(block.inputs.map { InfoIcon.OfItem(it) }, InfoIcon.OfItem(block.output)))
         is InfoBlock.Icons -> listOf(IconsPiece(block.icons))
@@ -313,13 +313,18 @@ class AlmanacInfoView(private val menu: AlmanacMenu) {
         override fun draw(ctx: Context, x: Int, y: Int) {}
     }
 
-    private inner class BulletPiece(private val icon: InfoIcon, text: Component) : Piece() {
-        private val lines = font.split(text, BULLET_TEXT)
-        private val rowHeight = max(ICON, lines.size * LINE)
+    private inner class BulletPiece(private val icon: InfoIcon?, text: Component, private val prefix: String?) : Piece() {
+        private val prefixWidth = prefix?.let { font.width(it) + 4 } ?: 0
+        private val indent = if (icon == null) 0 else ICON + 3
+        private val lines = font.split(text, WIDTH - indent - prefixWidth)
+        private val rowHeight = max(icon?.let { ICON } ?: 0, lines.size * LINE)
         override val height = rowHeight + 4
         override fun draw(ctx: Context, x: Int, y: Int) {
-            drawIcon(ctx, icon, x, y + (rowHeight - ICON) / 2)
-            drawLines(ctx, lines, x + ICON + 3, y + (rowHeight - lines.size * LINE) / 2, TEXT)
+            icon?.let { drawIcon(ctx, it, x, y + (rowHeight - ICON) / 2) }
+            val textY = y + (rowHeight - lines.size * LINE) / 2
+            val textX = x + indent
+            if (prefix != null) ctx.graphics.text(font, prefix, textX, textY, TEXT, false)
+            drawLines(ctx, lines, textX + prefixWidth, textY, TEXT)
         }
     }
 

@@ -37,24 +37,25 @@ class PlantCondenserMenu(
     val inventory: Inventory,
     val data: PlantCondenserData,
     private val access: ContainerLevelAccess = ContainerLevelAccess.NULL,
+    private val condenser: Container = SimpleContainer(data.outerSlots + 2),
     private val syncedData: ContainerData = SimpleContainerData(PlantCondenserBlockEntity.SYNC_SIZE),
 ) : AbstractContainerMenu(PazMenus.PLANT_CONDENSER_MENU, containerId), SolarMenu {
 
-    private val condenser: Container = SimpleContainer(1 + data.outerSlots)
-
-    enum class Status { NO_BATTERY, NEEDS_PACKET, NOT_ENOUGH_SUN, NEEDS_MORE_PACKETS, READY }
+    enum class Status { NO_BATTERY, NEEDS_PACKET, OUTPUT_BLOCKED, NOT_ENOUGH_SUN, NEEDS_MORE_PACKETS, READY }
 
     companion object {
         const val BUTTON_CONDENSE = 0
         const val IMAGE_WIDTH = 256
         const val IMAGE_HEIGHT = 212
-        const val RING_CENTER_X = 60
+        const val RING_CENTER_X = 57
         const val RING_CENTER_Y = 58
         const val MIN_RING_RADIUS = 30
         const val MAX_RING_RADIUS = 44
         const val INVENTORY_TOP = 120
         const val SLOT_SPACING = 20.0
         const val INVENTORY_LEFT = 47
+        const val OUTPUT_X = 111
+        const val OUTPUT_Y = 50
 
         fun entityTypeOf(stack: ItemStack): EntityType<*>? =
             if (stack.item is SeedPacketItem) stack.get(DataComponents.ENTITY_DATA)?.type() else null
@@ -78,43 +79,52 @@ class PlantCondenserMenu(
 
     val centerSlot: Slot
     val surroundingSlots: List<Slot>
+    val outputSlot: Slot
 
     private val firstPlayerSlot: Int
 
     init {
         access.execute { level, pos -> (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.startOpen() }
         centerSlot = addSlot(object : Slot(condenser, PlantCondenserBlockEntity.CENTER_SLOT, RING_CENTER_X - 8, RING_CENTER_Y - 8) {
-            override fun mayPlace(itemStack: ItemStack): Boolean = isCondensable(itemStack)
-            override fun mayPickup(player: Player): Boolean = (1..outerSlots).none { !condenser.getItem(it).isEmpty }
-            override fun getMaxStackSize(): Int = 1
+            override fun mayPlace(itemStack: ItemStack): Boolean =
+                PlantCondenserBlockEntity.canPlaceInSlot(condenser, outerSlots, PlantCondenserBlockEntity.CENTER_SLOT, itemStack)
         })
         surroundingSlots = layoutCounts.flatMap { count ->
             (0 until count).map { i ->
                 addSlot(object : Slot(condenser, 1 + i, ringX(count, i), ringY(count, i)) {
-                    override fun mayPlace(itemStack: ItemStack): Boolean = isActive() && matchesCenter(centerStack, itemStack)
-                    override fun isActive(): Boolean = !centerStack.isEmpty && requiredSlots == count
-                    override fun getMaxStackSize(): Int = 1
+                    override fun mayPlace(itemStack: ItemStack): Boolean = isActive() && matchesCenter(referenceStack, itemStack)
+                    override fun isActive(): Boolean = !referenceStack.isEmpty && requiredSlots == count
                 })
             }
         }
+        outputSlot = addSlot(object : Slot(condenser, PlantCondenserBlockEntity.outputSlot(outerSlots), OUTPUT_X, OUTPUT_Y) {
+            override fun mayPlace(itemStack: ItemStack): Boolean = false
+        })
         firstPlayerSlot = slots.size
         addStandardInventorySlots(inventory, INVENTORY_LEFT, INVENTORY_TOP)
         addDataSlots(syncedData)
     }
 
     val centerStack: ItemStack get() = condenser.getItem(PlantCondenserBlockEntity.CENTER_SLOT)
-    val tier: PlantTier get() = PlantTier.tierOf(centerStack)
+    val referenceStack: ItemStack get() = PlantCondenserBlockEntity.referenceStack(condenser, outerSlots)
+    val tier: PlantTier get() = PlantTier.tierOf(referenceStack)
     val sunCost: Int get() = PlantCondenserBlockEntity.sunCost(tier)
     override val requiredSun: Int get() = sunCost
     override val availableSun: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_AVAILABLE_SUN)
     val batteryCount: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_BATTERY_COUNT)
-    val requiredSlots: Int get() = if (centerStack.isEmpty) outerSlots else (outerSlots - tier.value).coerceAtLeast(1)
-    val missingPackets: Int get() = surroundingSlots.count { it.isActive && it.item.isEmpty }
+    val requiredSlots: Int get() = PlantCondenserBlockEntity.requiredSlots(condenser, outerSlots)
+    val missingPackets: Int get() = surroundingSlots.count { it.isActive && (it.item.isEmpty || !matchesCenter(referenceStack, it.item)) }
+    val outputStack: ItemStack get() = outputSlot.item
+    private val preview: ItemStack get() = upgraded(centerStack.copyWithCount(1))
+    val outputBlocked: Boolean
+        get() = !outputStack.isEmpty &&
+            (!ItemStack.isSameItemSameComponents(outputStack, preview) || outputStack.count >= outputStack.maxStackSize)
 
     val status: Status
         get() = when {
             batteryCount == 0 -> Status.NO_BATTERY
             centerStack.isEmpty || tier.isMax -> Status.NEEDS_PACKET
+            outputBlocked -> Status.OUTPUT_BLOCKED
             availableSun < sunCost -> Status.NOT_ENOUGH_SUN
             missingPackets > 0 -> Status.NEEDS_MORE_PACKETS
             else -> Status.READY
@@ -125,10 +135,13 @@ class PlantCondenserMenu(
         access.execute { level, pos ->
             if (level !is ServerLevel) return@execute
             val cost = sunCost
+            val result = preview
+            val ringCount = requiredSlots
             if (!SolarPower.consumeSun(level, pos, cost)) return@execute
-            for (i in 1..outerSlots) condenser.setItem(i, ItemStack.EMPTY)
-            val result = upgraded(centerStack)
-            condenser.setItem(PlantCondenserBlockEntity.CENTER_SLOT, result)
+            consumeOne(PlantCondenserBlockEntity.CENTER_SLOT)
+            for (i in 1..ringCount) consumeOne(i)
+            val output = outputStack
+            if (output.isEmpty) outputSlot.set(result) else output.grow(1)
             (player as? ServerPlayer)?.let { PazCriteria.USE_PLANT_CONDENSER.trigger(it, PlantTier.tierOf(result)) }
             condenser.setChanged()
             PlantCondenserBlock.pulse(level, pos)
@@ -137,6 +150,12 @@ class PlantCondenserMenu(
             broadcastChanges()
         }
         return true
+    }
+
+    private fun consumeOne(index: Int) {
+        val stack = condenser.getItem(index)
+        stack.shrink(1)
+        if (stack.isEmpty) condenser.setItem(index, ItemStack.EMPTY)
     }
 
     private fun upgraded(stack: ItemStack): ItemStack {
@@ -156,9 +175,19 @@ class PlantCondenserMenu(
             if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
             return clicked
         }
-        val target = (0 until firstPlayerSlot).map { slots[it] }.firstOrNull { !it.hasItem() && it.isActive() && it.mayPlace(stack) }
-            ?: return ItemStack.EMPTY
-        target.setByPlayer(stack.split(1))
+        var moved = false
+        while (!stack.isEmpty) {
+            val index = PlantCondenserBlockEntity.nextFillSlot(condenser, outerSlots, stack)
+            if (index < 0) break
+            val existing = condenser.getItem(index)
+            if (existing.isEmpty) condenser.setItem(index, stack.split(1)) else {
+                existing.grow(1)
+                stack.shrink(1)
+            }
+            moved = true
+        }
+        if (!moved) return ItemStack.EMPTY
+        condenser.setChanged()
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         return ItemStack.EMPTY
     }
@@ -166,7 +195,6 @@ class PlantCondenserMenu(
     override fun removed(player: Player) {
         super.removed(player)
         access.execute { level, pos ->
-            clearContainer(player, condenser)
             (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.stopOpen()
         }
     }

@@ -170,6 +170,7 @@ object PazCreativeTabs {
         output.accept(PazItems.SUN_BATTERY)
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(PazBlocks.SOLAR_TUBE)
+            output.accept(PazBlocks.SOLAR_CONVERTER)
             output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
         }

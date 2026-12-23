@@ -30,20 +30,22 @@ class TimeMachineScreen(
 ) : AbstractContainerScreen<TimeMachineMenu>(menu, inventory, title, 208, 183) {
 
     var activeTime: Int = 0
-    private var activateButton: PazButton? = null
+    private var addTimeButton: PazButton? = null
     private var deactivateButton: PazButton? = null
 
     companion object {
         val BACKGROUND: Identifier = pazResource("textures/gui/time_machine/background.png")
-        val BUTTON: Identifier = pazResource("textures/gui/time_machine/activate_button.png")
-        val BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/activate_button_disabled.png")
-        val DEACTIVATE_BUTTON: Identifier = pazResource("textures/gui/time_machine/deactivate_button.png")
+        val ADD_TIME_BUTTON: Identifier = pazResource("textures/gui/time_machine/add_time_enabled.png")
+        val ADD_TIME_BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/add_time_disabled.png")
+        val DEACTIVATE_BUTTON: Identifier = pazResource("textures/gui/time_machine/deactivate_enabled.png")
+        val DEACTIVATE_BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/deactivate_disabled.png")
 
-        private const val BUTTON_X = 40
+        private const val BUTTON_X = 29
         private const val BUTTON_Y = 40
         private const val BUTTON_SIZE = 20
-        private const val DISPLAY_X = 119
-        private const val DISPLAY_Y = 20
+        private const val BUTTON_GAP = 2
+        private const val DISPLAY_X = 126
+        private const val DISPLAY_Y = 77
         private const val TEXT_COLOR = 0xFFFFFFFF.toInt()
     }
 
@@ -53,28 +55,28 @@ class TimeMachineScreen(
         val yo = (height - imageHeight) / 2
         this.leftPos = xo
         this.topPos = yo
-        activateButton = addRenderableWidget(
+        addTimeButton = addRenderableWidget(
             PazButton(
                 xo + BUTTON_X, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
-                { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_ACTIVATE) },
-                BUTTON, BUTTON, BUTTON_DISABLED,
-                { menu.canActivate }
+                { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_ADD_TIME) },
+                ADD_TIME_BUTTON, ADD_TIME_BUTTON, ADD_TIME_BUTTON_DISABLED,
+                { menu.canAddTime }
             )
         )
         deactivateButton = addRenderableWidget(
             PazButton(
-                xo + BUTTON_X, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
+                xo + BUTTON_X + BUTTON_SIZE + BUTTON_GAP, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
                 { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_DEACTIVATE) },
-                DEACTIVATE_BUTTON, DEACTIVATE_BUTTON, DEACTIVATE_BUTTON
+                DEACTIVATE_BUTTON, DEACTIVATE_BUTTON, DEACTIVATE_BUTTON_DISABLED,
+                { menu.isActive }
             )
         )
         updateButtons()
     }
 
     private fun updateButtons() {
-        activateButton?.setSolarTooltip(menu)
-        activateButton?.visible = !menu.isActive
-        deactivateButton?.visible = menu.isActive
+        addTimeButton?.setTooltip(SolarTooltip.create(menu, Component.translatable("gui.plantz.time_machine.add_time")))
+        deactivateButton?.setTooltip(Tooltip.create(Component.translatable("gui.plantz.time_machine.deactivate")))
     }
 
     override fun extractLabels(graphics: GuiGraphicsExtractor, xm: Int, ym: Int) {}
@@ -85,15 +87,14 @@ class TimeMachineScreen(
 
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, xo, yo, 0f, 0f, imageWidth, imageHeight, 256, 256)
 
-        if (menu.isActive) {
-            val timer = Component.literal(formatTime(menu.remainingTicks)).withoutShadow().withStyle(ChatFormatting.RED).withFont(Fonts.DOT_DISPLAY)
-            graphics.text(font, timer, xo + DISPLAY_X, yo + DISPLAY_Y, ARGB.opaque(0xFFFFFF))
-        }
+        val color = if (menu.isActive) ARGB.opaque(0xFF0000) else ARGB.opaque(0x990000)
+        val timer = Component.literal(formatTime(menu.remainingTicks)).withoutShadow().withColor(color).withFont(Fonts.DOT_DISPLAY)
+        graphics.text(font, timer, xo + DISPLAY_X, yo + DISPLAY_Y, ARGB.opaque(0xFFFFFF))
     }
 
     private fun formatTime(ticks: Int): String {
         val totalSeconds = (ticks + 19) / 20
-        return "%02d:%02d".format(totalSeconds / 60, totalSeconds % 60)
+        return "%02d:%02d:%02d".format(totalSeconds / 3600, (totalSeconds / 60) % 60, totalSeconds % 60)
     }
 
     fun hasPower(): Boolean {

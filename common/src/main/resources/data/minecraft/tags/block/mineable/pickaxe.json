@@ -6,6 +6,7 @@
     "#plantz:mailbox",
     "#plantz:garden_gnome_blocks",
     "plantz:plant_condenser",
-    "plantz:solar_tube"
+    "plantz:solar_tube",
+    "plantz:solar_converter"
   ]
 }

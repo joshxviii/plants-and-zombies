@@ -53,7 +53,7 @@ class TimeMachineBlockEntity(
 
     private val syncedData = object : ContainerData {
         override fun get(index: Int): Int = when (index) {
-            TimeMachineMenu.SYNC_REMAINING_TICKS -> remainingTicks
+            TimeMachineMenu.SYNC_REMAINING_SECONDS -> (remainingTicks + 19) / 20
             TimeMachineMenu.SYNC_STORED_SUN -> storedSun.coerceAtMost(Short.MAX_VALUE.toInt())
             TimeMachineMenu.SYNC_CONNECTED -> if (batteryConnected) 1 else 0
             else -> 0
@@ -85,7 +85,7 @@ class TimeMachineBlockEntity(
         serverLevel.getTimeMachineManager().remove(this)
     }
 
-    fun tryActivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.activate(this) ?: false
+    fun tryAddTime(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.addTime(this) ?: false
 
     fun tryDeactivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.deactivate(this) ?: false
 

@@ -74,10 +74,12 @@ class SolarTubeBlock(properties: Properties) : Block(properties), SimpleWaterlog
 
         fun connectionProperty(direction: Direction): EnumProperty<TubeConnection> = CONNECTIONS.getValue(direction)
 
+        fun isNode(state: BlockState): Boolean = state.block is SolarTubeBlock || state.block is SolarConverterBlock
+
         fun getConnection(level: LevelReader, pos: BlockPos, direction: Direction, neighbour: BlockState): TubeConnection {
             val neighbourPos = pos.relative(direction)
             return when {
-                neighbour.block is SolarTubeBlock -> TubeConnection.TUBE
+                isNode(neighbour) -> TubeConnection.TUBE
                 neighbour.`is`(PazBlocks.SUN_BATTERY_BLOCK) ->
                     if ((neighbour.block as SunBatteryBlock).getConnectedDirection(neighbour) == direction) TubeConnection.OUTLET else TubeConnection.NONE
                 neighbour.`is`(PazTags.BlockTags.SUN_BATTERY_COMPATIBLE) ->
@@ -93,13 +95,14 @@ class SolarTubeBlock(properties: Properties) : Block(properties), SimpleWaterlog
             while (queue.isNotEmpty()) {
                 val pos = queue.removeFirst()
                 val state = level.getBlockState(pos)
-                if (state.block !is SolarTubeBlock) continue
+                if (!isNode(state)) continue
                 for (direction in Direction.entries) {
-                    if (!state.getValue(connectionProperty(direction)).isConnected) continue
+                    if (state.block is SolarTubeBlock && !state.getValue(connectionProperty(direction)).isConnected) continue
                     val next = pos.relative(direction)
                     if (!level.hasChunkAt(next)) continue
                     val nextState = level.getBlockState(next)
-                    if (nextState.block is SolarTubeBlock) {
+                    if (isNode(nextState)) {
+                        if (state.block is SolarConverterBlock && nextState.block is SolarTubeBlock && !nextState.getValue(connectionProperty(direction.opposite)).isConnected) continue
                         if (visited.size < MAX_NETWORK_SIZE && visited.add(next)) queue.add(next)
                     } else if (nextState.`is`(PazBlocks.SUN_BATTERY_BLOCK)) {
                         SolarPower.attachedBattery(level, next, pos)?.let { into[next] = it }

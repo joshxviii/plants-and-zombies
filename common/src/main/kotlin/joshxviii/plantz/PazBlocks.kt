@@ -92,6 +92,18 @@ object PazBlocks {
             .noOcclusion(),
         ::SolarTubeBlock
     )
+    @JvmField val SOLAR_CONVERTER: Block = registerBlock(
+        "solar_converter",
+        BlockBehaviour.Properties.of()
+            .sound(SoundType.COPPER)
+            .strength(0.9F),
+        ::SolarConverterBlock
+    )
+    val SOLAR_CONVERTER_ENTITY: BlockEntityType<SolarConverterBlockEntity> = registerBlockEntity(
+        "solar_converter",
+        ::SolarConverterBlockEntity,
+        SOLAR_CONVERTER
+    )
     @JvmField val PLANT_CONDENSER_BLOCK: Block = registerBlock(
         "plant_condenser",
         BlockBehaviour.Properties.of()

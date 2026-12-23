@@ -44,7 +44,7 @@ sealed interface InfoIcon {
 sealed interface InfoBlock {
     class Heading(val text: Component) : InfoBlock
     class Paragraph(val text: Component) : InfoBlock
-    class Bullet(val icon: InfoIcon, val text: Component) : InfoBlock
+    class Bullet(val icon: InfoIcon?, val text: Component, val prefix: String? = null) : InfoBlock
     class Tip(val text: Component) : InfoBlock
     class Recipe(val inputs: List<ItemStack>, val output: ItemStack) : InfoBlock
     class Icons(val icons: List<InfoIcon>) : InfoBlock
@@ -88,8 +88,8 @@ class InfoScope(private val entryId: String) {
     fun heading(key: String) { blocks += InfoBlock.Heading(label(key)) }
     fun text(key: String, vararg args: Any) { blocks += InfoBlock.Paragraph(label(key, *args)) }
     fun bullet(icon: InfoIcon, key: String, vararg args: Any) { blocks += InfoBlock.Bullet(icon, label(key, *args)) }
-    fun step(number: Int, icon: InfoIcon, key: String, vararg args: Any) {
-        blocks += InfoBlock.Bullet(icon, Component.literal("$number. ").append(label(key, *args)))
+    fun step(number: Int, key: String, vararg args: Any) {
+        blocks += InfoBlock.Bullet(null, label(key, *args), "$number.")
     }
     fun tip(key: String, vararg args: Any) { blocks += InfoBlock.Tip(label(key, *args)) }
     fun recipe(id: String) { RecipeReader.read(id).let { blocks += InfoBlock.Recipe(it.inputs, it.output) } }
@@ -165,10 +165,10 @@ object AlmanacInfo {
                 section("steps") {
                     heading("steps")
                     text("steps_intro")
-                    step(1, item(PazBlocks.ZEN_PLANT_POT), "step_1")
-                    step(2, item(Items.WATER_BUCKET), "step_2")
-                    step(3, item(PazItems.SUN), "step_3")
-                    step(4, seed(PazEntities.SUNFLOWER), "step_4")
+                    step(1, "step_1")
+                    step(2, "step_2")
+                    step(3, "step_3")
+                    step(4, "step_4")
                     tip("busy")
                 }
                 section("water") {
@@ -248,9 +248,9 @@ object AlmanacInfo {
                 }
                 section("start", unlock = "craft_plant_flag", title = "start") {
                     heading("start")
-                    step(1, item(PazBlocks.PLANTZ_FLAG_BLOCK), "start_place")
-                    step(2, item(Items.OMINOUS_BOTTLE), "start_omen", FlagBlockEntity.MAX_FLAG_OMEN_DISTANCE.roundToInt())
-                    step(3, item(Items.CLOCK), "start_wait")
+                    step(1, "start_place")
+                    step(2, "start_omen", FlagBlockEntity.MAX_FLAG_OMEN_DISTANCE.roundToInt())
+                    step(3, "start_wait")
                     tip("start_bottle")
                 }
             },
@@ -337,6 +337,13 @@ object AlmanacInfo {
                         text("tube_how")
                         text("tube_range", SolarTubeBlock.MAX_NETWORK_SIZE)
                     }
+                    section("converter", unlock = "obtain_sun_battery", title = "converter") {
+                        heading("converter")
+                        recipe("solar_converter")
+                        text("converter_how")
+                        text("converter_power")
+                        tip("converter_hopper")
+                    }
                     section("condenser", unlock = "obtain_plant_condenser", title = "condenser") {
                         heading("condenser")
                         recipe("plant_condenser")
@@ -347,8 +354,8 @@ object AlmanacInfo {
                     section("time_machine", unlock = "time_machine", title = "time_machine") {
                         heading("time_machine")
                         recipe("time_machine")
-                        text("time_machine_how", TimeMachineManager.ACTIVATION_SUN_COST)
-                        text("time_machine_portal", minutes(TimeMachineManager.ACTIVE_DURATION_TICKS))
+                        text("time_machine_how", TimeMachineManager.ADD_TIME_SUN_COST)
+                        text("time_machine_portal")
                     }
                 }
             },
