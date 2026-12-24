@@ -115,7 +115,7 @@ class PlantCondenserMenu(
     val requiredSlots: Int get() = PlantCondenserBlockEntity.requiredSlots(condenser, outerSlots)
     val missingPackets: Int get() = surroundingSlots.count { it.isActive && (it.item.isEmpty || !matchesCenter(referenceStack, it.item)) }
     val outputStack: ItemStack get() = outputSlot.item
-    private val preview: ItemStack get() = upgraded(centerStack.copyWithCount(1))
+    private val preview: ItemStack get() = PlantCondenserBlockEntity.upgraded(centerStack.copyWithCount(1))
     val outputBlocked: Boolean
         get() = !outputStack.isEmpty &&
             (!ItemStack.isSameItemSameComponents(outputStack, preview) || outputStack.count >= outputStack.maxStackSize)
@@ -133,36 +133,10 @@ class PlantCondenserMenu(
     override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
         if (buttonId != BUTTON_CONDENSE || status != Status.READY) return false
         access.execute { level, pos ->
-            if (level !is ServerLevel) return@execute
-            val cost = sunCost
-            val result = preview
-            val ringCount = requiredSlots
-            if (!SolarPower.consumeSun(level, pos, cost)) return@execute
-            consumeOne(PlantCondenserBlockEntity.CENTER_SLOT)
-            for (i in 1..ringCount) consumeOne(i)
-            val output = outputStack
-            if (output.isEmpty) outputSlot.set(result) else output.grow(1)
-            (player as? ServerPlayer)?.let { PazCriteria.USE_PLANT_CONDENSER.trigger(it, PlantTier.tierOf(result)) }
-            condenser.setChanged()
-            PlantCondenserBlock.pulse(level, pos)
-            level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.6f, 1.6f)
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.2f)
+            (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.condense(player as? ServerPlayer)
             broadcastChanges()
         }
         return true
-    }
-
-    private fun consumeOne(index: Int) {
-        val stack = condenser.getItem(index)
-        stack.shrink(1)
-        if (stack.isEmpty) condenser.setItem(index, ItemStack.EMPTY)
-    }
-
-    private fun upgraded(stack: ItemStack): ItemStack {
-        val entityData = stack.get(DataComponents.ENTITY_DATA) ?: return stack
-        val tag = entityData.copyTagWithoutId()
-        tag.putInt("tier", PlantTier.tierOf(stack).next().ordinal)
-        return stack.copy().also { it.set(DataComponents.ENTITY_DATA, TypedEntityData.of(entityData.type(), tag)) }
     }
 
     override fun quickMoveStack(player: Player, slotIndex: Int): ItemStack {

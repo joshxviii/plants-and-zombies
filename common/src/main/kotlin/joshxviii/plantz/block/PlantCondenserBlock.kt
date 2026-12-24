@@ -22,6 +22,9 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.Rotation
 import net.minecraft.world.level.block.SimpleWaterloggedBlock
 import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
@@ -85,6 +88,28 @@ class PlantCondenserBlock(properties: Properties) : BaseEntityBlock(properties),
         }
         return InteractionResult.SUCCESS
     }
+
+    override fun <T : BlockEntity> getTicker(level: Level, blockState: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
+        if (!level.isClientSide && type == PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY) {
+            BlockEntityTicker { world, _, _, entity -> (entity as PlantCondenserBlockEntity).tickDisplay(world) }
+        } else null
+
+    override fun neighborChanged(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        block: Block,
+        orientation: Orientation?,
+        movedByPiston: Boolean
+    ) {
+        if (level.isClientSide) return
+        (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.onRedstone(level.hasNeighborSignal(pos))
+    }
+
+    override fun hasAnalogOutputSignal(state: BlockState): Boolean = true
+
+    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos, direction: Direction): Int =
+        (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.analogSignal() ?: 0
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (state.getValue(LIT)) level.setBlock(pos, state.setValue(LIT, false), 3)

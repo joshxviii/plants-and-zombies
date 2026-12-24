@@ -34,11 +34,20 @@ import joshxviii.plantz.api.SolarPowered
 import joshxviii.plantz.api.getTimeMachineManager
 import net.minecraft.world.inventory.ContainerData
 import kotlin.jvm.optionals.getOrDefault
+import joshxviii.plantz.api.SolarDisplaySource
+import joshxviii.plantz.api.SolarDisplayState
+import joshxviii.plantz.api.TimeMachineManager
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 
 class TimeMachineBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState
-) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData>, SolarPowered {
+) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData>, SolarPowered, SolarDisplaySource {
+    override val solarDisplay = SolarDisplayState()
+    private var wasPowered = false
+
     var tickCount: Int = 0
     var activeTime: Int = 0
     var remainingTicks: Int = 0
@@ -85,6 +94,37 @@ class TimeMachineBlockEntity(
         serverLevel.getTimeMachineManager().remove(this)
     }
 
+    fun onRedstone(powered: Boolean) {
+        if (powered && !wasPowered) tryAddTime()
+        if (powered != wasPowered) {
+            wasPowered = powered
+            setChanged()
+        }
+    }
+
+    fun refreshDisplay() {
+        val level = level as? ServerLevel ?: return
+        val cost = if (remainingTicks >= TimeMachineManager.MAX_ACTIVE_TICKS) 0 else TimeMachineManager.ADD_TIME_SUN_COST
+        val enough = cost > 0 && storedSun >= cost
+        if (solarDisplay.update(cost, enough)) level.sendBlockUpdated(blockPos, blockState, blockState, 3)
+    }
+
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket = ClientboundBlockEntityDataPacket.create(this)
+
+    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putBoolean("plantz:Powered", wasPowered)
+        solarDisplay.save(output)
+    }
+
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        wasPowered = input.getBooleanOr("plantz:Powered", false)
+        solarDisplay.load(input)
+    }
+
     fun tryAddTime(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.addTime(this) ?: false
 
     fun tryDeactivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.deactivate(this) ?: false
@@ -103,6 +143,7 @@ class TimeMachineBlockEntity(
             level.setBlock(blockPos, newBlockState, 3)
         }
         updatePortal(newState)
+        refreshDisplay()
     }
 
     fun updatePortal(state: TimeMachineState = blockState.getValue(STATE)) {

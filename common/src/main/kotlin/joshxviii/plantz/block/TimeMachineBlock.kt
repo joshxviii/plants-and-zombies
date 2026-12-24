@@ -127,7 +127,8 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
         orientation: Orientation?,
         movedByPiston: Boolean
     ) {
-
+        if (level.isClientSide) return
+        (level.getBlockEntity(pos) as? TimeMachineBlockEntity)?.onRedstone(level.hasNeighborSignal(pos))
     }
 
     override fun rotate(state: BlockState, rotation: Rotation): BlockState {

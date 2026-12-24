@@ -15,16 +15,16 @@
       "plantz:brainzium"
     ],
     "-": [
-      "minecraft:netherite_ingot"
+      "plantz:brainz_alloy"
     ],
     "=": [
       "plantz:reinforced_brainz_alloy_block"
     ]
   },
   "pattern": [
-    "#@#",
-    "*+*",
-    "=-="
+    "-@-",
+    "#+#",
+    "=*="
   ],
   "result": {
     "count": 1,

@@ -1,6 +1,17 @@
 package joshxviii.plantz.block.entity
 
 import joshxviii.plantz.PazBlocks
+import joshxviii.plantz.PazCriteria
+import joshxviii.plantz.api.SolarDisplaySource
+import joshxviii.plantz.api.SolarDisplayState
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.DataComponents
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
+import net.minecraft.world.item.component.TypedEntityData
 import joshxviii.plantz.block.PlantCondenserBlock
 import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.PlantCondenserData
@@ -31,7 +42,7 @@ class PlantCondenserBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState,
     val outerSlots: Int = DEFAULT_OUTER_SLOTS,
-) : BlockEntity(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY, worldPosition, blockState), PazMenuProvider<PlantCondenserData>, WorldlyContainer {
+) : BlockEntity(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY, worldPosition, blockState), PazMenuProvider<PlantCondenserData>, WorldlyContainer, SolarDisplaySource {
 
     companion object {
         const val DEFAULT_OUTER_SLOTS = 6
@@ -44,6 +55,13 @@ class PlantCondenserBlockEntity(
         fun sunCost(tier: PlantTier): Int = SUN_PER_TIER * (tier.value + 1)
 
         fun outputSlot(outerSlots: Int): Int = outerSlots + 1
+
+        fun upgraded(stack: ItemStack): ItemStack {
+            val entityData = stack.get(DataComponents.ENTITY_DATA) ?: return stack
+            val tag = entityData.copyTagWithoutId()
+            tag.putInt("tier", PlantTier.tierOf(stack).next().ordinal)
+            return stack.copy().also { it.set(DataComponents.ENTITY_DATA, TypedEntityData.of(entityData.type(), tag)) }
+        }
 
         fun referenceStack(container: Container, outerSlots: Int): ItemStack {
             val center = container.getItem(CENTER_SLOT)
@@ -94,6 +112,79 @@ class PlantCondenserBlockEntity(
     }
 
     private val items: NonNullList<ItemStack> = NonNullList.withSize(outerSlots + 2, ItemStack.EMPTY)
+
+    override val solarDisplay = SolarDisplayState()
+    private var wasPowered = false
+
+    fun onRedstone(powered: Boolean) {
+        if (powered && !wasPowered) condense(null)
+        if (powered != wasPowered) {
+            wasPowered = powered
+            setChanged()
+        }
+    }
+
+    fun analogSignal(): Int {
+        val required = requiredSlots(this, outerSlots)
+        val total = required + 1
+        val filled = (CENTER_SLOT..required).count { !items[it].isEmpty }
+        return when (filled) {
+            0 -> 0
+            total -> 15
+            else -> (filled * 14 / total).coerceAtLeast(1)
+        }
+    }
+
+    fun condense(player: ServerPlayer?): Boolean {
+        val level = level as? ServerLevel ?: return false
+        val center = items[CENTER_SLOT]
+        if (center.isEmpty || !PlantCondenserMenu.isCondensable(center)) return false
+        val tier = PlantTier.tierOf(center)
+        val ringCount = requiredSlots(this, outerSlots)
+        for (i in 1..ringCount) {
+            val packet = items[i]
+            if (packet.isEmpty || !PlantCondenserMenu.matchesCenter(center, packet)) return false
+        }
+        val result = upgraded(center.copyWithCount(1))
+        val outIndex = outputSlot(outerSlots)
+        val output = items[outIndex]
+        if (!output.isEmpty && (!ItemStack.isSameItemSameComponents(output, result) || output.count >= output.maxStackSize)) return false
+        if (!SolarPower.consumeSun(level, blockPos, sunCost(tier))) return false
+        for (i in CENTER_SLOT..ringCount) {
+            val packet = items[i]
+            packet.shrink(1)
+            if (packet.isEmpty) items[i] = ItemStack.EMPTY
+        }
+        if (output.isEmpty) items[outIndex] = result else output.grow(1)
+        setChanged()
+        player?.let { PazCriteria.USE_PLANT_CONDENSER.trigger(it, PlantTier.tierOf(result)) }
+        PlantCondenserBlock.pulse(level, blockPos)
+        level.playSound(null, blockPos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.6f, 1.6f)
+        level.playSound(null, blockPos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.2f)
+        return true
+    }
+
+    fun refreshDisplay() {
+        val level = level as? ServerLevel ?: return
+        val reference = referenceStack(this, outerSlots)
+        val tier = PlantTier.tierOf(reference)
+        val cost = if (reference.isEmpty || !PlantCondenserMenu.isCondensable(reference)) 0 else sunCost(tier)
+        val enough = cost > 0 && SolarPower.getSun(level, blockPos) >= cost
+        if (solarDisplay.update(cost, enough)) level.sendBlockUpdated(blockPos, blockState, blockState, 3)
+    }
+
+    fun tickDisplay(level: net.minecraft.world.level.Level) {
+        if (level.gameTime % 20L == 0L) refreshDisplay()
+    }
+
+    override fun setChanged() {
+        super.setChanged()
+        refreshDisplay()
+    }
+
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket = ClientboundBlockEntityDataPacket.create(this)
+
+    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
 
     private val syncedData = object : ContainerData {
         override fun get(index: Int): Int {
@@ -168,12 +259,16 @@ class PlantCondenserBlockEntity(
     override fun saveAdditional(output: ValueOutput) {
         super.saveAdditional(output)
         ContainerHelper.saveAllItems(output, items)
+        output.putBoolean("plantz:Powered", wasPowered)
+        solarDisplay.save(output)
     }
 
     override fun loadAdditional(input: ValueInput) {
         super.loadAdditional(input)
         items.clear()
         ContainerHelper.loadAllItems(input, items)
+        wasPowered = input.getBooleanOr("plantz:Powered", false)
+        solarDisplay.load(input)
     }
 
     private fun openingData() = PlantCondenserData(blockPos, outerSlots)
