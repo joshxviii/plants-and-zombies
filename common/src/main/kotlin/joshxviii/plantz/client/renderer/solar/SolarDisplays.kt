@@ -6,7 +6,7 @@ object SolarDisplays {
     }
 
     val SOLAR_MONITOR = solarDisplay(hiddenBelow = 0) {
-        face(DisplaySide.FRONT, x = 2.5f, y = 4f, z = -4f, width = 11f, height = 8f)
+        face(DisplaySide.FRONT, x = 2.5f, y = 1f, z = -4f, width = 11f, height = 5f)
     }
 
     val PLANT_CONDENSER = solarDisplay {
