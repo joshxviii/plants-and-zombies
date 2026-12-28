@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import joshxviii.plantz.api.SolarDisplaySource
 import joshxviii.plantz.client.gui.Fonts
-import joshxviii.plantz.client.gui.Fonts.withFont
 import joshxviii.plantz.client.gui.SolarTooltip
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
@@ -18,8 +17,8 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import net.minecraft.util.LightCoordsUtil
-import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 
 enum class DisplaySide(private val rotate: (PoseStack) -> Unit) {
@@ -35,6 +34,8 @@ enum class DisplaySide(private val rotate: (PoseStack) -> Unit) {
 
 enum class DisplayAlign { LEFT, CENTER, RIGHT }
 
+enum class DisplayValue { COST, TOTAL }
+
 data class SolarDisplayFace(
     val side: DisplaySide,
     val x: Float,
@@ -49,61 +50,35 @@ data class SolarDisplayFace(
     val font: Identifier? = Fonts.DOT_DISPLAY,
 )
 
-class SolarDisplayBuilder {
-    internal val faces = mutableListOf<SolarDisplayFace>()
-
-    fun face(
-        side: DisplaySide,
-        x: Float,
-        y: Float,
-        width: Float,
-        height: Float,
-        z: Float = 0f,
-        align: DisplayAlign = DisplayAlign.CENTER,
-        maxScale: Float = Float.MAX_VALUE,
-        glyphHeight: Float = 7f,
-        emissive: Boolean = true,
-        font: Identifier? = Fonts.DOT_DISPLAY,
-    ) {
-        faces += SolarDisplayFace(side, x, y, width, height, z, align, maxScale, glyphHeight, emissive, font)
-    }
-}
-
-fun solarDisplay(hiddenBelow: Int = 1, builder: SolarDisplayBuilder.() -> Unit): SolarDisplay =
-    SolarDisplay(SolarDisplayBuilder().apply(builder).faces.toList(), hiddenBelow)
-
 open class SolarDisplayRenderState : BlockEntityRenderState() {
     var facing: Direction = Direction.NORTH
-    var cost: Int = 0
+    var connected: Boolean = false
+    var total: Int = 0
+    var cost: Int? = null
     var enough: Boolean = false
+    var display: SolarDisplay? = null
 }
 
-class SolarDisplay(private val faces: List<SolarDisplayFace>, private val hiddenBelow: Int = 1) {
-
-    fun extract(blockEntity: BlockEntity, source: SolarDisplaySource, state: SolarDisplayRenderState) {
-        state.facing = blockEntity.blockState.getOptionalValue(HorizontalDirectionalBlock.FACING).orElse(Direction.NORTH)
-        state.cost = source.solarDisplay.cost
-        state.enough = source.solarDisplay.enough
-    }
+class SolarDisplay(private val faces: List<SolarDisplayFace>, private val value: DisplayValue = DisplayValue.COST) {
 
     fun submit(state: SolarDisplayRenderState, poseStack: PoseStack, collector: SubmitNodeCollector) {
-        if (state.cost < hiddenBelow) return
+        if (!state.connected) return
+        val number = if (value == DisplayValue.TOTAL) state.total else state.cost ?: 0
         val font = Minecraft.getInstance().font
         val color = ARGB.opaque(if (state.enough) SolarTooltip.SUN_COLOR else SolarTooltip.WARNING_COLOR)
-        for (face in faces) submitFace(face, state, poseStack, collector, font, color)
+        for (face in faces) submitFace(face, state, number, poseStack, collector, font, color)
     }
 
     private fun submitFace(
         face: SolarDisplayFace,
         state: SolarDisplayRenderState,
+        number: Int,
         poseStack: PoseStack,
         collector: SubmitNodeCollector,
         font: Font,
         color: Int
     ) {
-        val base = Component.literal(state.cost.toString())
-        val text = base // if (face.font != null) base.withFont(face.font) else base
-        val sequence = text.visualOrderText
+        val sequence = Component.literal(number.toString()).visualOrderText
         val textWidth = font.width(sequence).toFloat().coerceAtLeast(1f)
         val scale = minOf(face.maxScale, face.width / textWidth, face.height / face.glyphHeight)
         val x = face.x + when (face.align) {
@@ -128,8 +103,33 @@ class SolarDisplay(private val faces: List<SolarDisplayFace>, private val hidden
     }
 }
 
-class SolarDisplayRenderer<T>(private val display: SolarDisplay) :
-    BlockEntityRenderer<T, SolarDisplayRenderState> where T : BlockEntity, T : SolarDisplaySource {
+object SolarDebugLabel {
+    fun submit(state: SolarDisplayRenderState, poseStack: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
+        val minecraft = Minecraft.getInstance()
+        if (!minecraft.debugEntries.isOverlayVisible) return
+        val hit = minecraft.hitResult as? BlockHitResult ?: return
+        if (hit.blockPos != state.blockPos) return
+        val lines = mutableListOf<String>()
+        if (state.connected) {
+            lines.add("Total: ${state.total}")
+            lines.add("Cost: ${state.cost ?: "not set"}")
+        }
+        else lines.add("Disconnected")
+        val font = minecraft.font
+        val color = ARGB.opaque(if (state.enough) SolarTooltip.SUN_COLOR else if (state.connected) SolarTooltip.WARNING_COLOR else 0xAAAAAA)
+        lines.forEachIndexed { index, line ->
+            val sequence = Component.literal(line).visualOrderText
+            poseStack.pushPose()
+            poseStack.translate(0.5, 1.35 + (lines.size - 1 - index) * 0.12, 0.5)
+            poseStack.rotate(camera.orientation)
+            poseStack.scale(0.02f, -0.02f, 0.02f)
+            collector.submitText(poseStack, -font.width(sequence) / 2f, 0f, sequence, false, Font.DisplayMode.SEE_THROUGH, LightCoordsUtil.FULL_BRIGHT, color, 0x80000000.toInt(), 0)
+            poseStack.popPose()
+        }
+    }
+}
+
+class SolarDisplayRenderer<T> : BlockEntityRenderer<T, SolarDisplayRenderState> where T : BlockEntity, T : SolarDisplaySource {
 
     override fun createRenderState(): SolarDisplayRenderState = SolarDisplayRenderState()
 
@@ -141,7 +141,7 @@ class SolarDisplayRenderer<T>(private val display: SolarDisplay) :
         breakProgress: ModelFeatureRenderer.CrumblingOverlay?
     ) {
         super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress)
-        display.extract(blockEntity, blockEntity, state)
+        SolarDisplays.extract(blockEntity, blockEntity, state)
     }
 
     override fun submit(
@@ -150,6 +150,7 @@ class SolarDisplayRenderer<T>(private val display: SolarDisplay) :
         collector: SubmitNodeCollector,
         camera: CameraRenderState
     ) {
-        display.submit(state, poseStack, collector)
+        state.display?.submit(state, poseStack, collector)
+        SolarDebugLabel.submit(state, poseStack, collector, camera)
     }
 }

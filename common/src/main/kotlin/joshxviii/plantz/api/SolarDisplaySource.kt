@@ -8,25 +8,32 @@ interface SolarDisplaySource {
 }
 
 class SolarDisplayState {
-    var cost: Int = 0
+    var connected: Boolean = false
         private set
-    var enough: Boolean = false
+    var total: Int = 0
+        private set
+    var cost: Int? = null
         private set
 
-    fun update(cost: Int, enough: Boolean): Boolean {
-        if (this.cost == cost && this.enough == enough) return false
+    val enough: Boolean get() = connected && cost?.let { total >= it } == true
+
+    fun update(connected: Boolean, total: Int, cost: Int?): Boolean {
+        if (this.connected == connected && this.total == total && this.cost == cost) return false
+        this.connected = connected
+        this.total = total
         this.cost = cost
-        this.enough = enough
         return true
     }
 
     fun save(output: ValueOutput) {
-        output.putInt("plantz:DisplayCost", cost)
-        output.putBoolean("plantz:DisplayEnough", enough)
+        output.putBoolean("plantz:Connected", connected)
+        output.putInt("plantz:Total", total)
+        output.putInt("plantz:Cost", cost ?: -1)
     }
 
     fun load(input: ValueInput) {
-        cost = input.getIntOr("plantz:DisplayCost", 0)
-        enough = input.getBooleanOr("plantz:DisplayEnough", false)
+        connected = input.getBooleanOr("plantz:Connected", false)
+        total = input.getIntOr("plantz:Total", 0)
+        cost = input.getIntOr("plantz:Cost", -1).takeIf { it >= 0 }
     }
 }

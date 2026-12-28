@@ -25,7 +25,8 @@ class TimeMachineMenu(
         const val SYNC_REMAINING_SECONDS = 0
         const val SYNC_STORED_SUN = 1
         const val SYNC_CONNECTED = 2
-        const val SYNC_SIZE = 3
+        const val SYNC_COST = 3
+        const val SYNC_SIZE = 4
     }
 
     init {
@@ -35,13 +36,13 @@ class TimeMachineMenu(
 
     val remainingTicks: Int get() = syncedData.get(SYNC_REMAINING_SECONDS) * 20
     val storedSun: Int get() = syncedData.get(SYNC_STORED_SUN)
-    override val requiredSun: Int get() = TimeMachineManager.ADD_TIME_SUN_COST
+    override val requiredSun: Int get() = syncedData.get(SYNC_COST)
     override val availableSun: Int get() = storedSun
     val isConnected: Boolean get() = syncedData.get(SYNC_CONNECTED) != 0
     val isActive: Boolean get() = remainingTicks > 0
 
     val canAddTime: Boolean
-        get() = isConnected && storedSun >= TimeMachineManager.ADD_TIME_SUN_COST && remainingTicks < TimeMachineManager.MAX_ACTIVE_TICKS
+        get() = isConnected && storedSun >= requiredSun && remainingTicks < TimeMachineManager.MAX_ACTIVE_TICKS
 
     override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
         val machine = player.level().getBlockEntity(blockPos) as? TimeMachineBlockEntity ?: return false

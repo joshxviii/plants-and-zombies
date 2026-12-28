@@ -1,11 +1,12 @@
 package joshxviii.plantz.block.entity
 
 import joshxviii.plantz.PazBlocks
-import joshxviii.plantz.api.SolarDisplaySource
+import joshxviii.plantz.api.SolarPowered
 import joshxviii.plantz.api.SolarDisplayState
 import joshxviii.plantz.api.SolarPower
 import joshxviii.plantz.block.SolarMonitorBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -18,27 +19,26 @@ import net.minecraft.world.level.storage.ValueOutput
 class SolarMonitorBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState,
-) : BlockEntity(PazBlocks.SOLAR_MONITOR_ENTITY, worldPosition, blockState), SolarDisplaySource {
+) : BlockEntity(PazBlocks.SOLAR_MONITOR_ENTITY, worldPosition, blockState), SolarPowered {
 
     companion object {
-        const val REFRESH_INTERVAL = 10L
-        const val DISCONNECTED = -1
 
         fun tick(level: Level, pos: BlockPos, state: BlockState, monitor: SolarMonitorBlockEntity) {
-            if (Math.floorMod(level.gameTime + pos.asLong(), REFRESH_INTERVAL) == 0L) monitor.refresh(level, pos, state)
+            if (Math.floorMod(level.gameTime + pos.asLong(), SolarPower.REFRESH_INTERVAL.toLong()) == 0L) monitor.refresh(level, pos, state)
         }
     }
 
-    override val solarDisplay = SolarDisplayState().also { it.update(DISCONNECTED, true) }
+    override val solarDisplay = SolarDisplayState()
+    override val solarLevel: Level? get() = level
+    override val solarPos: BlockPos get() = blockPos
+
+    override fun solarCost(): Int = 0
+
+    override fun solarFaces(): (Direction) -> Boolean = { SolarMonitorBlock.isConnectionFace(blockState, it) }
 
     private fun refresh(level: Level, pos: BlockPos, state: BlockState) {
-        val batteries = SolarPower.findBatteries(level, pos) { SolarMonitorBlock.isConnectionFace(state, it) }
-        val connected = batteries.isNotEmpty()
-        val sun = if (connected) batteries.sumOf { it.getStoredSun() } else DISCONNECTED
-        if (solarDisplay.update(sun, true)) {
-            setChanged()
-            level.sendBlockUpdated(pos, state, state, 3)
-        }
+        if (refreshSolar()) setChanged()
+        val connected = solarDisplay.connected
         if (state.getValue(SolarMonitorBlock.ACTIVE) != connected) {
             level.setBlock(pos, state.setValue(SolarMonitorBlock.ACTIVE, connected), 3)
         }

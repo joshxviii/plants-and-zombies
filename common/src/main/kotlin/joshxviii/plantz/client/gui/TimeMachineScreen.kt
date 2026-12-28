@@ -99,7 +99,7 @@ class TimeMachineScreen(
 
     fun hasPower(): Boolean {
         val state = minecraft.level?.getBlockState(menu.blockPos) ?: return false
-        return state.`is`(PazBlocks.TIME_MACHINE) && state.getValue(TimeMachineBlock.STATE) == TimeMachineState.ACTIVE
+        return state.`is`(PazBlocks.TIME_MACHINE) && state.getValue(TimeMachineBlock.STATE) != TimeMachineState.INACTIVE
     }
 
     override fun containerTick() {

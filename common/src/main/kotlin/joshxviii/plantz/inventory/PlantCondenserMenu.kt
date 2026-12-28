@@ -108,7 +108,7 @@ class PlantCondenserMenu(
     val centerStack: ItemStack get() = condenser.getItem(PlantCondenserBlockEntity.CENTER_SLOT)
     val referenceStack: ItemStack get() = PlantCondenserBlockEntity.referenceStack(condenser, outerSlots)
     val tier: PlantTier get() = PlantTier.tierOf(referenceStack)
-    val sunCost: Int get() = PlantCondenserBlockEntity.sunCost(tier)
+    val sunCost: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_COST) * (tier.value + 1)
     override val requiredSun: Int get() = sunCost
     override val availableSun: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_AVAILABLE_SUN)
     val batteryCount: Int get() = syncedData.get(PlantCondenserBlockEntity.SYNC_BATTERY_COUNT)

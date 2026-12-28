@@ -31,8 +31,9 @@ import joshxviii.plantz.client.renderer.entity.SunRenderer
 import joshxviii.plantz.client.renderer.MailboxRenderer
 import joshxviii.plantz.client.renderer.TimeMachineRenderer
 import joshxviii.plantz.client.renderer.solar.SolarDisplayRenderer
-import joshxviii.plantz.client.renderer.solar.SolarDisplays
 import joshxviii.plantz.client.renderer.TimePortalRenderer
+import joshxviii.plantz.block.entity.PlantCondenserBlockEntity
+import joshxviii.plantz.block.entity.SolarMonitorBlockEntity
 import joshxviii.plantz.client.renderer.WornPlantRenderData
 import joshxviii.plantz.client.renderer.entity.zombie.GargantuarRenderer
 import joshxviii.plantz.client.renderer.entity.zombie.PirateCaptainRenderer
@@ -290,8 +291,8 @@ object PazModels {
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.GARDEN_GNOME_ENTITY) { GardenGnomeBlockRenderer(GnomeModel(it.bakeLayer(GnomeModel.LAYER_LOCATION))) }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SUN_BATTERY_BLOCK_ENTITY) { SunBatteryRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_MACHINE_ENTITY) { TimeMachineRenderer() }
-        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SOLAR_MONITOR_ENTITY) { SolarDisplayRenderer(SolarDisplays.SOLAR_MONITOR) }
-        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY) { SolarDisplayRenderer(SolarDisplays.PLANT_CONDENSER) }
+        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SOLAR_MONITOR_ENTITY) { SolarDisplayRenderer<SolarMonitorBlockEntity>() }
+        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY) { SolarDisplayRenderer<PlantCondenserBlockEntity>() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_PORTAL_ENTITY) { TimePortalRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.MAILBOX_ENTITY) { MailboxRenderer() }
     }

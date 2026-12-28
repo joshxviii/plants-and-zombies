@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import joshxviii.plantz.block.TimeMachineBlock
 import joshxviii.plantz.block.entity.TimeMachineBlockEntity
+import joshxviii.plantz.client.renderer.solar.SolarDebugLabel
 import joshxviii.plantz.client.renderer.solar.SolarDisplayRenderState
 import joshxviii.plantz.client.renderer.solar.SolarDisplays
 import net.minecraft.client.renderer.SubmitNodeCollector
@@ -33,7 +34,7 @@ class TimeMachineRenderer() : BlockEntityRenderer<TimeMachineBlockEntity, TimeMa
         state.facing = blockEntity.blockState.getValue(TimeMachineBlock.FACING)
         state.activePortalTime = blockEntity.activeTime
         super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress)
-        SolarDisplays.TIME_MACHINE.extract(blockEntity, blockEntity, state)
+        SolarDisplays.extract(blockEntity, blockEntity, state)
     }
 
     override fun submit(
@@ -42,7 +43,8 @@ class TimeMachineRenderer() : BlockEntityRenderer<TimeMachineBlockEntity, TimeMa
         collector: SubmitNodeCollector,
         camera: CameraRenderState
     ) {
-        SolarDisplays.TIME_MACHINE.submit(state, poseStack, collector)
+        state.display?.submit(state, poseStack, collector)
+        SolarDebugLabel.submit(state, poseStack, collector, camera)
     }
 }
 

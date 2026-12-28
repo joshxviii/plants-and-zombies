@@ -1,0 +1,6 @@
+{
+	"parent": "plantz:block/time_machine",
+	"textures": {
+		"0": "plantz:block/time_machine/time_machine_portal"
+	}
+}

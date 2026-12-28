@@ -1,0 +1,6 @@
+{
+  "display": "cost",
+  "faces": [
+    { "side": "front", "x": 7.5, "y": 10, "z": -1, "width": 7, "height": 4 }
+  ]
+}

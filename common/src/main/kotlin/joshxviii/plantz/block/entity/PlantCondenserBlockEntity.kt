@@ -1,8 +1,9 @@
 package joshxviii.plantz.block.entity
 
+import joshxviii.plantz.PazConfig
 import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.PazCriteria
-import joshxviii.plantz.api.SolarDisplaySource
+import joshxviii.plantz.api.SolarPowered
 import joshxviii.plantz.api.SolarDisplayState
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
@@ -42,17 +43,15 @@ class PlantCondenserBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState,
     val outerSlots: Int = DEFAULT_OUTER_SLOTS,
-) : BlockEntity(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY, worldPosition, blockState), PazMenuProvider<PlantCondenserData>, WorldlyContainer, SolarDisplaySource {
+) : BlockEntity(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY, worldPosition, blockState), PazMenuProvider<PlantCondenserData>, WorldlyContainer, SolarPowered {
 
     companion object {
         const val DEFAULT_OUTER_SLOTS = 6
-        const val SUN_PER_TIER = 32
         const val CENTER_SLOT = 0
         const val SYNC_AVAILABLE_SUN = 0
         const val SYNC_BATTERY_COUNT = 1
-        const val SYNC_SIZE = 2
-
-        fun sunCost(tier: PlantTier): Int = SUN_PER_TIER * (tier.value + 1)
+        const val SYNC_COST = 2
+        const val SYNC_SIZE = 3
 
         fun outputSlot(outerSlots: Int): Int = outerSlots + 1
 
@@ -149,7 +148,7 @@ class PlantCondenserBlockEntity(
         val outIndex = outputSlot(outerSlots)
         val output = items[outIndex]
         if (!output.isEmpty && (!ItemStack.isSameItemSameComponents(output, result) || output.count >= output.maxStackSize)) return false
-        if (!SolarPower.consumeSun(level, blockPos, sunCost(tier))) return false
+        if (!SolarPower.consumeSun(level, blockPos, PazConfig.PLANT_CONDENSER_COST * (tier.value + 1))) return false
         for (i in CENTER_SLOT..ringCount) {
             val packet = items[i]
             packet.shrink(1)
@@ -166,15 +165,24 @@ class PlantCondenserBlockEntity(
 
     fun refreshDisplay() {
         val level = level as? ServerLevel ?: return
+        refreshSolar()
+        if (networkConnected != solarDisplay.connected) {
+            networkConnected = solarDisplay.connected
+            updateOpen()
+        }
+    }
+
+    override val solarLevel: net.minecraft.world.level.Level? get() = level
+    override val solarPos: BlockPos get() = blockPos
+
+    override fun solarCost(): Int? {
         val reference = referenceStack(this, outerSlots)
-        val tier = PlantTier.tierOf(reference)
-        val cost = if (reference.isEmpty || !PlantCondenserMenu.isCondensable(reference)) 0 else sunCost(tier)
-        val enough = cost > 0 && SolarPower.getSun(level, blockPos) >= cost
-        if (solarDisplay.update(cost, enough)) level.sendBlockUpdated(blockPos, blockState, blockState, 3)
+        if (reference.isEmpty || !PlantCondenserMenu.isCondensable(reference)) return null
+        return PazConfig.PLANT_CONDENSER_COST * (PlantTier.tierOf(reference).value + 1)
     }
 
     fun tickDisplay(level: net.minecraft.world.level.Level) {
-        if (level.gameTime % 20L == 0L) refreshDisplay()
+        if (Math.floorMod(level.gameTime + blockPos.asLong(), SolarPower.REFRESH_INTERVAL.toLong()) == 0L) refreshDisplay()
     }
 
     override fun setChanged() {
@@ -192,6 +200,7 @@ class PlantCondenserBlockEntity(
             return when (index) {
                 SYNC_AVAILABLE_SUN -> SolarPower.getSun(level, blockPos).coerceAtMost(Short.MAX_VALUE.toInt())
                 SYNC_BATTERY_COUNT -> SolarPower.findBatteries(level, blockPos).size
+                SYNC_COST -> PazConfig.PLANT_CONDENSER_COST
                 else -> 0
             }
         }
@@ -200,6 +209,7 @@ class PlantCondenserBlockEntity(
     }
 
     private var viewers = 0
+    private var networkConnected = false
 
     fun startOpen() {
         viewers++
@@ -215,7 +225,7 @@ class PlantCondenserBlockEntity(
         val level = level ?: return
         val state = blockState
         if (!state.`is`(PazBlocks.PLANT_CONDENSER_BLOCK)) return
-        val open = viewers > 0
+        val open = networkConnected || viewers > 0
         if (state.getValue(PlantCondenserBlock.OPEN) != open) level.setBlock(blockPos, state.setValue(PlantCondenserBlock.OPEN, open), 3)
     }
 

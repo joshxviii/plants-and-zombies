@@ -1,5 +1,6 @@
 package joshxviii.plantz.block.entity
 
+import joshxviii.plantz.PazConfig
 import joshxviii.plantz.platform.PazMenuProvider
 import joshxviii.plantz.PazBlocks
 import joshxviii.plantz.TimeMachineData
@@ -44,7 +45,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 class TimeMachineBlockEntity(
     worldPosition: BlockPos,
     blockState: BlockState
-) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData>, SolarPowered, SolarDisplaySource {
+) : BlockEntity(PazBlocks.TIME_MACHINE_ENTITY, worldPosition, blockState), PazMenuProvider<TimeMachineData>, SolarPowered {
     override val solarDisplay = SolarDisplayState()
     private var wasPowered = false
 
@@ -65,6 +66,7 @@ class TimeMachineBlockEntity(
             TimeMachineMenu.SYNC_REMAINING_SECONDS -> (remainingTicks + 19) / 20
             TimeMachineMenu.SYNC_STORED_SUN -> storedSun.coerceAtMost(Short.MAX_VALUE.toInt())
             TimeMachineMenu.SYNC_CONNECTED -> if (batteryConnected) 1 else 0
+            TimeMachineMenu.SYNC_COST -> PazConfig.TIME_MACHINE_COST
             else -> 0
         }
         override fun set(index: Int, value: Int) {}
@@ -74,7 +76,7 @@ class TimeMachineBlockEntity(
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, blockEntity: TimeMachineBlockEntity) {
             blockEntity.tickCount++
-            if (state.getValue(STATE) == TimeMachineState.ACTIVE) blockEntity.activeTime++
+            if (state.getValue(STATE) == TimeMachineState.PORTAL) blockEntity.activeTime++
             else blockEntity.activeTime = 0
             if (level is ServerLevel) level.getTimeMachineManager().register(blockEntity)
         }
@@ -104,10 +106,13 @@ class TimeMachineBlockEntity(
 
     fun refreshDisplay() {
         val level = level as? ServerLevel ?: return
-        val cost = if (remainingTicks >= TimeMachineManager.MAX_ACTIVE_TICKS) 0 else TimeMachineManager.ADD_TIME_SUN_COST
-        val enough = cost > 0 && storedSun >= cost
-        if (solarDisplay.update(cost, enough)) level.sendBlockUpdated(blockPos, blockState, blockState, 3)
+        pushSolarState(level, batteryConnected, storedSun)
     }
+
+    override fun solarCost(): Int? =
+        if (remainingTicks >= TimeMachineManager.MAX_ACTIVE_TICKS) null else PazConfig.TIME_MACHINE_COST
+
+    override fun refreshSolar(): Boolean = false
 
     override fun getUpdatePacket(): ClientboundBlockEntityDataPacket = ClientboundBlockEntityDataPacket.create(this)
 
@@ -151,7 +156,7 @@ class TimeMachineBlockEntity(
         val portalPos = blockPos.above().above()
         val portalState = level.getBlockState(portalPos)
 
-        if (state == TimeMachineState.ACTIVE) {
+        if (state == TimeMachineState.PORTAL) {
             if (portalState.`is`(PazBlocks.TIME_PORTAL)) {
                 val facing = blockState.getValue(FACING)
                 if (portalState.getValue(TimePortalBlock.FACING) != facing) {
