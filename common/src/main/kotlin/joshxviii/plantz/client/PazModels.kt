@@ -290,6 +290,7 @@ object PazModels {
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.GARDEN_GNOME_ENTITY) { GardenGnomeBlockRenderer(GnomeModel(it.bakeLayer(GnomeModel.LAYER_LOCATION))) }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SUN_BATTERY_BLOCK_ENTITY) { SunBatteryRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_MACHINE_ENTITY) { TimeMachineRenderer() }
+        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SOLAR_MONITOR_ENTITY) { SolarDisplayRenderer(SolarDisplays.SOLAR_MONITOR) }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY) { SolarDisplayRenderer(SolarDisplays.PLANT_CONDENSER) }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_PORTAL_ENTITY) { TimePortalRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.MAILBOX_ENTITY) { MailboxRenderer() }

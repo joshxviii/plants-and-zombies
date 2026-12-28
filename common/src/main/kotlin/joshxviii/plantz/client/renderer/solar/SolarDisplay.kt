@@ -69,8 +69,8 @@ class SolarDisplayBuilder {
     }
 }
 
-fun solarDisplay(builder: SolarDisplayBuilder.() -> Unit): SolarDisplay =
-    SolarDisplay(SolarDisplayBuilder().apply(builder).faces.toList())
+fun solarDisplay(hiddenBelow: Int = 1, builder: SolarDisplayBuilder.() -> Unit): SolarDisplay =
+    SolarDisplay(SolarDisplayBuilder().apply(builder).faces.toList(), hiddenBelow)
 
 open class SolarDisplayRenderState : BlockEntityRenderState() {
     var facing: Direction = Direction.NORTH
@@ -78,7 +78,7 @@ open class SolarDisplayRenderState : BlockEntityRenderState() {
     var enough: Boolean = false
 }
 
-class SolarDisplay(private val faces: List<SolarDisplayFace>) {
+class SolarDisplay(private val faces: List<SolarDisplayFace>, private val hiddenBelow: Int = 1) {
 
     fun extract(blockEntity: BlockEntity, source: SolarDisplaySource, state: SolarDisplayRenderState) {
         state.facing = blockEntity.blockState.getOptionalValue(HorizontalDirectionalBlock.FACING).orElse(Direction.NORTH)
@@ -87,7 +87,7 @@ class SolarDisplay(private val faces: List<SolarDisplayFace>) {
     }
 
     fun submit(state: SolarDisplayRenderState, poseStack: PoseStack, collector: SubmitNodeCollector) {
-        if (state.cost <= 0) return
+        if (state.cost < hiddenBelow) return
         val font = Minecraft.getInstance().font
         val color = ARGB.opaque(if (state.enough) SolarTooltip.SUN_COLOR else SolarTooltip.WARNING_COLOR)
         for (face in faces) submitFace(face, state, poseStack, collector, font, color)

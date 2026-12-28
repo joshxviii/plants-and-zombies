@@ -4,6 +4,7 @@
     "minecraft:dispenser",
     "plantz:time_machine",
     "plantz:plant_condenser",
-    "plantz:solar_converter"
+    "plantz:solar_converter",
+    "plantz:solar_monitor"
   ]
 }

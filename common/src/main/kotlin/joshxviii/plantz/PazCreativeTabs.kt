@@ -171,6 +171,7 @@ object PazCreativeTabs {
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(PazBlocks.SOLAR_TUBE)
             output.accept(PazBlocks.SOLAR_CONVERTER)
+            output.accept(PazBlocks.SOLAR_MONITOR)
             output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
         }

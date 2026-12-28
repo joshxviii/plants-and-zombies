@@ -19,9 +19,10 @@ object SolarPower {
         return if (batteryPos.relative(supportDir) == supportPos) be else null
     }
 
-    fun findBatteries(level: Level, pos: BlockPos, minSun: Int = 0): List<SunBatteryBlockEntity> {
+    fun findBatteries(level: Level, pos: BlockPos, minSun: Int = 0, faces: (Direction) -> Boolean = { true }): List<SunBatteryBlockEntity> {
         val found = LinkedHashMap<BlockPos, SunBatteryBlockEntity>()
         for (dir in Direction.entries) {
+            if (!faces(dir)) continue
             val neighbourPos = pos.relative(dir).immutable()
             val neighbourState = level.getBlockState(neighbourPos)
             if (neighbourState.`is`(PazBlocks.SUN_BATTERY_BLOCK)) {

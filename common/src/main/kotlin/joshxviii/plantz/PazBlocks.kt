@@ -104,6 +104,19 @@ object PazBlocks {
         ::SolarConverterBlockEntity,
         SOLAR_CONVERTER
     )
+    @JvmField val SOLAR_MONITOR: Block = registerBlock(
+        "solar_monitor",
+        BlockBehaviour.Properties.of()
+            .sound(SoundType.COPPER)
+            .strength(0.6F)
+            .noOcclusion(),
+        ::SolarMonitorBlock
+    )
+    val SOLAR_MONITOR_ENTITY: BlockEntityType<SolarMonitorBlockEntity> = registerBlockEntity(
+        "solar_monitor",
+        ::SolarMonitorBlockEntity,
+        SOLAR_MONITOR
+    )
     @JvmField val PLANT_CONDENSER_BLOCK: Block = registerBlock(
         "plant_condenser",
         BlockBehaviour.Properties.of()
