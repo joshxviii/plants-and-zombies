@@ -1,7 +1,0 @@
-{
-  "parent": "plantz:block/plant_condenser",
-  "textures": {
-    "0": "plantz:block/plant_condenser/plant_condenser_off",
-    "particle": "plantz:block/plant_condenser/plant_condenser_off"
-  }
-}
