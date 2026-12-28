@@ -20,8 +20,6 @@ class TimeMachineMenu(
 ) : AbstractContainerMenu(PazMenus.TIME_MACHINE_MENU, containerId), SolarMenu {
 
     companion object {
-        const val BUTTON_ADD_TIME = 0
-        const val BUTTON_DEACTIVATE = 1
         const val SYNC_REMAINING_SECONDS = 0
         const val SYNC_STORED_SUN = 1
         const val SYNC_CONNECTED = 2
@@ -40,18 +38,6 @@ class TimeMachineMenu(
     override val availableSun: Int get() = storedSun
     val isConnected: Boolean get() = syncedData.get(SYNC_CONNECTED) != 0
     val isActive: Boolean get() = remainingTicks > 0
-
-    val canAddTime: Boolean
-        get() = isConnected && storedSun >= requiredSun && remainingTicks < TimeMachineManager.MAX_ACTIVE_TICKS
-
-    override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
-        val machine = player.level().getBlockEntity(blockPos) as? TimeMachineBlockEntity ?: return false
-        return when (buttonId) {
-            BUTTON_ADD_TIME -> machine.tryAddTime()
-            BUTTON_DEACTIVATE -> machine.tryDeactivate()
-            else -> false
-        }
-    }
 
     override fun quickMoveStack(player: Player, slotIndex: Int): ItemStack = ItemStack.EMPTY
 

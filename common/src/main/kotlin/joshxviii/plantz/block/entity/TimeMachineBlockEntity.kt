@@ -132,8 +132,6 @@ class TimeMachineBlockEntity(
 
     fun tryAddTime(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.addTime(this) ?: false
 
-    fun tryDeactivate(): Boolean = (level as? ServerLevel)?.getTimeMachineManager()?.deactivate(this) ?: false
-
     internal fun applySharedState(newState: TimeMachineState, charge: Int, facing: Direction, remaining: Int, sun: Int, connected: Boolean) {
         val level = level as? ServerLevel ?: return
         remainingTicks = remaining

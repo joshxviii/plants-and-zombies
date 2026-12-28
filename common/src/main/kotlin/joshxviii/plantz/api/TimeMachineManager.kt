@@ -10,6 +10,7 @@ import joshxviii.plantz.block.TimeMachineState
 import joshxviii.plantz.block.TimePortalBlock
 import joshxviii.plantz.block.entity.TimeMachineBlockEntity
 import joshxviii.plantz.pazResource
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.SectionPos
@@ -96,17 +97,10 @@ class TimeMachineManager private constructor(
         link.remainingTicks = minOf(link.remainingTicks + ADD_TIME_TICKS, MAX_ACTIVE_TICKS)
         setDirty()
         scan(loaded, link)
-        loaded.forEach { applyState(it, link) }
-        return true
-    }
-
-    fun deactivate(machine: TimeMachineBlockEntity): Boolean {
-        val server = (machine.level as? ServerLevel)?.server ?: return false
-        val link = register(machine)
-        if (!link.isActive) return false
-        link.remainingTicks = 0
-        setDirty()
-        loadedMachines(server, link).forEach { applyState(it, link) }
+        loaded.forEach {
+            applyState(it, link)
+            it.playSound(SoundEvents.RESPAWN_ANCHOR_CHARGE, 1.2f)
+        }
         return true
     }
 

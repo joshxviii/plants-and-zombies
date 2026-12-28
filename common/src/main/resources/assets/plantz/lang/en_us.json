@@ -508,8 +508,6 @@
 
   "container.plantz.time_machine.wip": "???",
   "container.plantz.time_machine.display": "NEXT STOP: %s",
-  "gui.plantz.time_machine.add_time": "+1 Minute",
-  "gui.plantz.time_machine.deactivate": "Deactivate Portal",
 
   "gui.plantz.condenser.stat_change": "%s > %s",
   "gui.plantz.condenser.stat_max": "%s (Max Tier)",

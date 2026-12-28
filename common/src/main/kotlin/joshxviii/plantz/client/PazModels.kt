@@ -144,6 +144,7 @@ object PazModels {
         PazClientPlatform.registerModelLayer(IceShroomModel.LAYER_LOCATION) { IceShroomModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(DoomShroomModel.LAYER_LOCATION) { DoomShroomModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(SeaShroomModel.LAYER_LOCATION) { SeaShroomModel.createBodyLayer() }
+        PazClientPlatform.registerModelLayer(StarFruitModel.LAYER_LOCATION) { StarFruitModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(CoffeeBeanModel.LAYER_LOCATION) { CoffeeBeanModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(GraveBusterModel.LAYER_LOCATION) { GraveBusterModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(PumpkinModel.LAYER_LOCATION) { PumpkinModel.createBodyLayer() }
@@ -226,6 +227,7 @@ object PazModels {
         PazClientPlatform.registerEntityRenderer(PazEntities.ICE_SHROOM) { PlantRenderer(IceShroomModel(it.bakeLayer(IceShroomModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.DOOM_SHROOM) { PlantRenderer(DoomShroomModel(it.bakeLayer(DoomShroomModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.SEA_SHROOM) { PlantRenderer(SeaShroomModel(it.bakeLayer(SeaShroomModel.LAYER_LOCATION)), it) }
+        PazClientPlatform.registerEntityRenderer(PazEntities.STAR_FRUIT) { PlantRenderer(StarFruitModel(it.bakeLayer(StarFruitModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.COFFEE_BEAN) { PlantRenderer(CoffeeBeanModel(it.bakeLayer(CoffeeBeanModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.GRAVE_BUSTER) { PlantRenderer(GraveBusterModel(it.bakeLayer(GraveBusterModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.PUMPKIN) { PumpkinRenderer(it) }

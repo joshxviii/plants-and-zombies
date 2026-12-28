@@ -44,7 +44,6 @@ class PlantCondenserMenu(
     enum class Status { NO_BATTERY, NEEDS_PACKET, OUTPUT_BLOCKED, NOT_ENOUGH_SUN, NEEDS_MORE_PACKETS, READY }
 
     companion object {
-        const val BUTTON_CONDENSE = 0
         const val IMAGE_WIDTH = 256
         const val IMAGE_HEIGHT = 212
         const val RING_CENTER_X = 57
@@ -129,15 +128,6 @@ class PlantCondenserMenu(
             missingPackets > 0 -> Status.NEEDS_MORE_PACKETS
             else -> Status.READY
         }
-
-    override fun clickMenuButton(player: Player, buttonId: Int): Boolean {
-        if (buttonId != BUTTON_CONDENSE || status != Status.READY) return false
-        access.execute { level, pos ->
-            (level.getBlockEntity(pos) as? PlantCondenserBlockEntity)?.condense(player as? ServerPlayer)
-            broadcastChanges()
-        }
-        return true
-    }
 
     override fun quickMoveStack(player: Player, slotIndex: Int): ItemStack {
         val slot = slots[slotIndex]
