@@ -32,8 +32,8 @@ class StarFruit(type: EntityType<out Plant>, level: Level) : Plant(type, level) 
             usingEntity = this,
             amount = 5,
             spread = 360f,
-            rotation = 18f,
             actionDelay = 10,
+            leadShots = false,
             projectileFactory = { StarShot(level(), this) }))
         this.targetSelector.addGoal(4, NearestAttackableTargetGoal(this, LivingEntity::class.java, 5, true, false) { target, level ->
             target !is Plant

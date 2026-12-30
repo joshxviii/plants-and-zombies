@@ -15,9 +15,10 @@ class StarShot(
     owner: LivingEntity? = null,
     spawnOffset: Vec2 = Vec2.ZERO,
 ) : PazProjectile(PazEntities.STAR_SHOT, level, owner, spawnOffset,
-    PazDamageTypes.PLANT
+    PazDamageTypes.PLANT_PIERCE
 ) {
-    override fun getPierceLevel(): Byte = 2
+    override fun getPierceLevel(): Byte = 1
+    override fun getDefaultGravity(): Double { return 0.04 }
 
     override fun onHit(hitResult: HitResult) {
         super.onHit(hitResult)

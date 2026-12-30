@@ -50,6 +50,7 @@ object PazCreativeTabs {
         output.accept(SeedPacketItem.stackFor(PazEntities.ICE_SHROOM))
         output.accept(SeedPacketItem.stackFor(PazEntities.DOOM_SHROOM))
         output.accept(SeedPacketItem.stackFor(PazEntities.SEA_SHROOM))
+        output.accept(SeedPacketItem.stackFor(PazEntities.STAR_FRUIT))
         output.accept(SeedPacketItem.stackFor(PazEntities.COFFEE_BEAN))
         output.accept(SeedPacketItem.stackFor(PazEntities.GRAVE_BUSTER))
         output.accept(SeedPacketItem.stackFor(PazEntities.PUMPKIN))

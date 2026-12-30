@@ -73,6 +73,7 @@ data class ServerConfig(
         "plantz:iceshroom"              to 5,
         "plantz:doomshroom"             to 14,
         "plantz:seashroom"              to 0,
+        "plantz:star_fruit"             to 5,
         "plantz:coffeebean"             to 2,
         "plantz:grave_buster"           to 3,
         "plantz:pumpkin"                to 6,
