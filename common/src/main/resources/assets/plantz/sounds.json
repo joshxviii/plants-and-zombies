@@ -350,6 +350,9 @@
   "entity.imp.death": {
     "sounds": [{ "name": "plantz:entity/zombie/imp/death", "volume": 0.8 }], "subtitle": "plantz.subtitles.entity.imp.death"
   },
+  "entity.imp.disco_explosion": {
+    "sounds": [{ "name": "plantz:entity/zombie/imp/disco_explosion", "volume": 1.2 }], "subtitle": "plantz.subtitles.entity.imp.disco_explosion"
+  },
 
   "entity.engineer.build": {
     "sounds": [
