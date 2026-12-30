@@ -130,7 +130,7 @@ class ProjectileAttackGoal(
             val shot = if (i == 0) projectile else projectileFactory().also {
                 if (it is Projectile) Projectile.spawnProjectile(it, level, ItemStack.EMPTY) else level.addFreshEntity(it)
             }
-            val angle = Math.toRadians((rotation + spreadOffset(i, count)).toDouble())
+            val angle = (rotation + spreadOffset(i, count) * Mth.DEG_TO_RAD)
             val dirX = shootX * cos(angle) - shootZ * sin(angle)
             val dirZ = shootX * sin(angle) + shootZ * cos(angle)
             if (shot is Projectile) shot.shoot(dirX, shootY, dirZ, finalVel.toFloat(), inaccuracy)

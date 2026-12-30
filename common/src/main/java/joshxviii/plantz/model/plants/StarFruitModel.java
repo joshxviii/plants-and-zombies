@@ -9,12 +9,13 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import static joshxviii.plantz.UtilsKt.pazResource;
 
 public class StarFruitModel extends PlantModel{
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(pazResource("grave_buster"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(pazResource("star_fruit"), "main");
 	private final ModelPart body;
 	private final ModelPart point_1;
 	private final ModelPart point_2;
@@ -91,5 +92,6 @@ public class StarFruitModel extends PlantModel{
 	@Override
 	public void setupAnim(@NotNull PlantRenderState state) {
 		super.setupAnim(state);
+		this.body.yRot += state.yRot * (float) (Mth.PI / 180.0);
 	}
 }

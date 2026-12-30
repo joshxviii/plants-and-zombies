@@ -384,7 +384,7 @@ object PazEntities {
         height = 0.4f,
         attributes = Plant.Companion.PlantAttributes(
             attackDamage = 1.5,
-            followRange = 10.0,
+            followRange = 16.0,
         )
     )
     @JvmField val COFFEE_BEAN: EntityType<CoffeeBean> = registerPlant(
@@ -823,7 +823,7 @@ object PazEntities {
     @JvmField val NEEDLE: EntityType<Needle> = registerProjectile("needle", EntityType.Builder.of({_,l->Needle(l)}, MobCategory.MISC), width = 0.42f, height = 0.42f)
     @JvmField val SPORE: EntityType<Spore> = registerProjectile("spore", EntityType.Builder.of({_,l->Spore(l)}, MobCategory.MISC))
     @JvmField val WATER_SPORE: EntityType<WaterSpore> = registerProjectile("water_spore", EntityType.Builder.of({_,l-> WaterSpore(l)}, MobCategory.MISC))
-    @JvmField val STAR_SHOT: EntityType<StarShot> = registerProjectile("star_shoot", EntityType.Builder.of({_,l->StarShot(l)}, MobCategory.MISC))
+    @JvmField val STAR_SHOT: EntityType<StarShot> = registerProjectile("star_shot", EntityType.Builder.of({_,l->StarShot(l)}, MobCategory.MISC))
     @JvmField val CABBAGE: EntityType<Cabbage> = registerProjectile("cabbage", EntityType.Builder.of({_,l->Cabbage(l)}, MobCategory.MISC), width = 0.5f, height = 0.5f)
     @JvmField val KERNEL: EntityType<Kernel> = registerProjectile("kernel", EntityType.Builder.of({_,l->Kernel(l)}, MobCategory.MISC), width = 0.42f, height = 0.42f)
     @JvmField val BUTTER: EntityType<Butter> = registerProjectile("butter", EntityType.Builder.of({_,l->Butter(l)}, MobCategory.MISC), width = 0.75f, height = 0.5f)

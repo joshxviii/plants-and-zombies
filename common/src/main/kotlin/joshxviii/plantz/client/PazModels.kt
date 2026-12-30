@@ -160,6 +160,7 @@ object PazModels {
         PazClientPlatform.registerModelLayer(ButterModel.LAYER_LOCATION) { ButterModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(MelonModel.LAYER_LOCATION) { MelonModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(SmallProjectileModel.LAYER_LOCATION) { SmallProjectileModel.createBodyLayer() }
+        PazClientPlatform.registerModelLayer(DiscProjectileModel.LAYER_LOCATION) { DiscProjectileModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(LaserBulletModel.LAYER_LOCATION) { LaserBulletModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(MissileModel.LAYER_LOCATION) { MissileModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(PumpkinHelmetModel.LAYER_LOCATION) { PumpkinHelmetModel.createBodyLayer() }
@@ -244,6 +245,7 @@ object PazModels {
         PazClientPlatform.registerEntityRenderer(PazEntities.PEA_ELECTRIC) { ProjectileRenderer(PeaModel(it.bakeLayer(PeaModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.SPORE) { ProjectileRenderer(SmallProjectileModel(it.bakeLayer(SmallProjectileModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.WATER_SPORE) { ProjectileRenderer(SmallProjectileModel(it.bakeLayer(SmallProjectileModel.LAYER_LOCATION)), it) }
+        PazClientPlatform.registerEntityRenderer(PazEntities.STAR_SHOT) { ProjectileRenderer(DiscProjectileModel(it.bakeLayer(DiscProjectileModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.NEEDLE) { ProjectileRenderer(NeedleModel(it.bakeLayer(NeedleModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.CABBAGE) { ProjectileRenderer(CabbageModel(it.bakeLayer(CabbageModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.KERNEL) { ProjectileRenderer(KernelModel(it.bakeLayer(KernelModel.LAYER_LOCATION)), it) }
