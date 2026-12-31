@@ -87,8 +87,8 @@
   "death.attack.zombie_energy": "%1$s被%2$s蒸發了",
   "death.attack.plant": "%1$s被%2$s殺死了",
   "death.attack.plant.player": "%1$s被%2$s殺死了",
-  "death.attack.piercing_projectile": "%1$s被刺穿了",
-  "death.attack.piercing_projectile.player": "%1$s被%2$s刺穿了",
+  "death.attack.plant_pierce": "%1$s被洞穿了",
+  "death.attack.plant_pierce.player": "%1$s被%2$s洞穿了",
   "death.attack.ice_plant": "%1$s被%2$s凍死了",
   "death.attack.ice_plant.player": "%1$s被%2$s凍死了",
   "death.attack.fire_plant": "%1$s被燒成了灰燼",
@@ -212,6 +212,7 @@
   "item.plantz.plant_condenser": "植物凝聚器",
   "item.plantz.solar_tube": "導光管",
   "item.plantz.solar_converter": "太陽能轉接器",
+  "item.plantz.solar_monitor": "太陽能顯示器",
   "item.plantz.watering_can": "澆水壺",
   "item.plantz.gardening_glove": "園藝手套",
   "item.plantz.gardening_glove.entity": "手持：%s",
@@ -361,6 +362,7 @@
   "block.plantz.plant_condenser": "植物凝聚器",
   "block.plantz.solar_tube": "導光管",
   "block.plantz.solar_converter": "太陽能轉接器",
+  "block.plantz.solar_monitor": "太陽能顯示器",
   "block.plantz.blue_garden_gnome": "藍色花園地精",
   "block.plantz.green_garden_gnome": "綠色花園地精",
   "block.plantz.red_garden_gnome": "紅色花園地精",
@@ -414,6 +416,7 @@
   "entity.plantz.iceshroom": "寒冰蘑菇",
   "entity.plantz.doomshroom": "死亡蘑菇",
   "entity.plantz.seashroom": "海軍蘑菇",
+  "entity.plantz.star_fruit": "楊桃",
   "entity.plantz.coffeebean": "咖啡豆",
   "entity.plantz.grave_buster": "噬碑藤",
   "entity.plantz.pumpkin": "南瓜",
@@ -506,8 +509,6 @@
 
   "container.plantz.time_machine.wip": "???",
   "container.plantz.time_machine.display": "下一站：%s",
-  "gui.plantz.time_machine.add_time": "+1分鐘",
-  "gui.plantz.time_machine.deactivate": "關閉傳送門",
 
   "gui.plantz.condenser.stat_change": "%s > %s",
   "gui.plantz.condenser.stat_max": "%s（最高等級）",
@@ -729,7 +730,7 @@
   "plantz.subtitles.entity.gnome.hurt": "地精受傷",
 
   "plantz.subtitles.entity.zombie_yeti.ambient": "雪怪殭屍嘶叫聲",
-  "plantz.subtitles.entity.zombie_yeti.death": "雪怪殭屍雪怪死亡",
+  "plantz.subtitles.entity.zombie_yeti.death": "雪怪殭屍死亡",
   "plantz.subtitles.entity.zombie_yeti.hurt": "雪怪殭屍受傷",
 
   "plantz.subtitles.entity.newspaper_zombie.ambient": "讀報殭屍嘶叫聲",
