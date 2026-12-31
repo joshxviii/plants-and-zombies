@@ -30,20 +30,10 @@ class TimeMachineScreen(
 ) : AbstractContainerScreen<TimeMachineMenu>(menu, inventory, title, 208, 183) {
 
     var activeTime: Int = 0
-    private var addTimeButton: PazButton? = null
-    private var deactivateButton: PazButton? = null
 
     companion object {
         val BACKGROUND: Identifier = pazResource("textures/gui/time_machine/background.png")
-        val ADD_TIME_BUTTON: Identifier = pazResource("textures/gui/time_machine/add_time_enabled.png")
-        val ADD_TIME_BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/add_time_disabled.png")
-        val DEACTIVATE_BUTTON: Identifier = pazResource("textures/gui/time_machine/deactivate_enabled.png")
-        val DEACTIVATE_BUTTON_DISABLED: Identifier = pazResource("textures/gui/time_machine/deactivate_disabled.png")
 
-        private const val BUTTON_X = 29
-        private const val BUTTON_Y = 40
-        private const val BUTTON_SIZE = 20
-        private const val BUTTON_GAP = 2
         private const val DISPLAY_X = 126
         private const val DISPLAY_Y = 77
         private const val TEXT_COLOR = 0xFFFFFFFF.toInt()
@@ -55,28 +45,6 @@ class TimeMachineScreen(
         val yo = (height - imageHeight) / 2
         this.leftPos = xo
         this.topPos = yo
-        addTimeButton = addRenderableWidget(
-            PazButton(
-                xo + BUTTON_X, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
-                { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_ADD_TIME) },
-                ADD_TIME_BUTTON, ADD_TIME_BUTTON, ADD_TIME_BUTTON_DISABLED,
-                { menu.canAddTime }
-            )
-        )
-        deactivateButton = addRenderableWidget(
-            PazButton(
-                xo + BUTTON_X + BUTTON_SIZE + BUTTON_GAP, yo + BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE,
-                { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, TimeMachineMenu.BUTTON_DEACTIVATE) },
-                DEACTIVATE_BUTTON, DEACTIVATE_BUTTON, DEACTIVATE_BUTTON_DISABLED,
-                { menu.isActive }
-            )
-        )
-        updateButtons()
-    }
-
-    private fun updateButtons() {
-        addTimeButton?.setTooltip(SolarTooltip.create(menu, Component.translatable("gui.plantz.time_machine.add_time")))
-        deactivateButton?.setTooltip(Tooltip.create(Component.translatable("gui.plantz.time_machine.deactivate")))
     }
 
     override fun extractLabels(graphics: GuiGraphicsExtractor, xm: Int, ym: Int) {}
@@ -99,11 +67,10 @@ class TimeMachineScreen(
 
     fun hasPower(): Boolean {
         val state = minecraft.level?.getBlockState(menu.blockPos) ?: return false
-        return state.`is`(PazBlocks.TIME_MACHINE) && state.getValue(TimeMachineBlock.STATE) == TimeMachineState.ACTIVE
+        return state.`is`(PazBlocks.TIME_MACHINE) && state.getValue(TimeMachineBlock.STATE) != TimeMachineState.INACTIVE
     }
 
     override fun containerTick() {
-        updateButtons()
         if (hasPower()) {
             activeTime++
             if (activeTime == 1) playPoweredSound()

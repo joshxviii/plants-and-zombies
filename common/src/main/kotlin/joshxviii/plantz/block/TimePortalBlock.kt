@@ -94,7 +94,7 @@ class TimePortalBlock(properties: Properties) : BaseEntityBlock(properties), Sim
     ): TeleportTransition? {
         if (!PazConfig.EXPERIMENTAL_FEATURES_ENABLED) return null
         val source = currentLevel.getBlockEntity(portalEntryPos.below(2)) as? TimeMachineBlockEntity ?: return null
-        if (source.blockState.getValue(TimeMachineBlock.STATE) != TimeMachineState.ACTIVE) return null
+        if (source.blockState.getValue(TimeMachineBlock.STATE) != TimeMachineState.PORTAL) return null
         val newDimension = if (PazWorldGen.isTimeDimension(currentLevel.dimension())) Level.OVERWORLD else PazWorldGen.TIME_SPACE
         val newLevel = currentLevel.server.getLevel(newDimension) ?: return null
         if (!currentLevel.isAllowedToEnterPortal(newLevel) || !entity.canTeleport(currentLevel, newLevel)) return null
@@ -126,7 +126,7 @@ class TimePortalBlock(properties: Properties) : BaseEntityBlock(properties), Sim
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level))
         }
         val machine = level.getBlockState(pos.below(2))
-        if (!machine.`is`(PazBlocks.TIME_MACHINE) || machine.getValue(TimeMachineBlock.STATE) != TimeMachineState.ACTIVE) {
+        if (!machine.`is`(PazBlocks.TIME_MACHINE) || machine.getValue(TimeMachineBlock.STATE) != TimeMachineState.PORTAL) {
             return Blocks.AIR.defaultBlockState()
         }
         return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random)

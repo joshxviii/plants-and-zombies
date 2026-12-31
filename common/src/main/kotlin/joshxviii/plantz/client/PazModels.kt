@@ -30,7 +30,10 @@ import joshxviii.plantz.client.renderer.SunBatteryRenderer
 import joshxviii.plantz.client.renderer.entity.SunRenderer
 import joshxviii.plantz.client.renderer.MailboxRenderer
 import joshxviii.plantz.client.renderer.TimeMachineRenderer
+import joshxviii.plantz.client.renderer.solar.SolarDisplayRenderer
 import joshxviii.plantz.client.renderer.TimePortalRenderer
+import joshxviii.plantz.block.entity.PlantCondenserBlockEntity
+import joshxviii.plantz.block.entity.SolarMonitorBlockEntity
 import joshxviii.plantz.client.renderer.WornPlantRenderData
 import joshxviii.plantz.client.renderer.entity.zombie.GargantuarRenderer
 import joshxviii.plantz.client.renderer.entity.zombie.PirateCaptainRenderer
@@ -141,6 +144,7 @@ object PazModels {
         PazClientPlatform.registerModelLayer(IceShroomModel.LAYER_LOCATION) { IceShroomModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(DoomShroomModel.LAYER_LOCATION) { DoomShroomModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(SeaShroomModel.LAYER_LOCATION) { SeaShroomModel.createBodyLayer() }
+        PazClientPlatform.registerModelLayer(StarFruitModel.LAYER_LOCATION) { StarFruitModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(CoffeeBeanModel.LAYER_LOCATION) { CoffeeBeanModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(GraveBusterModel.LAYER_LOCATION) { GraveBusterModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(PumpkinModel.LAYER_LOCATION) { PumpkinModel.createBodyLayer() }
@@ -156,6 +160,7 @@ object PazModels {
         PazClientPlatform.registerModelLayer(ButterModel.LAYER_LOCATION) { ButterModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(MelonModel.LAYER_LOCATION) { MelonModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(SmallProjectileModel.LAYER_LOCATION) { SmallProjectileModel.createBodyLayer() }
+        PazClientPlatform.registerModelLayer(DiscProjectileModel.LAYER_LOCATION) { DiscProjectileModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(LaserBulletModel.LAYER_LOCATION) { LaserBulletModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(MissileModel.LAYER_LOCATION) { MissileModel.createBodyLayer() }
         PazClientPlatform.registerModelLayer(PumpkinHelmetModel.LAYER_LOCATION) { PumpkinHelmetModel.createBodyLayer() }
@@ -223,6 +228,7 @@ object PazModels {
         PazClientPlatform.registerEntityRenderer(PazEntities.ICE_SHROOM) { PlantRenderer(IceShroomModel(it.bakeLayer(IceShroomModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.DOOM_SHROOM) { PlantRenderer(DoomShroomModel(it.bakeLayer(DoomShroomModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.SEA_SHROOM) { PlantRenderer(SeaShroomModel(it.bakeLayer(SeaShroomModel.LAYER_LOCATION)), it) }
+        PazClientPlatform.registerEntityRenderer(PazEntities.STAR_FRUIT) { PlantRenderer(StarFruitModel(it.bakeLayer(StarFruitModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.COFFEE_BEAN) { PlantRenderer(CoffeeBeanModel(it.bakeLayer(CoffeeBeanModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.GRAVE_BUSTER) { PlantRenderer(GraveBusterModel(it.bakeLayer(GraveBusterModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.PUMPKIN) { PumpkinRenderer(it) }
@@ -239,6 +245,7 @@ object PazModels {
         PazClientPlatform.registerEntityRenderer(PazEntities.PEA_ELECTRIC) { ProjectileRenderer(PeaModel(it.bakeLayer(PeaModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.SPORE) { ProjectileRenderer(SmallProjectileModel(it.bakeLayer(SmallProjectileModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.WATER_SPORE) { ProjectileRenderer(SmallProjectileModel(it.bakeLayer(SmallProjectileModel.LAYER_LOCATION)), it) }
+        PazClientPlatform.registerEntityRenderer(PazEntities.STAR_SHOT) { ProjectileRenderer(DiscProjectileModel(it.bakeLayer(DiscProjectileModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.NEEDLE) { ProjectileRenderer(NeedleModel(it.bakeLayer(NeedleModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.CABBAGE) { ProjectileRenderer(CabbageModel(it.bakeLayer(CabbageModel.LAYER_LOCATION)), it) }
         PazClientPlatform.registerEntityRenderer(PazEntities.KERNEL) { ProjectileRenderer(KernelModel(it.bakeLayer(KernelModel.LAYER_LOCATION)), it) }
@@ -288,6 +295,8 @@ object PazModels {
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.GARDEN_GNOME_ENTITY) { GardenGnomeBlockRenderer(GnomeModel(it.bakeLayer(GnomeModel.LAYER_LOCATION))) }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SUN_BATTERY_BLOCK_ENTITY) { SunBatteryRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_MACHINE_ENTITY) { TimeMachineRenderer() }
+        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.SOLAR_MONITOR_ENTITY) { SolarDisplayRenderer<SolarMonitorBlockEntity>() }
+        PazClientPlatform.registerBlockEntityRenderer(PazBlocks.PLANT_CONDENSER_BLOCK_ENTITY) { SolarDisplayRenderer<PlantCondenserBlockEntity>() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.TIME_PORTAL_ENTITY) { TimePortalRenderer() }
         PazClientPlatform.registerBlockEntityRenderer(PazBlocks.MAILBOX_ENTITY) { MailboxRenderer() }
     }

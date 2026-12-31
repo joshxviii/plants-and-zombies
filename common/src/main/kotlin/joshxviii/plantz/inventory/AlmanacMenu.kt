@@ -160,9 +160,10 @@ class AlmanacMenu(
         loadSeenInfo()
         if (tab == AlmanacTab.INFO.ordinal) markEntrySeen(AlmanacInfo.entryOfPage(page))
 
+        val savedByType = savedPackets.mapNotNull { stack -> plantTypeOf(stack)?.let { it to stack } }.toMap()
         for (index in 0 until plantCount) {
             addSlot(PlantSlot(index))
-            collection.setItem(index, savedPackets.getOrNull(index)?.copy() ?: ItemStack.EMPTY)
+            collection.setItem(index, savedByType[plantTypes[index]]?.copy() ?: ItemStack.EMPTY)
         }
         loading = false
         checkCompletion()
@@ -197,7 +198,7 @@ class AlmanacMenu(
     private fun save() {
         if (inventory.player.level().isClientSide) return
         val server = (inventory.player as? ServerPlayer)?.level()?.server ?: return
-        val stacks = (0 until plantCount).map { collection.getItem(it).copy() }.dropLastWhile { it.isEmpty }
+        val stacks = (0 until plantCount).map { collection.getItem(it).copy() }.filter { !it.isEmpty }
         server.getAlmanacManager().setSeedPackets(ownerId, stacks)
         checkCompletion()
     }

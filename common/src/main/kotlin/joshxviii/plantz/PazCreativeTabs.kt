@@ -50,6 +50,7 @@ object PazCreativeTabs {
         output.accept(SeedPacketItem.stackFor(PazEntities.ICE_SHROOM))
         output.accept(SeedPacketItem.stackFor(PazEntities.DOOM_SHROOM))
         output.accept(SeedPacketItem.stackFor(PazEntities.SEA_SHROOM))
+        output.accept(SeedPacketItem.stackFor(PazEntities.STAR_FRUIT))
         output.accept(SeedPacketItem.stackFor(PazEntities.COFFEE_BEAN))
         output.accept(SeedPacketItem.stackFor(PazEntities.GRAVE_BUSTER))
         output.accept(SeedPacketItem.stackFor(PazEntities.PUMPKIN))
@@ -171,6 +172,7 @@ object PazCreativeTabs {
         if (PazConfig.EXPERIMENTAL_FEATURES_ENABLED) {
             output.accept(PazBlocks.SOLAR_TUBE)
             output.accept(PazBlocks.SOLAR_CONVERTER)
+            output.accept(PazBlocks.SOLAR_MONITOR)
             output.accept(PazBlocks.PLANT_CONDENSER_BLOCK)
             output.accept(PazBlocks.TIME_MACHINE)
         }

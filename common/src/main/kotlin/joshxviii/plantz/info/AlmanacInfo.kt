@@ -348,13 +348,13 @@ object AlmanacInfo {
                         heading("condenser")
                         recipe("plant_condenser")
                         text("condenser_how")
-                        bullet(item(PazItems.SUN_BATTERY), "condenser_power", PlantCondenserBlockEntity.SUN_PER_TIER)
+                        bullet(item(PazItems.SUN_BATTERY), "condenser_power", PazConfig.PLANT_CONDENSER_COST)
                         tip("condenser_tiers")
                     }
                     section("time_machine", unlock = "time_machine", title = "time_machine") {
                         heading("time_machine")
                         recipe("time_machine")
-                        text("time_machine_how", TimeMachineManager.ADD_TIME_SUN_COST)
+                        text("time_machine_how", PazConfig.TIME_MACHINE_COST)
                         text("time_machine_portal")
                     }
                 }

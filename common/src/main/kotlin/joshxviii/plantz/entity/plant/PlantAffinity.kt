@@ -56,7 +56,7 @@ data class PlantAffinity(
         const val MIN_SCALE = 0.1
         const val ZERO_BASE_FALLBACK = 1.0
 
-        val DEFAULT = PlantAffinity(strength = 1.5, health = 1.25, actionSpeed = 1.1)
+        val DEFAULT = PlantAffinity(strength = 0.25, health = 0.25, actionSpeed = 0.1)
 
         val CODEC: Codec<PlantAffinity> = RecordCodecBuilder.create { inst ->
             inst.group(

@@ -109,7 +109,7 @@ class Imp(type: EntityType<out Imp> = PazEntities.IMP, level: Level) : PazZombie
         )
         if (variant == ImpVariant.DISCO_BALL) {
             level.sendParticles(PazServerParticles.CONFETTI, x, y+eyeHeight, z, 25, 0.2, 0.2, 0.2, 0.15)
-            playSound(PazSounds.DISCO_ZOMBIE_SUMMON, 1f, 0.75f)
+            playSound(PazSounds.IMP_DISCO_EXPLOSION, 1f, 0.75f)
         }
         scaledExplosion()
         primed = false

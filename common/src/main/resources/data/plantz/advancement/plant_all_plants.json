@@ -354,6 +354,18 @@
         }
       }
     },
+    "plantz:star_fruit": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "plantz:star_fruit"
+          }
+        }
+      }
+    },
     "plantz:coffeebean": {
       "trigger": "minecraft:tame_animal",
       "conditions": {

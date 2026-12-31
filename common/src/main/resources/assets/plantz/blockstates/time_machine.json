@@ -1,13 +1,49 @@
 {
   "variants": {
-    "time_machine_state=inactive,facing=north": { "model": "plantz:block/time_machine" },
-    "time_machine_state=inactive,facing=south": { "model": "plantz:block/time_machine", "y": 180 },
-    "time_machine_state=inactive,facing=east":  { "model": "plantz:block/time_machine", "y": 90 },
-    "time_machine_state=inactive,facing=west":  { "model": "plantz:block/time_machine", "y": 270 },
-
-    "time_machine_state=active,facing=north": { "model": "plantz:block/time_machine_active" },
-    "time_machine_state=active,facing=south": { "model": "plantz:block/time_machine_active", "y": 180 },
-    "time_machine_state=active,facing=east":  { "model": "plantz:block/time_machine_active", "y": 90 },
-    "time_machine_state=active,facing=west":  { "model": "plantz:block/time_machine_active", "y": 270 }
+    "time_machine_state=inactive,facing=north": {
+      "model": "plantz:block/time_machine"
+    },
+    "time_machine_state=inactive,facing=east": {
+      "model": "plantz:block/time_machine",
+      "y": 90
+    },
+    "time_machine_state=inactive,facing=south": {
+      "model": "plantz:block/time_machine",
+      "y": 180
+    },
+    "time_machine_state=inactive,facing=west": {
+      "model": "plantz:block/time_machine",
+      "y": 270
+    },
+    "time_machine_state=active,facing=north": {
+      "model": "plantz:block/time_machine_active"
+    },
+    "time_machine_state=active,facing=east": {
+      "model": "plantz:block/time_machine_active",
+      "y": 90
+    },
+    "time_machine_state=active,facing=south": {
+      "model": "plantz:block/time_machine_active",
+      "y": 180
+    },
+    "time_machine_state=active,facing=west": {
+      "model": "plantz:block/time_machine_active",
+      "y": 270
+    },
+    "time_machine_state=portal,facing=north": {
+      "model": "plantz:block/time_machine_portal"
+    },
+    "time_machine_state=portal,facing=east": {
+      "model": "plantz:block/time_machine_portal",
+      "y": 90
+    },
+    "time_machine_state=portal,facing=south": {
+      "model": "plantz:block/time_machine_portal",
+      "y": 180
+    },
+    "time_machine_state=portal,facing=west": {
+      "model": "plantz:block/time_machine_portal",
+      "y": 270
+    }
   }
 }

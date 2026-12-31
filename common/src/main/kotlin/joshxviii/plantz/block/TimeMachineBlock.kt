@@ -61,7 +61,7 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
 
         val STATE: EnumProperty<TimeMachineState> = EnumProperty.create<TimeMachineState>("time_machine_state", TimeMachineState::class.java)
 
-        val LIGHT_EMISSION: ToIntFunction<BlockState> = { if ( it.getValue(STATE) == TimeMachineState.ACTIVE) 1 else 0 }
+        val LIGHT_EMISSION: ToIntFunction<BlockState> = { if ( it.getValue(STATE) == TimeMachineState.PORTAL) 1 else 0 }
     }
 
     override fun <T : BlockEntity> getTicker(
@@ -127,7 +127,8 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
         orientation: Orientation?,
         movedByPiston: Boolean
     ) {
-
+        if (level.isClientSide) return
+        (level.getBlockEntity(pos) as? TimeMachineBlockEntity)?.onRedstone(level.hasNeighborSignal(pos))
     }
 
     override fun rotate(state: BlockState, rotation: Rotation): BlockState {
@@ -174,7 +175,7 @@ class TimeMachineBlock(properties: Properties) : BaseEntityBlock(properties), Si
     }
 
     override fun hasAnalogOutputSignal(state: BlockState): Boolean = state.getValue(LEVEL) > 0
-    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos, direction: Direction): Int = if (state.getValue(STATE) == TimeMachineState.ACTIVE) state.getValue(LEVEL) else 0
+    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos, direction: Direction): Int = if (state.getValue(STATE) == TimeMachineState.PORTAL) state.getValue(LEVEL) else 0
 
     override fun getDrops(state: BlockState, params: LootParams.Builder): List<ItemStack> =
         if (PazWorldGen.isTimeDimension(params.level.dimension())) emptyList() else super.getDrops(state, params)

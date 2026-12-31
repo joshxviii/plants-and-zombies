@@ -19,6 +19,7 @@ import joshxviii.plantz.item.SeedPacketItem
 import joshxviii.plantz.pazResource
 import joshxviii.plantz.platform.PazClientPlatform
 import net.minecraft.client.KeyMapping
+import joshxviii.plantz.client.renderer.solar.SolarDisplays
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
 import net.minecraft.server.packs.PackType
@@ -56,6 +57,7 @@ object PazClient {
 			pazResource("client_reload"),
 			ResourceManagerReloadListener({
 				clearTextureResolutionCache()
+				SolarDisplays.clear()
 				if (PazNetwork.ZombieRaidClientCache.isActive()) { RaidMusicManager.restart() }
 			})
 		)

@@ -28,6 +28,8 @@ data class ServerConfig(
     var plantCooldownTime: Double = 4.0,
     var plantCooldownTimePerSun: Double = 2.5,
     var solarBatteryMax: Int = 512,
+    var plantCondenserCost: Int = 32,
+    var timeMachineCost: Int = 100,
     var defaultPlantEntityLimit: Int = 30,
     var customPlantEntityLimits: MutableMap<String, Int> = mutableMapOf(
         "plantz:melonpult"              to 20,
@@ -71,6 +73,7 @@ data class ServerConfig(
         "plantz:iceshroom"              to 5,
         "plantz:doomshroom"             to 14,
         "plantz:seashroom"              to 0,
+        "plantz:star_fruit"             to 5,
         "plantz:coffeebean"             to 2,
         "plantz:grave_buster"           to 3,
         "plantz:pumpkin"                to 6,
@@ -158,6 +161,12 @@ object PazConfig {
 
     val SUN_BATTERY_MAX: Int
         get() = server.solarBatteryMax.coerceAtLeast(0)
+
+    val PLANT_CONDENSER_COST: Int
+        get() = server.plantCondenserCost.coerceAtLeast(0)
+
+    val TIME_MACHINE_COST: Int
+        get() = server.timeMachineCost.coerceAtLeast(0)
 
     val COOP_PLANTING: Boolean
         get() = server.coopPlanting

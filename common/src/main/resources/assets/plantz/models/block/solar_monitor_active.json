@@ -1,0 +1,7 @@
+{
+	"parent": "plantz:block/solar_monitor",
+	"textures": {
+		"0": "plantz:block/solar_monitor/solar_monitor_active",
+		"particle": "plantz:block/solar_monitor/solar_monitor_active"
+	}
+}

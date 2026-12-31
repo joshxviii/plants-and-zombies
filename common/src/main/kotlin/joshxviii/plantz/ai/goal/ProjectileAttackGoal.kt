@@ -15,6 +15,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
 import java.util.function.Predicate
 import kotlin.math.atan
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.math.sqrt
 
 class ProjectileAttackGoal(
@@ -29,8 +31,11 @@ class ProjectileAttackGoal(
     delayedEffect: () -> Unit = {},
     val usePredicate: Predicate<PathfinderMob> = Predicate { true },
     val projectileFactory: () -> Entity,
+    val amount: Int = 1,
     val velocity : Double = 0.9,
     val inaccuracy: Float = 0.8f,
+    val rotation: Float = 0.0f,
+    val spread: Float = 0.0f,
     val attackRadius: Float = usingEntity.attributes.getValue(Attributes.FOLLOW_RANGE).toFloat(),
     val useHighArc: Boolean = false,
     val soundEvent: SoundEvent? = PazSounds.PROJECTILE_SHOOT,
@@ -120,11 +125,26 @@ class ProjectileAttackGoal(
         val shootY = Mth.sin(finalAngle).toDouble()
         val shootZ = (horizUnitZ * horizComp)
 
-        if (projectile is Projectile) projectile.shoot(shootX, shootY, shootZ, finalVel.toFloat(), inaccuracy)
-        else projectile.applyImpulse(shootX, shootY, shootZ, finalVel.toFloat(), inaccuracy)
+        val count = amount.coerceAtLeast(1)
+        for (i in 0 until count) {
+            val shot = if (i == 0) projectile else projectileFactory().also {
+                if (it is Projectile) Projectile.spawnProjectile(it, level, ItemStack.EMPTY) else level.addFreshEntity(it)
+            }
+            val angle = (rotation + spreadOffset(i, count) * Mth.DEG_TO_RAD)
+            val dirX = shootX * cos(angle) - shootZ * sin(angle)
+            val dirZ = shootX * sin(angle) + shootZ * cos(angle)
+            if (shot is Projectile) shot.shoot(dirX, shootY, dirZ, finalVel.toFloat(), inaccuracy)
+            else shot.applyImpulse(dirX, shootY, dirZ, finalVel.toFloat(), inaccuracy)
+        }
 
         if (soundEvent!=null) usingEntity.playSound(soundEvent, 0.7f, 0.4f / (usingEntity.random.nextFloat() * 0.4f + 0.8f))
         return true
+    }
+
+    private fun spreadOffset(index: Int, count: Int): Float = when {
+        count <= 1 -> 0f
+        spread >= 360f -> index * spread / count
+        else -> -spread / 2f + index * spread / (count - 1)
     }
 
     private fun calculateMovingTargetPosition(target: Entity, projectile: Entity, v: Double): Vec3 {

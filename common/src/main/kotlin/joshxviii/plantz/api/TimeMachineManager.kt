@@ -10,6 +10,7 @@ import joshxviii.plantz.block.TimeMachineState
 import joshxviii.plantz.block.TimePortalBlock
 import joshxviii.plantz.block.entity.TimeMachineBlockEntity
 import joshxviii.plantz.pazResource
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.SectionPos
@@ -54,7 +55,7 @@ class TimeMachineManager private constructor(
         const val ADD_TIME_SUN_COST = 100
         const val ADD_TIME_TICKS = 60 * 20
         const val MAX_ACTIVE_TICKS = 60 * 60 * 20
-        const val SCAN_INTERVAL = 5
+        const val SCAN_INTERVAL = SolarPower.REFRESH_INTERVAL
     }
 
     private val removing = mutableSetOf<BlockPos>()
@@ -92,21 +93,14 @@ class TimeMachineManager private constructor(
         val link = register(machine)
         val loaded = loadedMachines(server, link)
         if (link.remainingTicks >= MAX_ACTIVE_TICKS) return false
-        if (!SolarPower.consumeSun(machine.level!!, link.pos, ADD_TIME_SUN_COST)) return false
+        if (!SolarPower.consumeSun(machine.level!!, link.pos, PazConfig.TIME_MACHINE_COST)) return false
         link.remainingTicks = minOf(link.remainingTicks + ADD_TIME_TICKS, MAX_ACTIVE_TICKS)
         setDirty()
         scan(loaded, link)
-        loaded.forEach { applyState(it, link) }
-        return true
-    }
-
-    fun deactivate(machine: TimeMachineBlockEntity): Boolean {
-        val server = (machine.level as? ServerLevel)?.server ?: return false
-        val link = register(machine)
-        if (!link.isActive) return false
-        link.remainingTicks = 0
-        setDirty()
-        loadedMachines(server, link).forEach { applyState(it, link) }
+        loaded.forEach {
+            applyState(it, link)
+            it.playSound(SoundEvents.RESPAWN_ANCHOR_CHARGE, 1.2f)
+        }
         return true
     }
 
@@ -147,8 +141,12 @@ class TimeMachineManager private constructor(
         }
 
     private fun applyState(machine: TimeMachineBlockEntity, link: TimeMachineLink) {
-        val state = if (link.isActive) TimeMachineState.ACTIVE else TimeMachineState.INACTIVE
         val info = link.dimensions[(machine.level as ServerLevel).dimension()] ?: DimensionSun()
+        val state = when {
+            link.isActive && info.connected -> TimeMachineState.PORTAL
+            info.connected -> TimeMachineState.ACTIVE
+            else -> TimeMachineState.INACTIVE
+        }
         machine.applySharedState(state, info.sunLevel, link.facing, link.remainingTicks, info.storedSun, info.connected)
     }
 

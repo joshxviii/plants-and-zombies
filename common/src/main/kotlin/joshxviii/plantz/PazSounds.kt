@@ -55,6 +55,7 @@ object PazSounds {
     @JvmField val IMP_AMBIENT = register("entity.imp.ambient")
     @JvmField val IMP_HURT = register("entity.imp.hurt")
     @JvmField val IMP_DEATH = register("entity.imp.death")
+    @JvmField val IMP_DISCO_EXPLOSION = register("entity.imp.disco_explosion")
     @JvmField val ALL_STAR_AMBIENT = register("entity.all_star.ambient")
     @JvmField val ALL_STAR_HURT = register("entity.all_star.hurt")
     @JvmField val ALL_STAR_DEATH = register("entity.all_star.death")

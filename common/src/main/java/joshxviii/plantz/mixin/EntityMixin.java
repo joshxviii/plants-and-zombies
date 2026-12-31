@@ -2,9 +2,11 @@ package joshxviii.plantz.mixin;
 
 import joshxviii.plantz.PazComponents;
 import joshxviii.plantz.PazWorldGen;
+import joshxviii.plantz.entity.projectile.PazProjectile;
 import joshxviii.plantz.item.RollerSkatesItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -44,6 +46,8 @@ public abstract class EntityMixin {
             CallbackInfoReturnable<ProjectileDeflection> cir
     ) {
         if (!((Object) this instanceof LivingEntity entity)) return;
+        if (projectile instanceof PazProjectile pazProjectile
+                && pazProjectile.damageSources().source(pazProjectile.getDamageType(), pazProjectile).is(DamageTypeTags.BYPASSES_SHIELD)) return;
 
         var blockingItem = entity.getItemBlockingWith();
         var wornBlocker = entity.getItemBySlot(EquipmentSlot.CHEST);

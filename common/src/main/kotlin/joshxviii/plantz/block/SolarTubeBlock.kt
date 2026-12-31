@@ -82,6 +82,8 @@ class SolarTubeBlock(properties: Properties) : Block(properties), SimpleWaterlog
                 isNode(neighbour) -> TubeConnection.TUBE
                 neighbour.`is`(PazBlocks.SUN_BATTERY_BLOCK) ->
                     if ((neighbour.block as SunBatteryBlock).getConnectedDirection(neighbour) == direction) TubeConnection.OUTLET else TubeConnection.NONE
+                neighbour.`is`(PazBlocks.SOLAR_MONITOR) ->
+                    if (SolarMonitorBlock.isConnectionFace(neighbour, direction.opposite)) TubeConnection.OUTLET else TubeConnection.NONE
                 neighbour.`is`(PazTags.BlockTags.SUN_BATTERY_COMPATIBLE) ->
                     if (canSupportCenter(level, neighbourPos, direction.opposite)) TubeConnection.OUTLET else TubeConnection.NONE
                 else -> TubeConnection.NONE

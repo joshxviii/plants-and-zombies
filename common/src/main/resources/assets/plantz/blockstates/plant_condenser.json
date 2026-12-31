@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,open=true": {
-      "model": "plantz:block/plant_condenser"
+      "model": "plantz:block/plant_condenser_active"
     },
     "facing=north,open=false": {
-      "model": "plantz:block/plant_condenser_off"
+      "model": "plantz:block/plant_condenser"
     },
     "facing=east,open=true": {
-      "model": "plantz:block/plant_condenser",
+      "model": "plantz:block/plant_condenser_active",
       "y": 90
     },
     "facing=east,open=false": {
-      "model": "plantz:block/plant_condenser_off",
+      "model": "plantz:block/plant_condenser",
       "y": 90
     },
     "facing=south,open=true": {
-      "model": "plantz:block/plant_condenser",
+      "model": "plantz:block/plant_condenser_active",
       "y": 180
     },
     "facing=south,open=false": {
-      "model": "plantz:block/plant_condenser_off",
+      "model": "plantz:block/plant_condenser",
       "y": 180
     },
     "facing=west,open=true": {
-      "model": "plantz:block/plant_condenser",
+      "model": "plantz:block/plant_condenser_active",
       "y": 270
     },
     "facing=west,open=false": {
-      "model": "plantz:block/plant_condenser_off",
+      "model": "plantz:block/plant_condenser",
       "y": 270
     }
   }
